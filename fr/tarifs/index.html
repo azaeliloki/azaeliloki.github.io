@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js','plans-on');addEventListener('load',function(){var h=document.documentElement;if(h.classList.contains('plans-ready'))return;h.classList.remove('plans-on');[].forEach.call(document.querySelectorAll('[role="tabpanel"][hidden]'),function(p){p.removeAttribute('hidden')})})</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Tarifs traduction assermentée, cours et formation à Lomé</title>
+<meta name="description" content="Tous mes tarifs en FCFA&nbsp;: traduction assermentée dès 15&nbsp;000&nbsp;F la page, traduction d’entreprise, transcription, cours et formules. Devis sous 2&nbsp;h ouvrées.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/fr/tarifs/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/pricing/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/tarifs/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/pricing/">
+<meta property="og:title" content="Tarifs traduction assermentée, cours et formation à Lomé">
+<meta property="og:description" content="Tous mes tarifs en FCFA&nbsp;: traduction assermentée dès 15&nbsp;000&nbsp;F la page, traduction d’entreprise, transcription, cours et formules. Devis sous 2&nbsp;h ouvrées.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Azaël Iloki — Services linguistiques">
+<meta property="og:url" content="https://azaeliloki.com/fr/tarifs/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:alt" content="Azaël Iloki — Traducteur assermenté — Traduction certifiée français–anglais · Lomé">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Tarifs traduction assermentée, cours et formation à Lomé">
+<meta name="twitter:description" content="Tous mes tarifs en FCFA&nbsp;: traduction assermentée dès 15&nbsp;000&nbsp;F la page, traduction d’entreprise, transcription, cours et formules. Devis sous 2&nbsp;h ouvrées.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=f8364dfb">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Accueil",
+      "item": "https://azaeliloki.com/fr/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tarifs",
+      "item": "https://azaeliloki.com/fr/tarifs/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "name": "Tarifs de traduction assermentée à Lomé | dès 15 000 FCFA",
+ "url": "https://azaeliloki.com/fr/tarifs/",
+ "description": "Traduction assermentée à Lomé : 15 000–20 000 FCFA la page, 66–118 FCFA le mot, formules mensuelles dès 50 000 FCFA. Devis sous 2 h.",
+ "inLanguage": "fr",
+ "isPartOf": {
+  "@type": "WebSite",
+  "name": "Azaël Iloki",
+  "url": "https://azaeliloki.com"
+ },
+ "publisher": {
+  "@id": "https://azaeliloki.com/#business"
+ }
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-fr page-pricing">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      
+      <span class="ah__util-note">Traducteur assermenté · Cour d’appel de Lomé</span>
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/pricing/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/tarifs/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    
+    <a class="ah__brand" href="/fr/" aria-label="Azaël Iloki — accueil">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        
+        <li><a href="/fr/cabinets-juridiques/" data-nav="lawfirms">Cabinets juridiques</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/" class="ah__drop-label" data-nav="business">Entreprises et ONG</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-fr" id="ah-drop-btn-business-fr">
+              <span class="visually-hidden">Afficher les services aux entreprises et ONG</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-fr">
+              <li class="ah__burger-only"><a href="/fr/business/">Vue d’ensemble</a></li>
+              <li><a href="/fr/business/#svc-general">Contrats, rapports et audits</a></li>
+              <li><a href="/fr/interpretation/">Interprétation</a></li>
+              <li><a href="/fr/transcription/">Transcription</a></li>
+              <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/afrique-de-louest/" data-nav="westafrica">Afrique de l’Ouest</a></li>
+        
+        <li><a href="/fr/traduction-certifiee/" data-nav="certified">Documents certifiés</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/#svc-training" class="ah__drop-label" data-nav="training">Formation</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-fr" id="ah-drop-btn-training-fr">
+              <span class="visually-hidden">Afficher les formations</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-fr">
+              <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+              <li><a href="/fr/business/#svc-retainer">Coaching pour cadres</a></li>
+              <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+              <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+              <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/tarifs/" data-nav="pricing" class="active" aria-current="page">Tarifs</a></li>
+        
+        <li><a href="/fr/a-propos/" data-nav="about">À propos</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/avis-clients/">Avis clients</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Demander un devis</span><span class="ah__cta-short">Devis</span></a>
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+<nav class="page-breadcrumb" aria-label="Fil d’Ariane">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/fr/">Accueil</a></li>
+    <li aria-current="page">Tarifs</li>
+  </ol>
+</nav>
+<section class="util-hero" aria-labelledby="util-hero-heading">
+  <div class="section-inner">
+    <div class="hero-eyebrow">Tarifs</div>
+    <h1 class="hero-title" id="util-hero-heading">Tarifs — traduction assermentée et services linguistiques à Lomé</h1>
+    <p class="hero-sub">Tous les tarifs publiés sur une seule page&nbsp;: à la carte, convention partenaire ou formule mensuelle avec capacité réservée. Une traduction certifiée démarre à 15&nbsp;000&nbsp;FCFA la page&nbsp;; chaque devis est gratuit et renvoyé sous 2&nbsp;heures ouvrées.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" class="btn-primary" target="_blank" rel="noopener noreferrer">Demander un devis gratuit</a>
+      <a href="#formules-mensuelles" class="btn-ghost">Voir les formules mensuelles</a>
+    </div>
+  </div>
+</section>
+<div class="content-wrap content-wrap--wide">
+  <div class="section">
+    <p>Tarifs nets pour les particuliers. Pour les entreprises et organisations, tarifs HT, TVA 18&nbsp;% en sus. Clients hors UEMOA&nbsp;: devis en dollars US&nbsp;; en euros sur demande.</p>
+    <ul class="buy-paths" aria-label="Trois façons d’acheter">
+      <li><a class="buy-path" href="#grille"><span class="buy-path__num">01</span><span class="buy-path__title">À la carte</span><span class="buy-path__text">Au dossier, au tarif publié à la page, au mot ou à la minute.</span></a></li>
+      <li><a class="buy-path" href="#conventions"><span class="buy-path__num">02</span><span class="buy-path__title">Conventions partenaires</span><span class="buy-path__text">Conventions pour cabinets, écoles et partenaires régionaux.</span></a></li>
+      <li><a class="buy-path" href="#formules-mensuelles"><span class="buy-path__num">03</span><span class="buy-path__title">Formules mensuelles</span><span class="buy-path__text">Capacité réservée, délai garanti, ligne directe.</span></a></li>
+    </ul>
+  </div>
+  <section class="section" id="formules-mensuelles" aria-labelledby="formules-mensuelles-title">
+    <h2 class="section-title" id="formules-mensuelles-title">Formules mensuelles</h2>
+    <p>Pour les clients qui envoient des documents chaque mois&nbsp;: une capacité réservée, un délai garanti et un interlocuteur qui connaît vos dossiers.</p>
+    <div class="seg-bar">
+      <div class="seg-group">
+          <span class="seg-label" id="seg-currency-plans">Devise</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seg-currency-plans" data-seg-key="currency">
+            <button type="button" class="seg__btn" role="radio" data-value="fcfa" aria-checked="true" tabindex="0">UEMOA (FCFA)</button>
+            <button type="button" class="seg__btn" role="radio" data-value="usd" aria-checked="false" tabindex="-1">Hors UEMOA (USD)</button>
+          </div>
+        </div>
+      <div class="seg-group">
+        <span class="seg-label" id="seg-category-label">Catégorie</span>
+        <div class="seg" role="tablist" aria-labelledby="seg-category-label" data-seg-key="category">
+            <button type="button" class="seg__btn" role="tab" id="tab-plans-translation" aria-controls="plans-translation" aria-selected="true" tabindex="0" data-value="translation">Traduction</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-plans-training" aria-controls="plans-training" aria-selected="false" tabindex="-1" data-value="training">Formation et Club</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-plans-content" aria-controls="plans-content" aria-selected="false" tabindex="-1" data-value="content">Contenu web</button>
+        </div>
+      </div>
+    </div>
+      <div class="plan-panel is-on" role="tabpanel" id="plans-translation" aria-labelledby="tab-plans-translation" tabindex="0">
+        <h3 class="tab-title">Formules de traduction</h3>
+        <div class="plan-grid">
+      <article class="plan-card" id="plan-priority-access">
+        <div class="plan-head">
+          <span class="plan-kicker">Cabinets et organisations</span>
+          <h4 class="plan-name">Accès prioritaire</h4>
+          <p class="plan-fit">Aucune page réservée. Pour moins de 6&nbsp;pages par mois environ.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">50&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">90&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>Chaque dossier au tarif cabinet</li>
+          <li>Délai de 2&nbsp;jours ouvrés garanti</li>
+          <li>Interlocuteur attitré</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20Acc%C3%A8s%20prioritaire%20m%E2%80%99int%C3%A9resse.%0A%0ACabinet%20ou%20organisation%C2%A0%3A%0ADossiers%20par%20mois%20(environ)%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Demander l’Accès prioritaire</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20Acc%C3%A8s%20prioritaire">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card plan-card--featured" id="plan-prescriber">
+        <div class="plan-head">
+          <span class="plan-kicker">Cabinets</span>
+          <h4 class="plan-name">Prescripteur</h4>
+          <p class="plan-fit">Pour les cabinets qui envoient des pièces chaque mois.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">150&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">265&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>10&nbsp;pages réservées chaque mois</li>
+          <li>Délai de 2&nbsp;jours ouvrés garanti</li>
+          <li>Interlocuteur attitré</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20Prescripteur%20m%E2%80%99int%C3%A9resse.%0A%0ACabinet%C2%A0%3A%0ADossiers%20par%20mois%20(environ)%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Choisir Prescripteur</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20Prescripteur">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-prescriber-plus">
+        <div class="plan-head">
+          <span class="plan-kicker">Cabinets</span>
+          <h4 class="plan-name">Prescripteur Plus</h4>
+          <p class="plan-fit">Pour les cabinets exposés aux vraies urgences.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">300&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">530&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>20&nbsp;pages réservées chaque mois</li>
+          <li>Délai garanti, interlocuteur attitré</li>
+          <li>Astreinte&nbsp;: dimanches et jours fériés</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20Prescripteur%20Plus%20m%E2%80%99int%C3%A9resse.%0A%0ACabinet%C2%A0%3A%0ADossiers%20par%20mois%20(environ)%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Choisir Prescripteur Plus</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20Prescripteur%20Plus">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-document">
+        <div class="plan-head">
+          <span class="plan-kicker">Entreprises et ONG</span>
+          <h4 class="plan-name">Plan Documents</h4>
+          <p class="plan-fit">Pour les organisations qui planifient leurs documents sur l’année.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">Dès 150&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT, sur devis selon votre volume</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">Dès 265&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>Calendrier documentaire avec rappels</li>
+          <li>Délai garanti et interlocuteur attitré</li>
+          <li>Un crédit&nbsp;: traduction, pages certifiées, transcription</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Planifier vos documents 2027</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Plan%20Documents">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-institution">
+        <div class="plan-head">
+          <span class="plan-kicker">Écoles, de janvier à juin</span>
+          <h4 class="plan-name">Plan Établissements</h4>
+          <p class="plan-fit">Pour les écoles qui envoient des dossiers d’élèves chaque année.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on"><span class="pv-amt">Dès 150&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT, sur devis</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>Jour de collecte fixe chaque mois</li>
+          <li>Liste de pièces pour les élèves</li>
+          <li>Délai garanti et interlocuteur attitré</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Réserver un appel</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Plan%20%C3%89tablissements">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+        </div>
+        <ul class="plan-note">
+          <li>225&nbsp;mots = 1&nbsp;page.</li>
+          <li>Au-delà des pages réservées&nbsp;: 15&nbsp;000&nbsp;FCFA la page ou le tarif au mot.</li>
+          <li>L’Express 24h +50&nbsp;% s’applique toujours aux travaux d’astreinte.</li>
+          <li>Passage à la formule supérieure à tout moment&nbsp;; à la formule inférieure avec un mois de préavis.</li>
+          <li>Une page réservée peut servir à la transcription&nbsp;: 4&nbsp;minutes d’audio clair ou 2&nbsp;min&nbsp;30 d’audio dégradé.</li>
+          <li>Plan Documents&nbsp;: les trois premières organisations gardent leur montant mensuel pendant 12&nbsp;mois. Volume revu chaque trimestre&nbsp;; tout dépassement est facturé au tarif de la formule.</li>
+        </ul>
+      </div>
+      <div class="plan-panel" role="tabpanel" id="plans-training" aria-labelledby="tab-plans-training" tabindex="0">
+        <h3 class="tab-title">Formules de formation et Club</h3>
+        <div class="plan-grid plan-grid--pairs">
+      <article class="plan-card plan-card--featured" id="plan-circles" data-seg-scope>
+        <div class="plan-head">
+          <span class="plan-kicker">Entreprises et ONG</span>
+          <h4 class="plan-name">Cercles entreprise</h4>
+          <p class="plan-fit">Pour les équipes qui progressent ensemble, mois après mois.</p>
+        <div class="seg-group">
+          <span class="seg-label" id="seg-tier-pricing">Cercle</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seg-tier-pricing" data-seg-key="tier">
+            <button type="button" class="seg__btn" role="radio" data-value="duo" aria-checked="false" tabindex="-1">Duo</button>
+            <button type="button" class="seg__btn" role="radio" data-value="standard" aria-checked="true" tabindex="0">Standard</button>
+            <button type="button" class="seg__btn" role="radio" data-value="double" aria-checked="false" tabindex="-1">Double</button>
+          </div>
+        </div>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv" data-when="tier:duo currency:fcfa"><span class="pv-amt">100&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT · Cercle Duo</span></p>
+          <p class="pv is-on" data-when="tier:standard currency:fcfa"><span class="pv-amt">200&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT · Cercle Standard</span></p>
+          <p class="pv" data-when="tier:double currency:fcfa"><span class="pv-amt">360&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT · Cercle Double</span></p>
+          <p class="pv" data-when="tier:duo currency:usd"><span class="pv-amt">180&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA · Duo</span></p>
+          <p class="pv" data-when="tier:standard currency:usd"><span class="pv-amt">355&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA · Standard</span></p>
+          <p class="pv" data-when="tier:double currency:usd"><span class="pv-amt">635&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA · Double</span></p>
+        </div>
+        <ul class="plan-list">
+          <li data-when="tier:duo">4&nbsp;ateliers par mois, 3&nbsp;collaborateurs au plus</li>
+          <li data-when="tier:standard" class="is-on">8&nbsp;ateliers par mois, 5&nbsp;collaborateurs au plus</li>
+          <li data-when="tier:double">16&nbsp;ateliers par mois, deux cercles de 5&nbsp;au plus en parallèle</li>
+          <li>Ateliers de 60&nbsp;minutes, sur site ou Zoom</li>
+          <li>Anglais des affaires ou français professionnel</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Réserver un appel découverte</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Cercles%20entreprise">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-coaching" data-seg-scope>
+        <div class="plan-head">
+          <span class="plan-kicker">Professionnels</span>
+          <h4 class="plan-name">Coaching pour cadres</h4>
+          <p class="plan-fit">Pour un professionnel à l’objectif précis.</p>
+        <div class="seg-group">
+          <span class="seg-label" id="seg-coach-coaching">Formule</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seg-coach-coaching" data-seg-key="coach">
+            <button type="button" class="seg__btn" role="radio" data-value="online" aria-checked="true" tabindex="0">En ligne</button>
+            <button type="button" class="seg__btn" role="radio" data-value="inperson" aria-checked="false" tabindex="-1">En présentiel</button>
+            <button type="button" class="seg__btn" role="radio" data-value="light" aria-checked="false" tabindex="-1">Allégée</button>
+          </div>
+        </div>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="coach:online"><span class="pv-amt">135&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois · 8&nbsp;séances en ligne</span></p>
+          <p class="pv" data-when="coach:inperson"><span class="pv-amt">165&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois · 8&nbsp;séances en présentiel</span></p>
+          <p class="pv" data-when="coach:light"><span class="pv-amt">75&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois · formule allégée, 4&nbsp;séances</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>Séances individuelles</li>
+          <li>Relecture de vos vrais documents entre les séances</li>
+          <li>Rapport mensuel de progression</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20le%20coaching%20pour%20cadres%20m%E2%80%99int%C3%A9resse.%0A%0AFormule%20(en%20ligne%20%2F%20en%20pr%C3%A9sentiel%20%2F%20all%C3%A9g%C3%A9e)%C2%A0%3A%0AObjectif%C2%A0%3A" target="_blank" rel="noopener noreferrer">Demander le coaching</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Coaching%20pour%20cadres">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-level4-maintenance" data-seg-scope>
+        <div class="plan-head">
+          <span class="plan-kicker">Aéronautique · OACI</span>
+          <h4 class="plan-name">Maintien du niveau 4</h4>
+          <p class="plan-fit">Pour les titulaires du niveau 4 entre deux réévaluations.</p>
+        <div class="seg-group">
+          <span class="seg-label" id="seg-format-maintenance">Format</span>
+          <div class="seg" role="radiogroup" aria-labelledby="seg-format-maintenance" data-seg-key="format">
+            <button type="button" class="seg__btn" role="radio" data-value="online" aria-checked="true" tabindex="0">En ligne (Zoom)</button>
+            <button type="button" class="seg__btn" role="radio" data-value="inperson" aria-checked="false" tabindex="-1">En présentiel (Lomé)</button>
+          </div>
+        </div>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="format:online currency:fcfa"><span class="pv-amt">55&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois · en ligne</span></p>
+          <p class="pv" data-when="format:inperson currency:fcfa"><span class="pv-amt">60&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois · en présentiel</span></p>
+          <p class="pv" data-when="format:online currency:usd"><span class="pv-amt">100&nbsp;$</span> <span class="pv-unit">/ mois · en ligne, hors UEMOA</span></p>
+          <p class="pv" data-when="format:inperson currency:usd"><span class="pv-amt">110&nbsp;$</span> <span class="pv-unit">/ mois · en présentiel, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>2&nbsp;séances de 90&nbsp;minutes par mois</li>
+          <li>Scénarios aéronautiques et phraséologie</li>
+          <li>Examen blanc avant la réévaluation</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20le%20maintien%20du%20niveau%204%20m%E2%80%99int%C3%A9resse.%0A%0AFormat%20(en%20ligne%20%2F%20en%20pr%C3%A9sentiel)%C2%A0%3A%0AProchaine%20r%C3%A9%C3%A9valuation%C2%A0%3A" target="_blank" rel="noopener noreferrer">Demander le maintien</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Maintien%20du%20niveau%204">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-cercle-juristes">
+        <div class="plan-head">
+          <span class="plan-kicker">Juristes</span>
+          <h4 class="plan-name">Le Cercle des juristes bilingues</h4>
+          <p class="plan-fit">Pour les juristes qui travaillent en français et en anglais.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">75&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ membre, par trimestre</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">135&nbsp;$</span> <span class="pv-unit">/ membre, par trimestre, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>10&nbsp;membres au plus</li>
+          <li>Une séance de 90&nbsp;minutes par mois</li>
+          <li>Première séance en janvier 2027</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20rejoindre%20le%20Cercle%20des%20juristes%20bilingues.%0A%0ANom%C2%A0%3A%0ACabinet%20ou%20organisation%C2%A0%3A" target="_blank" rel="noopener noreferrer">Rejoindre le Cercle</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Le%20Cercle%20des%20juristes%20bilingues">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+        </div>
+        <ul class="plan-note">
+          <li>Cercles entreprise&nbsp;: les 90 premiers jours comprennent un point hebdomadaire le premier mois et un bilan avant la fin de l’engagement.</li>
+          <li>Programme sectoriel de 8&nbsp;semaines&nbsp;: 400&nbsp;000&nbsp;FCFA HT (hors UEMOA&nbsp;: 705&nbsp;$). À la fin des 8&nbsp;semaines, un Cercle Duo ou Standard maintient le niveau de votre équipe.</li>
+          <li>Le coaching pour cadres se reconduit chaque mois&nbsp;; un mois de préavis.</li>
+          <li>Le Cercle des juristes bilingues&nbsp;: HT pour les cabinets, net pour les membres qui règlent eux-mêmes. Les membres fondateurs gardent ce tarif pendant toute l’année 2027. Pas de billet pour une seule séance.</li>
+        </ul>
+      </div>
+      <div class="plan-panel" role="tabpanel" id="plans-content" aria-labelledby="tab-plans-content" tabindex="0">
+        <h3 class="tab-title">Formules de contenu web</h3>
+        <div class="plan-grid">
+      <article class="plan-card" id="plan-essential">
+        <div class="plan-head">
+          <span class="plan-kicker">Sites et blogs</span>
+          <h4 class="plan-name">Essentiel</h4>
+          <p class="plan-fit">Pour démarrer une présence bilingue régulière.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">180&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">320&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>3&nbsp;000 mots par mois</li>
+          <li>Environ 2 à 3 articles</li>
+          <li>Localisation SEO possible par article</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20de%20contenu%20Essentiel%20(3%C2%A0000%20mots%20par%20mois)%20m%E2%80%99int%C3%A9resse.%0A%0ASite%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Choisir Essentiel</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20de%20contenu%20Essentiel">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card plan-card--featured" id="plan-growth">
+        <div class="plan-head">
+          <span class="plan-kicker">Sites et blogs</span>
+          <h4 class="plan-name">Croissance</h4>
+          <p class="plan-fit">Pour les sites qui publient chaque semaine.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">360&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">635&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>6&nbsp;000 mots par mois</li>
+          <li>Environ 5 à 6 articles</li>
+          <li>Localisation SEO possible par article</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20de%20contenu%20Croissance%20(6%C2%A0000%20mots%20par%20mois)%20m%E2%80%99int%C3%A9resse.%0A%0ASite%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Choisir Croissance</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20de%20contenu%20Croissance">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+      <article class="plan-card" id="plan-authority">
+        <div class="plan-head">
+          <span class="plan-kicker">Sites et blogs</span>
+          <h4 class="plan-name">Autorité</h4>
+          <p class="plan-fit">Pour une production continue en deux langues.</p>
+        </div>
+        <div class="plan-price" aria-live="polite" aria-atomic="true">
+          <p class="pv is-on" data-when="currency:fcfa"><span class="pv-amt">570&nbsp;000&nbsp;FCFA</span> <span class="pv-unit">/ mois HT</span></p>
+          <p class="pv" data-when="currency:usd"><span class="pv-amt">1&nbsp;000&nbsp;$</span> <span class="pv-unit">/ mois HT, hors UEMOA</span></p>
+        </div>
+        <ul class="plan-list">
+          <li>10&nbsp;000 mots par mois</li>
+          <li>Blog, pages produit, newsletters</li>
+          <li>Une voix bilingue cohérente</li>
+        </ul>
+        <div class="plan-actions">
+          <a class="plan-btn" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20la%20formule%20de%20contenu%20Autorit%C3%A9%20(10%C2%A0000%20mots%20par%20mois)%20m%E2%80%99int%C3%A9resse.%0A%0ASite%C2%A0%3A%0APays%C2%A0%3A" target="_blank" rel="noopener noreferrer">Choisir Autorité</a>
+          <a class="plan-mail" href="mailto:contact@azaeliloki.com?subject=Formule%20de%20contenu%20Autorit%C3%A9">Écrire à contact@azaeliloki.com</a>
+        </div>
+      </article>
+        </div>
+        <ul class="plan-note">
+          <li>Localisation SEO par article&nbsp;: 25&nbsp;000&nbsp;FCFA en standard, 50&nbsp;000&nbsp;FCFA en format long, HT (hors UEMOA&nbsp;: 45 / 90&nbsp;$).</li>
+        </ul>
+      </div>
+    <div class="terms-strip">
+      <p>Je prends au plus deux formules de formation et deux formules de contenu à la fois, pour que chacune ait toute mon attention.</p>
+      <p>Engagement de 3 mois, puis de mois en mois avec un mois de préavis. Règlement d’avance au plus tard le 5 du mois. Les pages, mots ou séances non utilisés ne sont pas reportés.</p>
+    </div>
+    <p class="form-link"><a href="/fr/contact/?mode=organisation&amp;need=plan#quote-intake">Vous préférez un formulaire&nbsp;? →</a></p>
+  </section>
+  <section class="section" id="conventions" aria-labelledby="conventions-title">
+    <h2 class="section-title" id="conventions-title">Conventions partenaires</h2>
+    <p>Pour les organisations qui envoient des documents toute l’année, dans le cadre d’une convention écrite.</p>
+    <div class="util-cols">
+      <div class="util-card"><h3>Cabinets sous convention</h3><p>15&nbsp;000&nbsp;FCFA HT la page pour l’état civil, les actes courts et les jugements de 3&nbsp;pages au plus&nbsp;; documents au mot dans le bas de la fourchette 66–118&nbsp;FCFA.</p><p><a href="/fr/cabinets-juridiques/">Voir les formules cabinets →</a></p></div>
+      <div class="util-card"><h3>Écoles sous convention</h3><p>15&nbsp;000&nbsp;FCFA HT la page, à partir de 5&nbsp;dossiers d’élèves. Le Plan Établissements ajoute un jour de collecte fixe chaque mois, de janvier à juin.</p><p><a href="#plan-institution">Voir le Plan Établissements →</a></p></div>
+      <div class="util-card"><h3>Partenaires régionaux</h3><p>Le Partner Pack Afrique de l’Ouest&nbsp;: tarifs catalogue en dollars US et devis prioritaire sous 2&nbsp;h.</p><p><a href="/fr/afrique-de-louest/">Voir le Partner Pack →</a></p></div>
+    </div>
+  </section>
+  <section class="section" id="reference" aria-labelledby="reference-title">
+    <h2 class="section-title" id="reference-title">Comparer et vérifier chaque tarif</h2>
+    <div class="seg-group">
+      <span class="seg-label" id="seg-reference-label">Référence</span>
+      <div class="seg seg--tabs" role="tablist" aria-labelledby="seg-reference-label" data-seg-key="reference">
+            <button type="button" class="seg__btn" role="tab" id="tab-ref-compare" aria-controls="ref-compare" aria-selected="true" tabindex="0" data-value="compare">À la carte ou abonnement</button>
+            <button type="button" class="seg__btn" role="tab" id="tab-ref-rates" aria-controls="grille" aria-selected="false" tabindex="-1" data-value="rates">Tarifs à la carte et en USD</button>
+      </div>
+    </div>
+      <div class="plan-panel is-on" role="tabpanel" id="ref-compare" aria-labelledby="tab-ref-compare" tabindex="0">
+      <h3 class="tab-title">À la carte ou abonnement</h3>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <h4>À la carte</h4>
+          <ul class="plan-list">
+          <li>Devis gratuit sous 2&nbsp;h ouvrées</li>
+          <li>Le tarif publié pour chaque dossier</li>
+          <li>Sans engagement</li>
+          <li>Express 24h +50&nbsp;% si besoin</li>
+          </ul>
+        </div>
+        <div class="compare-col compare-col--sub">
+          <h4>Abonnement</h4>
+          <ul class="plan-list">
+          <li>Devis gratuit sous 2&nbsp;h ouvrées</li>
+          <li>Délai garanti</li>
+          <li>Interlocuteur attitré</li>
+          <li>Calendrier documentaire et rappels</li>
+          <li>Astreinte (Prescripteur Plus)</li>
+          <li>Jour de collecte fixe chaque mois (Plan Établissements)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+      <div class="plan-panel" role="tabpanel" id="grille" aria-labelledby="tab-ref-rates" tabindex="0">
+      <h3 class="tab-title">Tarifs à la carte et en USD</h3>
+      <p><strong>Combien coûte une traduction assermentée à Lomé&nbsp;?</strong></p>
+      <div class="pricing-matrix-wrap" tabindex="0" role="region" aria-label="Tarifs à la carte (FCFA)">
+        <table class="pricing-matrix">
+          <caption>Tarifs à la carte (FCFA)</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">Tarif</th><th scope="col">Précisions</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Traduction certifiée, documents personnels</th><td>15&nbsp;000&nbsp;FCFA / page</td><td class="pm-wrap">20&nbsp;000&nbsp;FCFA pour une page dense, manuscrite, en tableau ou mal numérisée · 24–72&nbsp;h · net pour les particuliers</td></tr>
+            <tr><th scope="row">Traduction pour entreprises, juristes et ONG</th><td>66–118&nbsp;FCFA / mot source</td><td class="pm-wrap">2 à 5 jours ouvrés · HT</td></tr>
+            <tr><th scope="row">Cabinets sous convention</th><td>15&nbsp;000&nbsp;FCFA / page</td><td class="pm-wrap">État civil, actes courts, jugements de 3&nbsp;pages au plus&nbsp;; documents au mot dans le bas de la fourchette · 48&nbsp;h · HT</td></tr>
+            <tr><th scope="row">Écoles sous convention</th><td>15&nbsp;000&nbsp;FCFA / page</td><td class="pm-wrap">À partir de 5&nbsp;dossiers d’élèves · HT</td></tr>
+            <tr><th scope="row">Transcription français ↔ anglais</th><td>4&nbsp;000 / 6&nbsp;000&nbsp;FCFA / minute</td><td class="pm-wrap">Audio clair / audio dégradé ou 3 intervenants et plus · devis après écoute · HT</td></tr>
+            <tr><th scope="row">Transcription, langue nationale → français ou anglais</th><td>6&nbsp;500 / 9&nbsp;500&nbsp;FCFA / minute</td><td class="pm-wrap">Audio clair / dégradé · HT</td></tr>
+            <tr><th scope="row">Livraison Express 24h</th><td>+50&nbsp;%</td><td class="pm-wrap">Traduction et transcription</td></tr>
+            <tr><th scope="row">Interprétation (liaison, consécutive, conférence)</th><td>Sur devis</td><td class="pm-wrap">Demi-journée jusqu’à 4&nbsp;h · journée jusqu’à 7&nbsp;h · déplacement au réel · HT</td></tr>
+            <tr><th scope="row">Formules de contenu web</th><td>180&nbsp;000 / 360&nbsp;000 / 570&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">Essentiel 3&nbsp;000 / Croissance 6&nbsp;000 / Autorité 10&nbsp;000 mots par mois · HT</td></tr>
+            <tr><th scope="row">Localisation SEO</th><td>25&nbsp;000 / 50&nbsp;000&nbsp;FCFA / article</td><td class="pm-wrap">Standard / format long · HT</td></tr>
+            <tr><th scope="row">Cercles entreprise</th><td>100&nbsp;000 / 200&nbsp;000 / 360&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">Duo / Standard / Double · HT</td></tr>
+            <tr><th scope="row">Programme sectoriel de 8 semaines</th><td>400&nbsp;000&nbsp;FCFA</td><td class="pm-wrap">HT</td></tr>
+            <tr><th scope="row">Coaching pour cadres</th><td>135&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">8 séances en ligne · 165&nbsp;000&nbsp;FCFA en présentiel · formule allégée, 4 séances&nbsp;: 75&nbsp;000&nbsp;FCFA</td></tr>
+            <tr><th scope="row">Cours généraux</th><td>35&nbsp;000 / 68&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">4 / 8 séances en ligne · en présentiel 45&nbsp;000 / 85&nbsp;000&nbsp;FCFA · net</td></tr>
+            <tr><th scope="row">Cours spécialisés</th><td>45&nbsp;000 / 85&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">4 / 8 séances en ligne · en présentiel 55&nbsp;000 / 105&nbsp;000&nbsp;FCFA · net</td></tr>
+            <tr><th scope="row">Séance d’essai (une fois par apprenant)</th><td>10&nbsp;000&nbsp;FCFA</td><td class="pm-wrap">Cours généraux · cours spécialisés&nbsp;: 13&nbsp;000&nbsp;FCFA · net</td></tr>
+            <tr><th scope="row">Soutien en anglais au domicile de l’élève à Lomé</th><td>30&nbsp;000 / 60&nbsp;000&nbsp;FCFA / mois</td><td class="pm-wrap">4 / 8 séances · net</td></tr>
+            <tr><th scope="row">Préparation au niveau 4 OACI, 12 × 90 min</th><td>315&nbsp;000&nbsp;FCFA</td><td class="pm-wrap">En ligne · 345&nbsp;000&nbsp;FCFA en présentiel · net · groupes financés par l’employeur sur devis</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="price-note delivery-short">PDF inclus · retrait gratuit à Lomé · coursier partout au Togo, frais au réel. <a href="/fr/traduction-certifiee/#delivery">Détails de livraison →</a></p>
+      <p>Un acte de naissance, un diplôme ou un casier judiciaire est facturé à la page, comme les procurations, testaments, actes de notoriété et jugements de 3 pages au plus&nbsp;; les contrats, actes de société, actes de procédure et tout acte ou jugement plus long sont facturés au mot.</p>
+      <div class="pricing-matrix-wrap" tabindex="0" role="region" aria-label="Clients hors UEMOA (USD)">
+        <table class="pricing-matrix">
+          <caption>Clients hors UEMOA (USD)</caption>
+          <thead><tr><th scope="col">Service</th><th scope="col">Tarif</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Traduction certifiée</th><td>27–36&nbsp;$ / page</td></tr>
+            <tr><th scope="row">Traduction pour entreprises, juristes et ONG</th><td>0,12–0,21&nbsp;$ / mot</td></tr>
+            <tr><th scope="row">Transcription français ↔ anglais, clair / dégradé</th><td>7,10 / 10,60&nbsp;$ / minute</td></tr>
+            <tr><th scope="row">Transcription, langue nationale, clair / dégradé</th><td>11,50 / 16,70&nbsp;$ / minute</td></tr>
+            <tr><th scope="row">Livraison Express 24h</th><td>+50&nbsp;%</td></tr>
+            <tr><th scope="row">Interprétation</th><td>Sur devis</td></tr>
+            <tr><th scope="row">Formules de contenu web (Essentiel / Croissance / Autorité)</th><td>320 / 635 / 1&nbsp;000&nbsp;$ / mois</td></tr>
+            <tr><th scope="row">Localisation SEO, standard / format long</th><td>45 / 90&nbsp;$ / article</td></tr>
+            <tr><th scope="row">Cercles entreprise (Duo / Standard / Double)</th><td>180 / 355 / 635&nbsp;$ / mois</td></tr>
+            <tr><th scope="row">Programme sectoriel de 8 semaines</th><td>705&nbsp;$</td></tr>
+            <tr><th scope="row">Accès prioritaire</th><td>90&nbsp;$ / mois</td></tr>
+            <tr><th scope="row">Prescripteur / Prescripteur Plus</th><td>265 / 530&nbsp;$ / mois</td></tr>
+            <tr><th scope="row">Plan Documents</th><td>Dès 265&nbsp;$ / mois</td></tr>
+            <tr><th scope="row">Le Cercle des juristes bilingues</th><td>135&nbsp;$ / membre, par trimestre</td></tr>
+            <tr><th scope="row">Maintien du niveau 4, en ligne / en présentiel</th><td>100 / 110&nbsp;$ / mois</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="plan-note">Clients hors UEMOA&nbsp;: devis en dollars US&nbsp;; en euros sur demande.</p>
+    </div>
+  </section>
+  <div class="section">
+    <h2 class="section-title">Ce qui influe sur le prix</h2>
+    <ul>
+      <li><strong>Type de document</strong> — les actes d’état civil, les diplômes standards, les actes courts et les jugements de 3 pages au plus sont facturés à la page&nbsp;; les contrats, actes de société, jugements plus longs et autres documents longs ou techniques, au mot.</li>
+      <li><strong>Difficulté de la page</strong> — 15&nbsp;000&nbsp;FCFA pour une page standard, 20&nbsp;000&nbsp;FCFA pour une page dense, manuscrite, en tableau ou mal numérisée.</li>
+      <li><strong>Urgence</strong> — la livraison Express 24h ajoute 50&nbsp;%.</li>
+      <li><strong>Certification</strong> — le PDF cacheté et, sur demande, un exemplaire papier cacheté sont compris dans le tarif à la page.</li>
+    </ul>
+  </div>
+  <div class="section">
+    <h2 class="section-title">Découvrir chaque service</h2>
+    <div class="util-cols">
+      <div class="util-card"><h3>Traduction certifiée</h3><p>Traductions assermentées français–anglais, à valeur juridique devant les autorités togolaises.</p><p><a href="/fr/traduction-certifiee/">Voir la traduction certifiée →</a></p></div>
+      <div class="util-card"><h3>Entreprises et ONG</h3><p>Traduction générale, Cercles de formation et formules de contenu web.</p><p><a href="/fr/business/">Voir les services aux entreprises →</a></p></div>
+      <div class="util-card"><h3>Cours de langues</h3><p>Cours d’anglais et de français pour adultes, à Lomé ou en ligne.</p><p><a href="/fr/cours/#course-pricing-hub">Voir les cours →</a></p></div>
+      <div class="util-card"><h3>Soutien scolaire</h3><p>Soutien en anglais et préparation au BAC et au BEPC, au domicile de l’élève à Lomé.</p><p><a href="/fr/soutien-scolaire/">Voir le soutien scolaire BAC et BEPC →</a></p></div>
+      <div class="util-card"><h3>Interprétation</h3><p>Liaison, consécutive et accompagnement officiel, à Lomé ou à distance.</p><p><a href="/fr/interpretation/">Voir l’interprétation de liaison et de conférence →</a></p></div>
+      <div class="util-card"><h3>Contenu web</h3><p>Traduction mensuelle d’articles et de pages, avec localisation SEO.</p><p><a href="/fr/contenu-web/">Voir l’abonnement de traduction d’articles →</a></p></div>
+      <div class="util-card"><h3>Transcription</h3><p>Transcription horodatée et traduction d’enregistrements audio et vidéo.</p><p><a href="/fr/transcription/">Voir la transcription d’enregistrements →</a></p></div>
+      <div class="util-card"><h3>Cabinets juridiques</h3><p>Traduction juridique assermentée, avec des formules mensuelles pour les cabinets.</p><p><a href="/fr/cabinets-juridiques/">Voir les tarifs cabinets →</a></p></div>
+      <div class="util-card"><h3>Anglais aéronautique</h3><p>Préparation à l’évaluation de niveau 4 OACI pour pilotes, contrôleurs et opérateurs radio.</p><p><a href="/fr/anglais-aeronautique/">Voir la préparation au niveau 4 OACI →</a></p></div>
+    </div>
+  </div>
+  <div class="section">
+    <a class="util-cta util-cta--wa" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" target="_blank" rel="noopener noreferrer">Obtenir un devis gratuit sous 2&nbsp;h</a>
+    <p class="plan-note"><a href="mailto:contact@azaeliloki.com">contact@azaeliloki.com</a> · <a href="tel:+22879716258">+228 79 71 62 58</a></p>
+  </div>
+</div>
+</main>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        
+        <p class="af__lead-eyebrow">Devis gratuit sous 2&nbsp;h ouvrées</p>
+        
+        <h2 class="af__lead-title">Dites-moi ce que vous avez à faire traduire.</h2>
+        
+        <p class="af__lead-sub">lun.–ven. 8&nbsp;h–20&nbsp;h · sam. 8&nbsp;h–18&nbsp;h (GMT+0)</p>
+      </div>
+      
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/fr/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Demander un devis gratuit</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Réserver un appel</a>
+      </div>
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        
+        <p class="af__tag">Traducteur assermenté · FR ↔ EN · Lomé, Togo</p>
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Assermenté · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <nav class="af__col" aria-label="Parcours">
+        <h3 class="af__h">Parcours</h3>
+        <ul class="af__links">
+          <li><a href="/fr/cabinets-juridiques/">Cabinets juridiques</a></li>
+          <li><a href="/fr/business/#svc-general">Traduction générale</a></li>
+          <li><a href="/fr/interpretation/">Interprétation</a></li>
+          <li><a href="/fr/transcription/">Transcription</a></li>
+          <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+          <li><a href="/fr/afrique-de-louest/">Afrique de l’Ouest</a></li>
+          <li><a href="/fr/traduction-certifiee/">Traduction certifiée</a></li>
+          <li><a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+          <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+          <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+          <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Informations">
+        <h3 class="af__h">Informations</h3>
+        <ul class="af__links">
+          <li><a href="/fr/a-propos/">À propos</a></li>
+          <li><a href="/fr/avis-clients/">Avis clients</a></li>
+          <li><a href="/fr/faq/">FAQ</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+          <li><a href="/fr/conditions/">Conditions générales</a></li>
+          <li><a href="/fr/privacy.html">Confidentialité</a></li>
+          <li><a href="/fr/plan-du-site/">Plan du site</a></li>
+          <li><a href="/fr/#funnel-paths">Tous les parcours</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    
+    <p class="af__legal">© 2026 Azaël Iloki · Traducteur assermenté</p>
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · Afrique de l’Ouest</span></span>
+    
+    <div class="af__lang" role="group" aria-label="Langue">
+      <a href="/pricing/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/tarifs/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=2194c091" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script-lite.js?v=15b81365" defer></script>
+<script src="/assets/js/plan-switch.js?v=20e02b9f" defer></script>
+</body>
+</html>

@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Traducteur agréé et assermenté à Lomé, Togo | Azaël Iloki</title>
+<meta name="description" content="Traducteur agréé et assermenté à Lomé pour avocats, notaires, entreprises, ONG&nbsp;: contrats, jugements, audits à pleine valeur juridique au Togo. Devis sous 2&nbsp;h.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/fr/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/">
+<meta property="og:title" content="Traducteur agréé et assermenté à Lomé, Togo | Azaël Iloki">
+<meta property="og:description" content="Traducteur agréé et assermenté à Lomé pour avocats, notaires, entreprises, ONG&nbsp;: contrats, jugements, audits à pleine valeur juridique au Togo. Devis sous 2&nbsp;h.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Azaël Iloki — Services linguistiques">
+<meta property="og:url" content="https://azaeliloki.com/fr/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Traducteur assermenté près la Cour d’appel de Lomé">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta name="twitter:title" content="Traducteur agréé et assermenté à Lomé, Togo | Azaël Iloki">
+<meta name="twitter:description" content="Traducteur agréé et assermenté à Lomé pour avocats, notaires, entreprises, ONG&nbsp;: contrats, jugements, audits à pleine valeur juridique au Togo. Devis sous 2&nbsp;h.">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=f8364dfb">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<link rel="preload" as="image" href="/assets/images/portrait-hero.avif" type="image/avif" media="(min-width:56.25em)">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfessionalService",
+   "availableLanguage": ["fr", "en"],
+   "@id": "https://azaeliloki.com/#business",
+   "name": "Azaël Iloki",
+   "alternateName": [
+    "Azael Iloki",
+    "Azaël Iloki Sworn Translator",
+    "Azaël Iloki, traducteur assermenté",
+    "Azaël Iloki, traducteur agréé"
+   ],
+   "url": "https://azaeliloki.com/fr/",
+   "image": "https://azaeliloki.com/assets/og/og-default.jpg",
+   "logo": "https://azaeliloki.com/assets/images/logo-220-2.png",
+   "description": "Traducteur assermenté près la Cour d’appel de Lomé. Traduction certifiée et professionnelle français–anglais, transcription, interprétation de liaison, formation en langues. Devis sous 2 heures ouvrées.",
+   "serviceType": [
+    "Traduction assermentée",
+    "Traduction certifiée",
+    "Traduction générale",
+    "Transcription",
+    "Interprétation de liaison",
+    "Formation linguistique en entreprise"
+   ],
+   "telephone": "+22879716258",
+   "email": "contact@azaeliloki.com",
+   "priceRange": "$",
+   "currenciesAccepted": "XOF, USD",
+   "paymentAccepted": "Virement bancaire, SWIFT, Ecobank Mobile, Moov Money Flooz, Mixx, Espèces",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Lomé",
+    "addressRegion": "Maritime",
+    "addressCountry": "TG"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Togo"
+    },
+    {
+     "@type": "Country",
+     "name": "Ghana"
+    },
+    {
+     "@type": "Country",
+     "name": "Nigeria"
+    },
+    "Monde entier (à distance)"
+   ],
+   "knowsLanguage": [
+    "fr",
+    "en"
+   ],
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "08:00",
+     "closes": "20:00"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Saturday",
+     "opens": "08:00",
+     "closes": "18:00"
+    }
+   ],
+   "founder": {
+    "@id": "https://azaeliloki.com/#azael"
+   },
+   "employee": {
+    "@id": "https://azaeliloki.com/#azael"
+   },
+   "sameAs": [
+    "https://www.proz.com/translator/4735520",
+    "https://www.google.com/maps?cid=13316131643863325543",
+    "https://www.linkedin.com/in/azaeliloki/"
+   ],
+   "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Traduction et services linguistiques",
+    "itemListElement": [
+     {
+      "@type": "Offer",
+      "priceCurrency": "XOF",
+      "price": "15000",
+      "description": "Traduction certifiée (assermentée) — à partir de 15 000 FCFA la page",
+      "itemOffered": {
+       "@type": "Service",
+       "availableLanguage": ["fr", "en"],
+       "name": "Traduction certifiée (assermentée)",
+       "description": "Traduction assermentée français–anglais de diplômes, actes d’état civil, contrats et pièces juridiques, par un traducteur assermenté près la Cour d’appel de Lomé, cachetée et signée sur chaque page."
+      }
+     },
+     {
+      "@type": "Offer",
+      "priceCurrency": "XOF",
+      "price": "66",
+      "description": "Traduction générale (entreprise) — à partir de 66 FCFA le mot source",
+      "itemOffered": {
+       "@type": "Service",
+       "availableLanguage": ["fr", "en"],
+       "name": "Traduction générale (français–anglais)",
+       "description": "Traduction de contrats, rapports d’ONG, audits financiers et documents institutionnels, en trois passes, toutes par moi : traduction, vérification complète contre le texte source, relecture finale."
+      }
+     },
+     {
+      "@type": "Offer",
+      "priceCurrency": "XOF",
+      "price": "35000",
+      "description": "Cours de langues pour adultes — à partir de 35 000 FCFA par mois",
+      "itemOffered": {
+       "@type": "Service",
+       "availableLanguage": ["fr", "en"],
+       "name": "Cours de langues (anglais et français, A1–C2)",
+       "description": "Cours d’anglais et de français personnalisés pour adultes, en ligne par Zoom ou en présentiel à Lomé."
+      }
+     },
+     {
+      "@type": "Offer",
+      "priceCurrency": "XOF",
+      "price": "100000",
+      "description": "Formation linguistique en entreprise — à partir de 100 000 FCFA par mois",
+      "itemOffered": {
+       "@type": "Service",
+       "availableLanguage": ["fr", "en"],
+       "name": "Formation linguistique en entreprise",
+       "description": "Formation mensuelle en anglais des affaires et en français professionnel pour des équipes de dix personnes au plus, sur site à Lomé ou en direct par Zoom."
+      }
+     },
+     {
+      "@type": "Offer",
+      "priceCurrency": "XOF",
+      "price": "30000",
+      "description": "Soutien scolaire (BAC, BEPC) — à partir de 30 000 FCFA par mois",
+      "itemOffered": {
+       "@type": "Service",
+       "availableLanguage": ["fr", "en"],
+       "name": "Soutien scolaire",
+       "description": "Soutien scolaire en anglais et préparation au BAC et au BEPC pour les élèves du primaire et du secondaire, à domicile à Lomé."
+      }
+     }
+    ]
+   },
+   "hasMap": "https://www.google.com/maps?cid=13316131643863325543",
+   "inLanguage": "fr"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://azaeliloki.com/#azael",
+   "name": "Azaël Iloki",
+   "url": "https://azaeliloki.com/fr/a-propos/",
+   "image": "https://azaeliloki.com/assets/images/portrait-hero.jpg",
+   "jobTitle": [
+    "Traducteur assermenté près la Cour d’appel de Lomé",
+    "Formateur en langues"
+   ],
+   "description": "Traducteur assermenté près la Cour d’appel de Lomé.",
+   "knowsLanguage": [
+    "fr",
+    "en"
+   ],
+   "worksFor": {
+    "@id": "https://azaeliloki.com/#business"
+   },
+   "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "Accréditation de traducteur assermenté",
+    "recognizedBy": {
+     "@type": "GovernmentOrganization",
+     "name": "Cour d’appel de Lomé"
+    }
+   },
+   "sameAs": [
+    "https://www.proz.com/translator/4735520",
+    "https://www.linkedin.com/in/azaeliloki/"
+   ]
+  }
+ ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-fr page-home">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      
+      <span class="ah__util-note">Traducteur assermenté · Cour d’appel de Lomé</span>
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    
+    <a class="ah__brand" href="/fr/" aria-label="Azaël Iloki — accueil">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        
+        <li><a href="/fr/cabinets-juridiques/" data-nav="lawfirms">Cabinets juridiques</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/" class="ah__drop-label" data-nav="business">Entreprises et ONG</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-fr" id="ah-drop-btn-business-fr">
+              <span class="visually-hidden">Afficher les services aux entreprises et ONG</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-fr">
+              <li class="ah__burger-only"><a href="/fr/business/">Vue d’ensemble</a></li>
+              <li><a href="/fr/business/#svc-general">Contrats, rapports et audits</a></li>
+              <li><a href="/fr/interpretation/">Interprétation</a></li>
+              <li><a href="/fr/transcription/">Transcription</a></li>
+              <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/afrique-de-louest/" data-nav="westafrica">Afrique de l’Ouest</a></li>
+        
+        <li><a href="/fr/traduction-certifiee/" data-nav="certified">Documents certifiés</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/#svc-training" class="ah__drop-label" data-nav="training">Formation</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-fr" id="ah-drop-btn-training-fr">
+              <span class="visually-hidden">Afficher les formations</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-fr">
+              <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+              <li><a href="/fr/business/#svc-retainer">Coaching pour cadres</a></li>
+              <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+              <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+              <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/tarifs/" data-nav="pricing">Tarifs</a></li>
+        
+        <li><a href="/fr/a-propos/" data-nav="about">À propos</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/avis-clients/">Avis clients</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Demander un devis</span><span class="ah__cta-short">Devis</span></a>
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero hero-split" id="home" aria-labelledby="home-heading">
+  <div class="hero-inner">
+  <div class="hero-content">
+    <div class="hero-logo-wrap" aria-hidden="true">
+    <picture><source type="image/webp" srcset="/assets/images/logo-3.webp"><img src="/assets/images/logo-144-2.png" alt="" class="hero-logo-img" width="72" height="72" loading="eager"></picture>
+  </div>
+  
+    <div class="hero-eyebrow">Cour d’appel de Lomé · Mon nom et mon cachet sur chaque page que je certifie</div>
+
+    <h1 class="hero-title" id="home-heading">Traducteur assermenté près la Cour d’appel de Lomé, pour avocats, notaires, entreprises et ONG</h1>
+
+    <p class="hero-lead">Contrats, jugements, actes et rapports d’audit traduits entre français et anglais, avec pleine valeur juridique devant les juridictions, les ministères et les notaires togolais.</p>
+    
+    <p class="hero-sub">Traducteur assermenté près la Cour d’appel de Lomé — ce que beaucoup appellent un traducteur agréé. Un seul traducteur responsable&nbsp;: trois passes sur chaque document, toutes par moi, et chaque traduction certifiée inscrite à un répertoire numéroté et daté. Le travail certifié n’est jamais sous-traité. À l’étranger, l’autorité destinataire décide&nbsp;: je vérifie ses exigences avant de commencer.</p>
+    
+    <div class="hero-speed-badge"><svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Devis ferme sous 2&nbsp;heures ouvrées · Express 24h disponible</div>
+    <div class="hero-btns">
+      
+      <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0ADocument%C2%A0%3A%0A%C3%89ch%C3%A9ance%C2%A0%3A%0AAutorit%C3%A9%20destinataire%C2%A0%3A" class="btn-primary" target="_blank" rel="noopener noreferrer">Envoyer un document pour un devis</a>
+      
+      <a href="/fr/traduction-certifiee/" class="btn-ghost">Documents personnels pour un visa ou des études</a>
+    </div>
+        <p class="hero-audience-note">Notaire ou avocat&nbsp;? <a href="/fr/cabinets-juridiques/">Voir le tarif cabinet →</a></p>
+        <p class="hero-audience-note">Vous apprenez l’anglais ou le français&nbsp;? <a href="/fr/cours/">Voir les cours →</a></p>
+  </div>
+  <div class="hero-portrait hero-logo-right">
+    <picture class="expert-headshot hero-portrait-pic">
+      <source srcset="/assets/images/portrait-hero.avif" type="image/avif">
+      <source srcset="/assets/images/portrait-hero.webp" type="image/webp">
+      <img src="/assets/images/portrait-hero.jpg" decoding="async" fetchpriority="high" alt="Azaël Iloki — Traducteur assermenté près la Cour d’appel de Lomé" class="hero-portrait-img" loading="lazy" width="1024" height="1024">
+    </picture>
+  </div>
+</div>
+</section>
+
+<section class="home-trust-bar" aria-label="Accréditations">
+  <div class="section-inner">
+    <div class="home-trust-chips">
+      
+      <span class="home-trust-chip"><svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Traducteur assermenté</span>
+      
+      <span class="home-trust-chip"><svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 21h18M4 21V9.5L12 4l8 5.5V21M9.5 21v-6h5v6M4 9.5h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Cour d’appel de Lomé</span>
+      
+      
+      <span class="home-trust-chip"><svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><!--google-rating:start-->5,0 ★ · 5 avis Google<!--google-rating:end--></span>
+      <span class="home-trust-chip"><svg class="inline-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM9 7h7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>ONG, institutions financières et entreprises depuis 2020</span>
+    </div>
+  </div>
+</section>
+
+<section class="home-doors" id="funnel-paths" aria-labelledby="funnel-paths-heading">
+  <div class="section-inner">
+    <h2 class="section-title" id="funnel-paths-heading">Dites-moi qui vous êtes, je vous montre par où commencer</h2>
+    <div class="hd-pillar">
+      <h3 class="hd-pillar-title">Traduction et services linguistiques</h3>
+      <div class="hd-grid">
+
+      <div class="hd-card" id="door-individual-translation">
+        <span class="hd-kicker">Vous êtes un particulier</span>
+        <h4 class="hd-title"><a class="hd-link" href="/fr/traduction-certifiee/">Un document personnel, un dossier de visa, des études</a></h4>
+        <ul class="hd-list">
+          <li><a href="/fr/traduction-certifiee/">Diplômes, actes d’état civil, casier judiciaire</a></li>
+          <li><a href="/fr/guides/documents-visa/">Dossiers de visa et d’admission</a></li>
+          <li><a href="/fr/transcription/">Enregistrements à verser à un dossier</a></li>
+        </ul>
+        <span class="hd-price">Dès 15&nbsp;000&nbsp;FCFA la page · devis sous 2&nbsp;h</span>
+        <figure class="hd-proof hd-proof--quote">
+          <blockquote class="hd-quote">«&nbsp;Traduction parfaite et très professionnelle.&nbsp;»</blockquote>
+          <figcaption class="hd-quote-by">— Jayson KOUMAGNANOU, sur Google · <a href="/fr/avis-clients/">Tous les avis</a></figcaption>
+        </figure>
+        <div class="hd-actions">
+          <a class="hd-cta" href="#quote-intake" data-quote-mode="translation">Demander un devis</a>
+          <a class="hd-sublink" href="/fr/traduction-certifiee/#certified-estimate">Comptez vos pages&nbsp;: estimation immédiate</a>
+          <a class="hd-sublink" href="/fr/tarifs/">Tous les tarifs</a>
+        </div>
+      </div>
+
+      <div class="hd-card" id="door-organisation-translation">
+        <span class="hd-kicker">Vous représentez une organisation</span>
+        <h4 class="hd-title"><a class="hd-link" href="/fr/business/">Un cabinet, une étude, une école, une ONG, une entreprise</a></h4>
+        <ul class="hd-list">
+          <li><a href="/fr/cabinets-juridiques/">Notaires, avocats, huissiers — tarif cabinet</a></li>
+          <li><a href="/fr/business/#svc-general">Contrats, statuts, rapports et audits</a></li>
+          <li><a href="/fr/interpretation/">Interprétation de réunions et de délégations</a></li>
+          <li><a href="/fr/transcription/">Transcription d’enregistrements</a></li>
+          <li><a href="/fr/contenu-web/">Contenu web et localisation SEO</a></li>
+        </ul>
+        <span class="hd-price">66–118&nbsp;FCFA le mot source, HT · devis sous 2&nbsp;h</span>
+        <p class="hd-proof hd-proof--fact">Répertoire numéroté et daté · NDA signé sur demande · facture pro forma et facture finale</p>
+        <div class="hd-actions">
+          <a class="hd-cta" href="#for-organisations">Parler de votre projet</a>
+          <a class="hd-sublink" href="/fr/business/">Services aux organisations</a>
+        </div>
+      </div>
+
+      </div>
+    </div>
+
+    <div class="hd-pillar">
+      <h3 class="hd-pillar-title">Formation et enseignement</h3>
+      <div class="hd-grid">
+
+      <div class="hd-card" id="door-individual-training">
+        <span class="hd-kicker">Vous êtes un particulier</span>
+        <h4 class="hd-title"><a class="hd-link" href="/fr/cours/">Cours d’anglais ou de français, préparation aux examens, anglais aéronautique</a></h4>
+        <ul class="hd-list">
+          <li><a href="/fr/cours/">Anglais général et français langue étrangère (FLE), A1–C2</a></li>
+          <li><a href="/fr/cours/#course-pricing-hub">Anglais des affaires et cours spécialisés</a></li>
+          <li><a href="/fr/soutien-scolaire/">Soutien scolaire BAC et BEPC</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Niveau 4 OACI (anglais aéronautique)</a></li>
+        </ul>
+        <span class="hd-price">Dès 35&nbsp;000&nbsp;FCFA les 4 séances en ligne · test de positionnement gratuit</span>
+        <p class="hd-proof hd-proof--fact">Plus de 8 ans d’enseignement des langues · test de positionnement CECRL</p>
+        <div class="hd-actions">
+          <a class="hd-cta" href="/fr/cours/">Découvrir les cours</a>
+          <a class="hd-sublink" href="/fr/cours/#process">Test de positionnement gratuit</a>
+          <a class="hd-sublink" href="#quote-intake" data-quote-mode="training">Poser une question sur les cours</a>
+        </div>
+      </div>
+
+      <div class="hd-card" id="door-organisation-training">
+        <span class="hd-kicker">Vous représentez une organisation</span>
+        <h4 class="hd-title"><a class="hd-link" href="/fr/business/#svc-training">La formation linguistique de votre équipe</a></h4>
+        <ul class="hd-list">
+          <li><a href="/fr/business/#svc-training">Cercles d’anglais des affaires et de français professionnel, à Lomé ou sur Zoom, avec un rapport mensuel RH</a></li>
+          <li><a href="/fr/business/#svc-training">Programmes sectoriels de 8 semaines</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Niveau 4 OACI pour compagnies aériennes et écoles de pilotage</a></li>
+        </ul>
+        <span class="hd-price">Dès 100&nbsp;000&nbsp;FCFA par mois, HT</span>
+        <p class="hd-proof hd-proof--fact">Plus de 8 ans d’enseignement des langues · test de positionnement CECRL</p>
+        <div class="hd-actions">
+          <a class="hd-cta" href="#for-organisations">Parler d’un programme de formation</a>
+          <a class="hd-sublink" href="/fr/business/#svc-training">La formation entreprise en détail</a>
+        </div>
+      </div>
+
+      </div>
+    </div>
+
+    <div class="svc-compact">
+      <div class="sc-group">
+        <h3 class="sc-title">Traduction et documents</h3>
+        <ul>
+          <li class="sc-item"><a href="/fr/traduction-certifiee/">Traduction certifiée</a><span class="sc-price">dès 15&nbsp;000&nbsp;FCFA / page</span></li>
+          <li class="sc-item"><a href="/fr/business/#svc-general">Traduction générale</a><span class="sc-price">66–118&nbsp;FCFA / mot</span></li>
+          <li class="sc-item"><a href="/fr/cabinets-juridiques/">Cabinets juridiques</a><span class="sc-price"><a href="/fr/tarifs/#plans-translation">Formules dès 50&nbsp;000&nbsp;FCFA / mois</a></span></li>
+          <li class="sc-item"><a href="/fr/transcription/">Transcription d’enregistrements</a><span class="sc-price">dès 4&nbsp;000&nbsp;FCFA / minute</span></li>
+          <li class="sc-item"><a href="/fr/interpretation/">Interprétation</a><span class="sc-price">Sur devis, sous 2&nbsp;h ouvrées</span></li>
+        </ul>
+      </div>
+      <div class="sc-group">
+        <h3 class="sc-title">Formation et contenu</h3>
+        <ul>
+          <li class="sc-item"><a href="/fr/business/#svc-training">Formation entreprise</a><span class="sc-price">dès 100&nbsp;000&nbsp;FCFA / mois</span></li>
+          <li class="sc-item"><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a><span class="sc-price">315&nbsp;000&nbsp;FCFA / 12 séances</span></li>
+          <li class="sc-item"><a href="/fr/contenu-web/">Contenu web et SEO</a><span class="sc-price">dès 180&nbsp;000&nbsp;FCFA / mois</span></li>
+        </ul>
+      </div>
+      <p class="sc-foot">Clients hors UEMOA&nbsp;: devis en dollars US&nbsp;; en euros sur demande.</p>
+      <p class="sc-foot"><a href="/fr/tarifs/">Voir la grille tarifaire complète →</a></p>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="home-about" id="about-expert" aria-label="À propos d’Azaël Iloki">
+  <div class="section-inner home-about-inner">
+    <div class="home-about-media">
+      <picture class="expert-headshot">
+        <source srcset="/assets/images/photos/photo-b-800.webp" type="image/webp">
+        <img src="/assets/images/photos/photo-b-800.jpg" alt="Azaël Iloki, traducteur assermenté, à Lomé" width="640" height="800" loading="lazy" style="border-radius:2px; box-shadow:0 12px 48px rgba(15,43,74,0.18);">
+      </picture>
+    </div>
+    <div class="home-about-copy">
+      <p class="home-about-text">Je suis Azaël Iloki, traducteur assermenté près la Cour d’appel de Lomé. Depuis 2020, ONG, institutions financières et entreprises me confient des documents à fort enjeu juridique et financier&nbsp;: contrats, audits, jugements, diplômes et dossiers d’immigration. Vous travaillez avec une seule personne responsable — confidentialité stricte. Votre traduction certifiée est faite par moi, personnellement, jamais sous-traitée. Fichiers supprimés trente jours après la livraison. Je préfère commencer par une discussion&nbsp;; le devis vient ensuite.</p>
+      <p class="home-about-line">Plus que des mots&nbsp;: une responsabilité engagée.</p>
+      <a href="/fr/a-propos/" class="home-about-link">En savoir plus sur moi →</a>
+    </div>
+  </div>
+</section>
+
+<section class="home-region" id="why-sworn" aria-labelledby="why-sworn-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Le corridor</span>
+    <h2 class="section-title" id="why-sworn-heading">L’Afrique de l’Ouest fonctionne en deux langues</h2>
+    <p class="hr-line">Un contrat rédigé à Accra se signe à Lomé. Un jugement rendu à Lagos est produit devant un tribunal togolais. Dès qu’une autorité togolaise reçoit la pièce, sa traduction doit être assermentée&nbsp;: sans le cachet d’un traducteur assermenté près la Cour d’appel de Lomé, la pièce n’a pas d’effet devant cette autorité — quelle que soit la qualité de la traduction.</p>
+    <p class="hr-line">C’est ce que je fais, depuis Lomé, et c’est ce qu’une agence installée à Londres ou à Toronto ne peut pas fournir.</p>
+    <p class="hr-line"><a class="home-about-link" href="/fr/afrique-de-louest/">Les dossiers transfrontaliers en Afrique de l’Ouest →</a></p>
+  </div>
+</section>
+
+<section class="home-orgs" id="for-organisations" aria-labelledby="for-organisations-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Pour les organisations</span>
+    <h2 class="section-title" id="for-organisations-heading">Une seule proposition pour vos besoins de traduction et de formation</h2>
+    <div class="ho-grid">
+      <ol class="ho-steps">
+        <li class="ho-step"><span class="ho-num">1</span><div><h3 class="ho-step-title">Prise de contact</h3><p class="ho-step-text">Écrivez-moi par courriel ou sur WhatsApp, ou réservez un appel découverte. Parlez-moi de votre organisation, des documents ou de l’équipe, et de votre échéance.</p></div></li>
+        <li class="ho-step"><span class="ho-num">2</span><div><h3 class="ho-step-title">Évaluation des besoins</h3><p class="ho-step-text">Documents&nbsp;: volume, délai et autorité destinataire. Formation&nbsp;: niveau et objectif de l’équipe — anglais des affaires, français professionnel ou communication internationale.</p></div></li>
+        <li class="ho-step"><span class="ho-num">3</span><div><h3 class="ho-step-title">Proposition sur mesure et facture pro forma</h3><p class="ho-step-text">Un seul devis pour ce dont vous avez besoin&nbsp;: prix, délai ou séances, et format. La facture pro forma l’accompagne. Aucun engagement à ce stade.</p></div></li>
+        <li class="ho-step"><span class="ho-num">4</span><div><h3 class="ho-step-title">Validation et exécution</h3><p class="ho-step-text">Paiement complet ou bon de commande autorisé, puis le travail commence à la date convenue. Facture finale à la livraison.</p></div></li>
+      </ol>
+      <aside class="ho-box" aria-labelledby="ho-box-heading">
+        <h3 class="ho-box-title" id="ho-box-heading">Ce que reçoivent les organisations</h3>
+        <ul class="ho-box-list">
+          <li>NDA signé sur demande, avant tout envoi de fichier</li>
+          <li>Facture pro forma et facture finale pour chaque commande, en FCFA, ou en dollars US hors UEMOA</li>
+          <li>Virement bancaire (Ecobank Togo, Orabank Togo) ou virement SWIFT</li>
+          <li>Un rapport mensuel RH pour les Cercles de formation entreprise</li>
+          <li>Fichiers supprimés 30&nbsp;jours après livraison, ou immédiatement sur demande</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="ho-actions">
+      <a class="btn-primary ho-cta" href="#quote-intake" data-quote-mode="corporate">Demander une proposition</a>
+      <a class="btn-secondary ho-cta" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Réserver un appel découverte</a>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="reviews reviews--has-reviews" id="reviews" aria-labelledby="reviews-heading">
+  <div class="section-inner">
+    
+    <h2 class="section-title" id="reviews-heading">Ce que disent les clients</h2>
+    <div class="reviews-grid" id="reviewsGrid"><!--reviews:start--><div class="review-card"><div class="rv-stars">★★★★★<span class="rv-service">Traduction certifiée</span><a class="rv-source" href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" target="_blank" rel="noopener noreferrer">Google</a></div><p class="rv-text" lang="fr">« Très réactif et très pro. Je recommande Azael pour toutes vos traductions officielles. »</p><p class="rv-author">— Toganim Sarl</p></div><div class="review-card"><div class="rv-stars">★★★★★<span class="rv-service">Traduction certifiée</span><a class="rv-source" href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" target="_blank" rel="noopener noreferrer">Google</a></div><p class="rv-text" lang="fr">« Traduction parfaite et très professionnelle. Je le recommande fortement. 🙏🏼 »</p><p class="rv-author">— Jayson KOUMAGNANOU</p></div><div class="review-card"><div class="rv-stars">★★★★★<span class="rv-service">Traduction certifiée</span><a class="rv-source" href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" target="_blank" rel="noopener noreferrer">Google</a></div><p class="rv-text" lang="en">« I got my papers translated and I am very satisfied. The quality of the service is top notch. I would recommend it to anyone »</p><p class="rv-author">— Racoon Castellanos</p></div><div class="review-card"><div class="rv-stars">★★★★★<span class="rv-service">Traduction certifiée</span><a class="rv-source" href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" target="_blank" rel="noopener noreferrer">Google</a></div><p class="rv-text" lang="fr">« Un travail plus que parfait »</p><p class="rv-author">— Richilde BASSALBIA</p></div><div class="review-card"><div class="rv-stars">★★★★★<span class="rv-service">Traduction certifiée</span><a class="rv-source" href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" target="_blank" rel="noopener noreferrer">Google</a></div><p class="rv-text" lang="fr">« Je suis satisfait du service. Mr Azaël est sympathique et très serviable. »</p><p class="rv-author">— yves Domasseh Akuete</p></div><div class="review-card"><div class="rv-stars">★★★★☆<span class="rv-service">Traduction certifiée</span><span class="rv-origin">Avis laissé sur ce site</span></div><p class="rv-text" lang="en">« I had a good experience with Azael service specially for the certified translation of documents for UK visa application of a group of students traveling for an immersion program. The service was good and appreciable. »</p><p class="rv-author">— Joao Gracio Dos reis · Togo</p></div><!--reviews:end--></div>
+    <div class="reviews-cta">
+      <a href="/fr/avis-clients/" class="btn-secondary reviews-all-btn">Voir tous les avis</a>
+      
+      <a href="https://maps.app.goo.gl/rxfDgnqqEwygiFPv6" class="google-review-btn" target="_blank" rel="noopener noreferrer"><svg class="google-review-btn__star" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2l2.9 6.26 6.6.72-4.9 4.5 1.35 6.52L12 16.9 6.05 20l1.35-6.52-4.9-4.5 6.6-.72z"/></svg><span>Laisser un avis Google</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="home-steps" id="process" aria-labelledby="process-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Déroulement</span>
+    <h2 class="section-title" id="process-heading">Comment ça se passe, pour une traduction ou un cours</h2>
+    <div class="hs-tracks">
+    <div class="hs-track">
+      <h3 class="hs-track-title" id="process-translation">Pour une traduction</h3>
+      <ol class="hs-list" aria-labelledby="process-translation">
+        <li class="hs-step"><span class="hs-num">1</span><span class="hs-text"><strong>Vous m’envoyez le ou les documents.</strong> Une photo nette suffit — par <a href="#quote-intake" data-quote-mode="translation">le formulaire de devis</a>, par WhatsApp, par courriel, ou téléversez-les via <a href="https://www.dropbox.com/request/cirilxh9yeeqfvbcdw6e" target="_blank" rel="noopener noreferrer">le lien d’envoi Dropbox</a>, sans créer de compte. Pas besoin de l’original.</span></li>
+        <li class="hs-step"><span class="hs-num">2</span><span class="hs-text"><strong>Vous recevez le devis sous 2 heures ouvrées.</strong> Prix exact, délai, mode de livraison. Sans engagement.</span></li>
+        <li class="hs-step"><span class="hs-num">3</span><span class="hs-text"><strong>Vous confirmez et vous réglez.</strong> Virement, Ecobank Mobile, Moov Money Flooz, Mixx ou espèces à Lomé. Facture pro forma sur demande.</span></li>
+        <li class="hs-step"><span class="hs-num">4</span><span class="hs-text"><strong>Vous recevez le document cacheté.</strong> PDF signé, papier au retrait à Lomé ou par coursier partout au Togo.</span></li>
+      </ol>
+      <p class="hs-foot"><a href="/fr/faq/">Toutes les questions fréquentes →</a></p>
+    </div>
+    <div class="hs-track">
+      <h3 class="hs-track-title" id="process-training">Pour commencer une formation</h3>
+      <ol class="hs-list" aria-labelledby="process-training">
+        <li class="hs-step"><span class="hs-num">1</span><span class="hs-text"><strong>Vous réservez un appel découverte gratuit de 30 minutes.</strong> Choisissez un créneau sur <a href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Calendly</a>, ou <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20des%20informations%20sur%20les%20cours%20de%20langues.%0A%0ALangue%C2%A0%3A%0ANiveau%20actuel%C2%A0%3A%0AFormat%20souhait%C3%A9%20(en%20ligne%20%2F%20en%20pr%C3%A9sentiel)%C2%A0%3A" target="_blank" rel="noopener noreferrer">écrivez-moi sur WhatsApp</a>.</span></li>
+        <li class="hs-step"><span class="hs-num">2</span><span class="hs-text"><strong>Nous parlons de vos besoins.</strong> Votre niveau actuel, vos objectifs, vos disponibilités et le format — en ligne par Zoom ou en présentiel à Lomé.</span></li>
+        <li class="hs-step"><span class="hs-num">3</span><span class="hs-text"><strong>Vous passez le test de positionnement gratuit (1&nbsp;h).</strong> Un bilan de niveau avant de choisir votre forfait, pas une séance de cours. Aucune préparation requise. Il situe votre niveau sur l’échelle CECRL, de A1 à C2.</span></li>
+        <li class="hs-step"><span class="hs-num">4</span><span class="hs-text"><strong>Vous démarrez avec votre plan personnalisé.</strong> Un plan d’apprentissage construit selon votre niveau et vos objectifs, et des séances régulières selon votre emploi du temps.</span></li>
+      </ol>
+      <p class="hs-foot"><a href="/fr/cours/">Voir les cours et les forfaits mensuels →</a></p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<div id="quote-intake" class="quote-intake-anchor" tabindex="-1"></div>
+<section class="contact" id="home-quote" aria-labelledby="home-quote-heading">
+  <div class="section-inner">
+    <h2 class="section-title light" id="home-quote-heading">Demander un devis ou une proposition</h2>
+    <p class="contact-intro">Choisissez ce qu’il vous faut&nbsp;: une traduction, des cours, ou une proposition pour votre organisation. Vous recevez ma réponse sous 2&nbsp;heures ouvrées.</p>
+    <div class="contact-grid">
+      <form class="cf-form qf" id="quick-contact" novalidate action="https://api.web3forms.com/submit" method="POST" data-qf>
+        <input type="hidden" name="access_key" value="39964717-2125-43c0-8e1c-96cb1fb0fd83">
+        <input type="hidden" name="subject" value="Website Enquiry — Azaël Iloki Website">
+        <input type="hidden" name="from_name" value="Website Contact Form">
+        <div class="cf-honeypot" aria-hidden="true" hidden>
+          <label for="cf-website">Website</label>
+          <input class="cf-input" id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <ol class="qf-contract" aria-label="Comment se passe une demande">
+          <li>Vous m’envoyez les détails, et le fichier si vous l’avez.</li>
+          <li>Sous 2&nbsp;heures ouvrées, je réponds avec un prix ferme et les détails pratiques, ou avec une ou deux questions.</li>
+          <li>Vous décidez. Rien n’est engagé avant votre confirmation, et «&nbsp;non merci&nbsp;» est une réponse tout à fait acceptable.</li>
+        </ol>
+        <fieldset class="qf-modes">
+          <legend class="cf-label">De quoi avez-vous besoin&nbsp;?</legend>
+          <div class="qf-seg">
+            <input type="radio" id="qf-mode-translation" name="mode" value="translation" checked><label for="qf-mode-translation">Traduction</label>
+            <input type="radio" id="qf-mode-transcription" name="mode" value="transcription"><label for="qf-mode-transcription">Transcription</label>
+            <input type="radio" id="qf-mode-interpreting" name="mode" value="interpreting"><label for="qf-mode-interpreting">Interprétation</label>
+            <input type="radio" id="qf-mode-training" name="mode" value="training"><label for="qf-mode-training">Formation</label>
+            <input type="radio" id="qf-mode-organisation" name="mode" value="organisation"><label for="qf-mode-organisation">Pour une organisation</label>
+          </div>
+        </fieldset>
+        <div class="cf-field">
+          <label class="cf-label" for="cf-name">Nom complet</label>
+          <input class="cf-input" id="cf-name" name="name" type="text" required aria-required="true" autocomplete="name">
+        </div>
+        <div class="cf-field">
+          <label class="cf-label" for="cf-email">Courriel</label>
+          <input class="cf-input" id="cf-email" name="email" type="email" required aria-required="true" autocomplete="email" aria-describedby="qf-privacy">
+        </div>
+        <div class="cf-field">
+          <label class="cf-label" for="qf-whatsapp">Numéro WhatsApp <span class="qf-opt">(facultatif)</span></label>
+          <input class="cf-input" id="qf-whatsapp" name="whatsapp" type="tel" autocomplete="tel" aria-describedby="qf-privacy">
+          <p class="qf-hint" id="qf-privacy">Utilisés uniquement pour répondre à cette demande. Jamais transmis, jamais ajoutés à une liste de diffusion.</p>
+        </div>
+        <fieldset class="qf-panel" data-mode="translation">
+          <legend class="qf-legend">Votre document</legend>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-doc-type">Type de document <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-doc-type" name="document_type">
+              <option value="">Choisir…</option>
+              <option value="Acte de naissance / mariage">Acte de naissance / mariage</option>
+              <option value="Diplôme / relevé de notes">Diplôme / relevé de notes</option>
+              <option value="Identité / passeport">Identité / passeport</option>
+              <option value="Casier judiciaire">Casier judiciaire</option>
+              <option value="Document judiciaire">Document judiciaire</option>
+              <option value="Procuration / acte notarié">Procuration / acte notarié</option>
+              <option value="Contrat, acte de société ou rapport">Contrat, acte de société ou rapport</option>
+              <option value="Plusieurs documents (dossier visa ou études)">Plusieurs documents (dossier visa ou études)</option>
+              <option value="Site web, articles ou newsletters (formule de contenu mensuelle)" data-key="content">Site web, articles ou newsletters (formule de contenu mensuelle)</option>
+              <option value="Enregistrement audio ou vidéo" data-key="recording" data-switch="transcription">Enregistrement audio ou vidéo</option>
+              <option value="Autre document officiel">Autre document officiel</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-direction">Sens de traduction <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-direction" name="direction">
+              <option value="">Choisir…</option>
+              <option value="Français → anglais">Français → anglais</option>
+              <option value="Anglais → français">Anglais → français</option>
+              <option value="Les deux sens">Les deux sens</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-volume">Nombre de pages, ou nombre de mots approximatif <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-volume" name="volume" type="text" placeholder="ex. 3 pages" autocomplete="off">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-authority">Autorité destinataire <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-authority" name="receiving_authority" type="text" placeholder="ex. tribunal ou ministère togolais, ambassade, université" autocomplete="off">
+          </div>
+        </fieldset>
+        <fieldset class="qf-panel" data-mode="transcription">
+          <legend class="qf-legend">Votre enregistrement</legend>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-rec-length">Durée de l’enregistrement, en minutes <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-rec-length" name="recording_minutes" type="text" placeholder="ex. 45" autocomplete="off" inputmode="numeric">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-speakers">Nombre de personnes qui parlent <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-speakers" name="speakers">
+              <option value="">Choisir…</option>
+              <option value="1–2">1–2</option>
+              <option value="3 ou plus">3 ou plus</option>
+              <option value="Je ne sais pas">Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-quality">Qualité du son <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-quality" name="audio_quality">
+              <option value="">Choisir…</option>
+              <option value="Claire">Claire</option>
+              <option value="Bruitée ou dégradée">Bruitée ou dégradée</option>
+              <option value="Je ne sais pas">Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-spoken">Langue parlée <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-spoken" name="language_spoken">
+              <option value="">Choisir…</option>
+              <option value="Français" data-key="fr" data-stamp>Français</option>
+              <option value="Anglais" data-key="en" data-stamp>Anglais</option>
+              <option value="Éwé" data-key="ee">Éwé</option>
+              <option value="Kabiyè" data-key="kbp">Kabiyè</option>
+              <option value="Tem" data-key="kdh">Tem</option>
+              <option value="Autre" data-key="other">Autre</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-back">Ce qu’il vous faut <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-back" name="deliverable">
+              <option value="">Choisir…</option>
+              <option value="Transcription seule" data-key="transcript">Transcription seule</option>
+              <option value="Transcription et traduction" data-key="translation">Transcription et traduction</option>
+              <option value="Version bilingue français–anglais sous mon cachet" data-key="stamp" data-stamp-only>Version bilingue français–anglais sous mon cachet</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-purpose">Usage <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-purpose" name="recording_purpose">
+              <option value="">Choisir…</option>
+              <option value="Audience ou dossier judiciaire">Audience ou dossier judiciaire</option>
+              <option value="Réunion">Réunion</option>
+              <option value="Entretien ou recherche">Entretien ou recherche</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+        </fieldset>
+        <fieldset class="qf-panel qf-panel--shared" data-mode="translation transcription">
+          <div class="cf-field">
+            <label class="cf-label" for="qf-deadline">Pour quand, et quelle date se trouve derrière&nbsp;? <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-deadline" name="deadline" type="text" placeholder="ex. rendez-vous visa le 12 mars" autocomplete="off">
+          </div>
+          <div class="qf-upload">
+            <p class="cf-label">Votre fichier <span class="qf-opt">(facultatif)</span></p>
+            <a class="send-doc__btn" href="https://www.dropbox.com/request/cirilxh9yeeqfvbcdw6e" target="_blank" rel="noopener noreferrer">Envoyer votre document</a>
+            <p class="send-doc__note">Aucun compte requis. Les fichiers restent confidentiels et sont supprimés 30 jours après livraison.</p>
+            <p class="qf-hint qf-only" data-mode="transcription">Les fichiers audio et vidéo sont acceptés, jusqu’à 1&nbsp;Go par fichier. Pour un enregistrement plus lourd, envoyez un lien WeTransfer ou Google Drive sur WhatsApp ou par courriel.</p>
+            <p class="qf-hint">Vous pouvez aussi l’envoyer après le devis, ou sur WhatsApp.</p>
+          </div>
+        </fieldset>
+        <p class="qf-step" data-mode="transcription">J’écoute l’enregistrement avant d’envoyer le devis.</p>
+        <fieldset class="qf-panel" data-mode="interpreting">
+          <legend class="qf-legend">Votre mission</legend>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-dates">Date(s) <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-int-dates" name="interpreting_dates" type="text" placeholder="ex. 14 et 15 mars" autocomplete="off">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-place">Lieu <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-int-place" name="interpreting_place">
+              <option value="">Choisir…</option>
+              <option value="Lomé">Lomé</option>
+              <option value="Ailleurs au Togo">Ailleurs au Togo</option>
+              <option value="En ligne">En ligne</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-duration">Durée <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-int-duration" name="interpreting_duration">
+              <option value="">Choisir…</option>
+              <option value="Demi-journée (4 h au plus)">Demi-journée (4&nbsp;h au plus)</option>
+              <option value="Journée (7 h au plus)">Journée (7&nbsp;h au plus)</option>
+              <option value="Plusieurs jours">Plusieurs jours</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-type">Type <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-int-type" name="interpreting_type">
+              <option value="">Choisir…</option>
+              <option value="De liaison">De liaison</option>
+              <option value="Consécutive">Consécutive</option>
+              <option value="Accompagnement ou visite de terrain">Accompagnement ou visite de terrain</option>
+              <option value="Je ne sais pas">Je ne sais pas</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-people">Nombre de participants <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-int-people" name="participants" type="text" placeholder="ex. 12" autocomplete="off" inputmode="numeric">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-int-subject">Sujet et contexte <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-int-subject" name="interpreting_subject" type="text" placeholder="ex. réunion avec un bailleur, visite de terrain" autocomplete="off">
+          </div>
+          <fieldset class="qf-checks">
+            <legend class="cf-label">Documents disponibles pour la préparation&nbsp;? <span class="qf-opt">(facultatif)</span></legend>
+            <label class="qf-check"><input type="radio" name="preparation_documents" value="Oui" id="qf-int-docs-1"> Oui</label>
+            <label class="qf-check"><input type="radio" name="preparation_documents" value="Non" id="qf-int-docs-2"> Non</label>
+          </fieldset>
+        </fieldset>
+        <p class="qf-step" data-mode="interpreting">L’interprétation est chiffrée à chaque mission. Un briefing préalable est offert.</p>
+        <fieldset class="qf-panel" data-mode="training">
+          <legend class="qf-legend">Vos cours</legend>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-language">Langue à apprendre <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-language" name="language">
+              <option value="">Choisir…</option>
+              <option value="Anglais">Anglais</option>
+              <option value="Français">Français</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-goal">Objectif <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-goal" name="goal">
+              <option value="">Choisir…</option>
+              <option value="Cours général" data-key="general">Cours général</option>
+              <option value="Cours spécialisé (affaires, juridique, ONG, finance)" data-key="specialised">Cours spécialisé (affaires, juridique, ONG, finance)</option>
+              <option value="Préparation au niveau 4 OACI" data-key="icao">Préparation au niveau 4 OACI</option>
+              <option value="Maintien du niveau 4" data-key="maintenance">Maintien du niveau 4</option>
+              <option value="Soutien scolaire BAC / BEPC" data-key="tutoring">Soutien scolaire BAC / BEPC</option>
+              <option value="Coaching pour cadres" data-key="coaching">Coaching pour cadres</option>
+              <option value="Séance d’essai (une fois par apprenant)" data-key="trial">Séance d’essai (une fois par apprenant)</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-format">Format <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-format" name="format">
+              <option value="">Choisir…</option>
+              <option value="En ligne par Zoom">En ligne par Zoom</option>
+              <option value="En présentiel à Lomé">En présentiel à Lomé</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-level">Niveau actuel <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-level" name="level">
+              <option value="">Choisir…</option>
+              <option value="Débutant (A1)">Débutant (A1)</option>
+              <option value="Élémentaire (A2)">Élémentaire (A2)</option>
+              <option value="Intermédiaire (B1)">Intermédiaire (B1)</option>
+              <option value="Intermédiaire avancé (B2)">Intermédiaire avancé (B2)</option>
+              <option value="Avancé (C1)">Avancé (C1)</option>
+              <option value="Maîtrise (C2)">Maîtrise (C2)</option>
+              <option value="Je ne sais pas — je passerai le test de positionnement">Je ne sais pas — je passerai le test de positionnement</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-target-date">Visez-vous une date précise&nbsp;? <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-target-date" name="target_date" type="text" placeholder="ex. examen, entretien, départ, contrôle OACI" autocomplete="off">
+          </div>
+        </fieldset>
+        <fieldset class="qf-panel" data-mode="organisation">
+          <legend class="qf-legend">Votre organisation</legend>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-org-type">Type d’organisation <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-org-type" name="organisation_type">
+              <option value="">Choisir…</option>
+              <option value="Cabinet d’avocats ou étude notariale" data-key="law-firm">Cabinet d’avocats ou étude notariale</option>
+              <option value="Entreprise" data-key="company">Entreprise</option>
+              <option value="Banque ou institution financière" data-key="bank">Banque ou institution financière</option>
+              <option value="ONG ou organisation internationale" data-key="ngo">ONG ou organisation internationale</option>
+              <option value="École ou université" data-key="school">École ou université</option>
+              <option value="Autre" data-key="other">Autre</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-org">Nom de l’organisation <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-org" name="organisation" type="text" autocomplete="organization">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-need">Besoin <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-need" name="need">
+              <option value="">Choisir…</option>
+              <option value="Traduction ponctuelle" data-key="one-off">Traduction ponctuelle</option>
+              <option value="Formule de traduction mensuelle" data-key="plan">Formule de traduction mensuelle</option>
+              <option value="Transcription" data-key="transcription">Transcription</option>
+              <option value="Interprétation" data-key="interpreting">Interprétation</option>
+              <option value="Formule de contenu web" data-key="content">Formule de contenu web</option>
+              <option value="Formation du personnel (Cercles entreprise)" data-key="training">Formation du personnel (Cercles entreprise)</option>
+              <option value="Le Cercle des juristes bilingues" data-key="cercle">Le Cercle des juristes bilingues</option>
+              <option value="Plusieurs de ces besoins" data-key="several">Plusieurs de ces besoins</option>
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-size">Taille de l’équipe ou volume estimé <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-size" name="team_size_or_volume" type="text" placeholder="ex. 6 collaborateurs, ou environ 40 pages par mois" autocomplete="off">
+          </div>
+          <fieldset class="qf-checks">
+            <legend class="cf-label">Quels documents administratifs vous faut-il&nbsp;? <span class="qf-opt">(facultatif)</span></legend>
+            <label class="qf-check"><input type="checkbox" name="paperwork" value="Facture pro forma" id="qf-paper-1"> Facture pro forma</label>
+            <label class="qf-check"><input type="checkbox" name="paperwork" value="Bon de commande" id="qf-paper-2"> Bon de commande</label>
+            <label class="qf-check"><input type="checkbox" name="paperwork" value="NDA avant l’envoi des fichiers" id="qf-paper-3"> NDA avant l’envoi des fichiers</label>
+            <label class="qf-check"><input type="checkbox" name="paperwork" value="Devis en dollars US" id="qf-paper-4"> Devis en dollars US</label>
+          </fieldset>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-approver">Qui valide le budget&nbsp;? <span class="qf-opt">(facultatif)</span></label>
+            <input class="cf-input" id="qf-approver" name="budget_approver" type="text" autocomplete="off">
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="qf-budget">Budget mensuel indicatif, HT <span class="qf-opt">(facultatif)</span></label>
+            <select class="cf-select" id="qf-budget" name="monthly_budget">
+              <option value="">Choisir…</option>
+              <option value="Moins de 100 000 FCFA">Moins de 100&nbsp;000 FCFA</option>
+              <option value="100 000–200 000 FCFA">100&nbsp;000–200&nbsp;000 FCFA</option>
+              <option value="200 000–400 000 FCFA">200&nbsp;000–400&nbsp;000 FCFA</option>
+              <option value="Plus de 400 000 FCFA">Plus de 400&nbsp;000 FCFA</option>
+              <option value="Je ne sais pas encore">Je ne sais pas encore</option>
+            </select>
+          </div>
+        </fieldset>
+        <p class="qf-step" data-mode="organisation" data-type="law-firm" hidden>Les cabinets d’avocats et les études notariales ont leurs propres tarifs et trois formules mensuelles&nbsp;: Accès prioritaire, Prescripteur et Prescripteur Plus.</p>
+        <p class="qf-step" data-mode="organisation" data-type="company bank ngo" hidden>Le Plan Documents est fait pour les organisations qui planifient leurs documents sur l’année.</p>
+        <p class="qf-step" data-mode="organisation" data-type="school" hidden>Le Plan Établissements est fait pour les écoles qui envoient des dossiers d’élèves chaque année.</p>
+        <div class="cf-field">
+          <label class="cf-label" for="qf-source">Comment m’avez-vous trouvé&nbsp;? <span class="qf-opt">(facultatif)</span></label>
+          <select class="cf-select" id="qf-source" name="found_via">
+            <option value="">Choisir…</option>
+            <option value="Recherche Google">Recherche Google</option>
+            <option value="Google Maps">Google Maps</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="Un client ou un confrère">Un client ou un confrère</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="Appel d’offres ONU (UNGM)">Appel d’offres ONU (UNGM)</option>
+            <option value="Autre">Autre</option>
+          </select>
+        </div>
+        <div class="cf-field">
+          <label class="cf-label" for="cf-message">Autre chose à savoir&nbsp;? <span class="qf-opt">(facultatif)</span></label>
+          <textarea class="cf-textarea" id="cf-message" name="message" autocomplete="off"></textarea>
+        </div>
+        <div class="cf-check">
+          <input id="cf-consent" name="consent" type="checkbox" required aria-required="true">
+          <label for="cf-consent">J’accepte d’être contacté(e) au sujet de cette demande. Voir la <a href="/fr/privacy.html">politique de confidentialité</a>.</label>
+        </div>
+        <div class="cf-error" id="cf-error" role="alert"></div>
+        <div class="cf-form-actions">
+          <button type="submit" class="cf-submit" data-label-translation="Obtenir mon devis" data-label-transcription="Obtenir mon devis" data-label-interpreting="Obtenir mon devis" data-label-training="Me renseigner sur les cours" data-label-organisation="Demander une proposition">Obtenir mon devis</button>
+          <a class="cf-wa-btn qf-wa" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis." target="_blank" rel="noopener noreferrer">Envoyer plutôt sur WhatsApp</a>
+        </div>
+        <div class="cf-success" id="cf-success" role="status" tabindex="-1">
+          <p class="qf-ok">Bien reçu. Je vous réponds sous 2&nbsp;heures ouvrées, du lundi au vendredi de 8&nbsp;h à 20&nbsp;h, le samedi de 8&nbsp;h à 18&nbsp;h (GMT).</p>
+          <p class="qf-next" data-mode="translation">Le document est sur votre téléphone&nbsp;? <a href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer">Envoyez-le sur WhatsApp maintenant</a>.</p>
+          <p class="qf-next" data-mode="training"><a href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">Réservez votre appel découverte gratuit</a> en attendant.</p>
+          <p class="qf-next" data-mode="organisation">Besoin d’un NDA d’abord&nbsp;? Dites-le dans votre réponse.</p>
+        </div>
+      </form>
+      <aside class="qf-aside" aria-label="Autres moyens de me joindre">
+        <div class="send-doc">
+          <p class="send-doc__alt">Vous préférez écrire directement&nbsp;?<br>Par courriel&nbsp;: <a href="mailto:contact@azaeliloki.com">contact@azaeliloki.com</a><br>Sur WhatsApp&nbsp;: <a href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer">+228&nbsp;79&nbsp;71&nbsp;62&nbsp;58</a><br>Ou <a href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer">réservez un appel découverte</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+</main>
+
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        
+        <p class="af__lead-eyebrow">Devis gratuit sous 2&nbsp;h ouvrées</p>
+        
+        <h2 class="af__lead-title">Dites-moi ce que vous avez à faire traduire.</h2>
+        
+        <p class="af__lead-sub">lun.–ven. 8&nbsp;h–20&nbsp;h · sam. 8&nbsp;h–18&nbsp;h (GMT+0)</p>
+      </div>
+      
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/fr/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Demander un devis gratuit</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Réserver un appel</a>
+      </div>
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        
+        <p class="af__tag">Traducteur assermenté · FR ↔ EN · Lomé, Togo</p>
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Assermenté · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <nav class="af__col" aria-label="Parcours">
+        <h3 class="af__h">Parcours</h3>
+        <ul class="af__links">
+          <li><a href="/fr/cabinets-juridiques/">Cabinets juridiques</a></li>
+          <li><a href="/fr/business/#svc-general">Traduction générale</a></li>
+          <li><a href="/fr/interpretation/">Interprétation</a></li>
+          <li><a href="/fr/transcription/">Transcription</a></li>
+          <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+          <li><a href="/fr/afrique-de-louest/">Afrique de l’Ouest</a></li>
+          <li><a href="/fr/traduction-certifiee/">Traduction certifiée</a></li>
+          <li><a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+          <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+          <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+          <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Informations">
+        <h3 class="af__h">Informations</h3>
+        <ul class="af__links">
+          <li><a href="/fr/a-propos/">À propos</a></li>
+          <li><a href="/fr/avis-clients/">Avis clients</a></li>
+          <li><a href="/fr/faq/">FAQ</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+          <li><a href="/fr/conditions/">Conditions générales</a></li>
+          <li><a href="/fr/privacy.html">Confidentialité</a></li>
+          <li><a href="/fr/plan-du-site/">Plan du site</a></li>
+          <li><a href="/fr/#funnel-paths">Tous les parcours</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    
+    <p class="af__legal">© 2026 Azaël Iloki · Traducteur assermenté</p>
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · Afrique de l’Ouest</span></span>
+    
+    <div class="af__lang" role="group" aria-label="Langue">
+      <a href="/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=2194c091" defer></script>
+<script src="../assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="../assets/js/script.js?v=aa51d263" defer></script>
+<script src="../assets/js/quick-contact.js?v=c45daa4f" defer></script>
+</body>
+</html>
