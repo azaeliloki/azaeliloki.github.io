@@ -1,0 +1,69 @@
+/* Q0-web-v1 · Formulaire « Évaluer mes besoins »
+ * Fonts are inherited from the site. Map the variables below to the site's own colours. */
+#needs-form {
+  --nf-accent: var(--navy);
+  --nf-text: var(--navy);
+  --nf-muted: var(--muted-on-light);
+  --nf-border: var(--muted-on-light);
+  --nf-bg: var(--white);
+  --nf-error: #B3261E;
+  --nf-radius: var(--radius);
+  max-width: 40rem;
+  color: var(--nf-text);
+}
+#needs-form *, #needs-form *::before, #needs-form *::after { box-sizing: border-box; }
+
+.nf-form { display: grid; gap: 1.5rem; }
+.nf-intro { padding: 0.9rem 1rem; border-left: 3px solid var(--nf-accent); background: var(--nf-bg); }
+.nf-intro p { margin: 0; }
+.nf-intro p + p { margin-top: 0.35rem; }
+.nf-intro a { color: inherit; font-weight: 600; }
+.nf-section { display: grid; gap: 1.5rem; border: 0; padding: 0; margin: 0; min-width: 0; }
+.nf-section[hidden], .nf-field[hidden] { display: none; }
+.nf-section-title {
+  font-size: 1.15em; font-weight: 600; padding: 0; margin-bottom: 0.25rem;
+  border-top: 1px solid var(--nf-border); padding-top: 1.25rem; width: 100%;
+}
+.nf-field { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 0.5rem; }
+.nf-field > legend, .nf-field > label { font-weight: 600; padding: 0; margin-bottom: 0.5rem; }
+.nf-req { color: var(--nf-error); }
+.nf-hint { margin: -0.25rem 0 0; font-size: 0.9em; color: var(--nf-muted); }
+
+.nf-options { display: grid; gap: 0.5rem; }
+.nf-option {
+  display: flex; align-items: flex-start; gap: 0.6rem; cursor: pointer;
+  padding: 0.65rem 0.8rem; border: 1px solid var(--nf-border); border-radius: var(--nf-radius);
+  background: var(--nf-bg); font-weight: 400; line-height: 1.35;
+}
+.nf-option:has(input:checked) { border-color: var(--nf-accent); box-shadow: inset 0 0 0 1px var(--nf-accent); }
+.nf-option input { margin: 0.15rem 0 0; accent-color: var(--nf-accent); flex: none; }
+
+#needs-form input[type=text], #needs-form input:not([type]), #needs-form input[type=tel], #needs-form input[type=email], #needs-form textarea, #needs-form select {
+  width: 100%; font: inherit; color: inherit; padding: 0.65rem 0.8rem;
+  border: 1px solid var(--nf-border); border-radius: var(--nf-radius); background: var(--nf-bg);
+}
+#needs-form textarea { resize: vertical; min-height: 4.5rem; }
+#needs-form .nf-other:disabled { display: none; }
+#needs-form :focus-visible { outline: 2px solid var(--nf-accent); outline-offset: 2px; }
+.nf-tried :invalid { border-color: var(--nf-error); }
+
+.nf-consent label { display: flex; gap: 0.6rem; align-items: flex-start; font-weight: 400; font-size: 0.92em; line-height: 1.45; cursor: pointer; }
+.nf-consent input { margin-top: 0.25rem; accent-color: var(--nf-accent); flex: none; }
+
+.nf-submit {
+  justify-self: start; font: inherit; font-weight: 600; cursor: pointer;
+  padding: 0.75rem 1.75rem; border: 0; border-radius: var(--nf-radius);
+  background: var(--nf-accent); color: #fff;
+}
+.nf-submit[hidden] { display: none; }
+.nf-submit:disabled { opacity: 0.6; cursor: progress; }
+.nf-status { margin: 0; color: var(--nf-error); min-height: 1.2em; }
+.nf-status:empty { display: none; }
+.nf-status a { color: inherit; }
+
+.nf-thanks { padding: 1.5rem; border: 1px solid var(--nf-border); border-radius: var(--nf-radius); }
+.nf-thanks h2 { margin: 0 0 0.5rem; font-size: 1.25em; }
+.nf-thanks p { margin: 0; }
+.nf-thanks:focus { outline: none; }
+
+.nf-hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
