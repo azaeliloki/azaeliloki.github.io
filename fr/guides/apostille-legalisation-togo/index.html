@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'guides/visa-immigration-guide-togo': 'guides/guide-visa-immigration-togo', 'guides/togo-visa-residence-card-foreigners': 'guides/demarches-etrangers-togo-visa-carte-de-sejour', 'guides/translation-vs-equivalence': 'guides/traduction-equivalence-diplome', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos', 'assess-my-needs': 'evaluer-mes-besoins' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Apostille et légalisation au Togo (guide 2026)</title>
+<meta name="description" content="Le Togo applique-t-il l’apostille&nbsp;? État, dates, les 5 étapes de la légalisation et quand elle est inutile. Mis à jour en décembre 2026.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/fr/guides/apostille-legalisation-togo/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/guides/apostille-legalisation-togo/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/guides/apostille-legalisation-togo/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/guides/apostille-legalisation-togo/">
+<meta property="og:title" content="Apostille et légalisation au Togo (guide 2026)">
+<meta property="og:description" content="Le Togo applique-t-il l’apostille&nbsp;? État, dates, les 5 étapes de la légalisation et quand elle est inutile. Mis à jour en décembre 2026.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Azaël Iloki — Services linguistiques">
+<meta property="og:url" content="https://azaeliloki.com/fr/guides/apostille-legalisation-togo/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Traducteur assermenté — Traduction certifiée français–anglais · Lomé">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Apostille et légalisation au Togo (guide 2026)">
+<meta name="twitter:description" content="Le Togo applique-t-il l’apostille&nbsp;? État, dates, les 5 étapes de la légalisation et quand elle est inutile. Mis à jour en décembre 2026.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=18418e14">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://azaeliloki.com/fr/guides/apostille-legalisation-togo/#article",
+      "headline": "Apostille et légalisation au Togo : le guide complet",
+      "description": "Le Togo applique-t-il l’apostille ? État, dates, les 5 étapes de la légalisation et quand elle est inutile. Mis à jour en décembre 2026.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://azaeliloki.com/assets/images/logo-220-2.png"
+        }
+      },
+      "image": [
+        "https://azaeliloki.com/assets/og/og-default.jpg"
+      ],
+      "mainEntityOfPage": "https://azaeliloki.com/fr/guides/apostille-legalisation-togo/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://azaeliloki.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://azaeliloki.com/fr/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Apostille et légalisation au Togo : le guide complet",
+          "item": "https://azaeliloki.com/fr/guides/apostille-legalisation-togo/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://azaeliloki.com/fr/guides/apostille-legalisation-togo/#faq",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Le Togo applique-t-il l’apostille ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas encore. Le Parlement a voté la loi d’adhésion à la Convention Apostille en août 2026 (loi n° 2026-016), mais en décembre 2026 le Togo n’avait pas déposé son adhésion auprès des Pays-Bas. La Convention s’applique environ huit mois après ce dépôt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quand l’apostille commencera-t-elle au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Il n’y a pas encore de date. Tout dépend du moment où le Togo déposera son adhésion. Après le dépôt, les États parties disposent de six mois pour faire opposition, et la Convention entre en vigueur 60 jours plus tard. La liste des membres de la Conférence de La Haye indiquera la date dès que le Togo y figurera."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qui délivrera les apostilles au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le Togo n’a pas encore désigné l’autorité. Il doit le faire et la notifier aux Pays-Bas avant que des apostilles puissent être délivrées."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment légaliser un document togolais aujourd’hui ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand le pays destinataire l’exige : service émetteur, traduction assermentée si nécessaire, mairie, ministère des Affaires étrangères à Lomé, puis ambassade ou consulat du pays de destination. Un document sans traduction saute l’étape de la traduction."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il une légalisation pour une demande de visa ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Souvent non. L’ambassade des États-Unis à Lomé demande l’original et une traduction anglaise, la France dispense de légalisation les actes publics togolais, et les démarches en ligne du Canada, du Royaume-Uni et de l’Australie fixent plutôt des règles pour les traductions. Consultez la liste de l’autorité qui recevra votre dossier."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Puis-je obtenir une apostille sur un document togolais maintenant ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Seul un pays qui applique la Convention peut délivrer une apostille, et ce n’est pas encore le cas du Togo. Méfiez-vous de quiconque vous propose une « apostille togolaise » avant la date d’entrée en vigueur."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "L’apostille vaudra-t-elle pour les Émirats arabes unis ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Les Émirats ne sont pas membres de la Convention : les documents togolais destinés aux Émirats passeront toujours par la chaîne d’attestation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "La traduction doit-elle aussi être légalisée ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quand la chaîne s’applique, oui : la mairie légalise la signature du traducteur assermenté, puis la traduction passe au ministère et à l’ambassade avec l’original."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-fr page-guide-visa page-guides">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      
+      <span class="ah__util-note">Traducteur assermenté · Cour d’appel de Lomé</span>
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/guides/apostille-legalisation-togo/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/guides/apostille-legalisation-togo/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    
+    <a class="ah__brand" href="/fr/" aria-label="Azaël Iloki — accueil">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        
+        <li><a href="/fr/cabinets-juridiques/" data-nav="lawfirms">Cabinets juridiques</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/" class="ah__drop-label" data-nav="business">Entreprises et ONG</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-fr" id="ah-drop-btn-business-fr">
+              <span class="visually-hidden">Afficher les services aux entreprises et ONG</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-fr">
+              <li class="ah__burger-only"><a href="/fr/business/">Vue d’ensemble</a></li>
+              <li><a href="/fr/business/#svc-general">Contrats, rapports et audits</a></li>
+              <li><a href="/fr/interpretation/">Interprétation</a></li>
+              <li><a href="/fr/transcription/">Transcription</a></li>
+              <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/afrique-de-louest/" data-nav="westafrica">Afrique de l’Ouest</a></li>
+        
+        <li><a href="/fr/traduction-certifiee/" data-nav="certified">Documents certifiés</a></li>
+        
+        <li><a href="/fr/guides/" data-nav="guides" class="active" aria-current="true">Guides</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/#svc-training" class="ah__drop-label" data-nav="training">Formation</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-fr" id="ah-drop-btn-training-fr">
+              <span class="visually-hidden">Afficher les formations</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-fr">
+              <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+              <li><a href="/fr/business/#svc-retainer">Coaching pour cadres</a></li>
+              <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+              <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+              <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/tarifs/" data-nav="pricing">Tarifs</a></li>
+        
+        <li><a href="/fr/a-propos/" data-nav="about">À propos</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/avis-clients/">Avis clients</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Demander un devis</span><span class="ah__cta-short">Devis</span></a>
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main"><nav class="page-breadcrumb" aria-label="Fil d’Ariane">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/fr/">Accueil</a></li>
+    <li><a href="/fr/guides/">Guides</a></li>
+    <li aria-current="page">Apostille et légalisation au Togo&nbsp;: le guide complet</li>
+  </ol>
+</nav>
+
+<section class="guide-hero gd-hero" aria-labelledby="guide-hero-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Guide</span>
+    <h1 class="guide-hero__title" id="guide-hero-heading">Apostille et légalisation au Togo&nbsp;: le guide complet</h1>
+  </div>
+</section>
+
+<article class="guide-content content-wrap gd-article" lang="fr">
+<nav class="gd-which" aria-labelledby="gd-which-title">
+  <p class="gd-toc__title" id="gd-which-title">Quel guide vous concerne&nbsp;?</p>
+  <ul>
+    <li><span>Vous vivez au Togo et souhaitez voyager, étudier, travailler ou vous installer à l’étranger.</span> <a href="/fr/guides/guide-visa-immigration-togo/">Guide visa et immigration</a></li>
+    <li><span>Vous savez quel visa demander et cherchez la liste des pièces.</span> <a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+    <li><span>On vous demande «&nbsp;l’équivalence&nbsp;» de votre diplôme.</span> <a href="/fr/guides/traduction-equivalence-diplome/">Traduction ou équivalence</a></li>
+    <li class="is-here"><span>On vous demande un document légalisé ou une apostille.</span> <strong>Vous êtes ici</strong></li>
+    <li><span>Vous êtes de nationalité étrangère et venez au Togo, ou vous y vivez déjà.</span> <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">Venir au Togo</a></li>
+  </ul>
+</nav>
+<aside class="gd-trust" aria-label="À propos des informations de ce guide">
+  <dl class="gd-trust__dates">
+    <div><dt>Dernière mise à jour</dt><dd><time datetime="2026-12-22">22 décembre 2026</time></dd></div>
+    <div><dt>Temps de lecture</dt><dd>environ 15 min</dd></div>
+  </dl>
+  <p><strong>Règles concernées&nbsp;:</strong> Les règles togolaises de légalisation et les exigences des pays destinataires. C’est l’autorité qui reçoit votre document qui décide s’il doit être légalisé.</p>
+  <p>Ceci est une information générale, pas un conseil juridique. Les règles et les frais changent&nbsp;: confirmez-les auprès de l’autorité officielle avant de payer ou de déposer.</p>
+  <p class="gd-trust__links"><a href="/fr/guides/#method">Comment ces guides sont vérifiés</a> <a href="mailto:contact@azaeliloki.com?subject=Erreur%20dans%20un%20guide&amp;body=Bonjour%20Aza%C3%ABl%2C%0D%0A%0D%0AJ%E2%80%99ai%20relev%C3%A9%20une%20erreur%20dans%20un%20guide.%0D%0A%0D%0AGuide%20(titre%20ou%20lien)%C2%A0%3A%0D%0APhrase%C2%A0%3A%0D%0ACe%20qu%E2%80%99il%20faudrait%20lire%C2%A0%3A%0D%0ASource%20officielle%2C%20si%20vous%20l%E2%80%99avez%C2%A0%3A">Signaler une erreur</a></p>
+</aside>
+
+<nav class="gd-toc" aria-labelledby="gd-toc-title">
+  <p class="gd-toc__title" id="gd-toc-title">Sommaire</p>
+  <ol>
+    <li><a href="#l-essentiel">L’essentiel</a></li>
+    <li><a href="#legalisation-et-apostille-en-termes-simples">Légalisation et apostille, en termes simples</a></li>
+    <li><a href="#ou-en-est-le-togo-decembre-2026">Où en est le Togo (décembre 2026)</a></li>
+    <li><a href="#avez-vous-vraiment-besoin-d-une-legalisation">Avez-vous vraiment besoin d’une légalisation&nbsp;?</a></li>
+    <li><a href="#documents-togolais-pour-l-etranger-la-chaine-de-legalisation">Documents togolais pour l’étranger&nbsp;: la chaîne de légalisation</a></li>
+    <li><a href="#documents-etrangers-pour-le-togo">Documents étrangers pour le Togo</a></li>
+    <li><a href="#traductions-et-legalisation">Traductions et légalisation</a></li>
+    <li><a href="#pays-par-pays">Pays par pays</a></li>
+    <li><a href="#ce-qui-changera-quand-l-apostille-s-appliquera">Ce qui changera quand l’apostille s’appliquera</a></li>
+    <li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li>
+    <li><a href="#questions-frequentes">Questions fréquentes</a></li>
+    <li><a href="#a-propos-de-ce-guide">À propos de ce guide</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<h2 class="gd-h2" id="l-essentiel">L’essentiel</h2>
+
+<ul>
+  <li><strong>L’apostille ne s’applique pas encore aux documents togolais.</strong> Le Togo a voté en août 2026 la loi d’adhésion à la Convention Apostille (loi n° 2026-016), mais en décembre 2026 il n’avait pas déposé son adhésion auprès des Pays-Bas&nbsp;: la Convention n’a donc pas de date d’entrée en vigueur pour le Togo.</li>
+  <li><strong>La légalisation reste la règle</strong>, mais seulement quand l’autorité qui reçoit le document l’exige. Pour un document à traduire, l’ordre est&nbsp;: service émetteur, traduction assermentée, mairie, ministère des Affaires étrangères à Lomé, puis ambassade ou consulat du pays de destination.</li>
+  <li><strong>Beaucoup de dossiers n’ont besoin d’aucune légalisation.</strong> La France dispense de légalisation les actes publics togolais, l’ambassade des États-Unis à Lomé demande l’original et une traduction anglaise, et les démarches en ligne du Canada, du Royaume-Uni et de l’Australie fixent des règles pour les traductions, pas pour la légalisation.</li>
+  <li><strong>Quand la Convention s’appliquera</strong>, environ huit mois après le dépôt de l’adhésion, un certificat unique remplacera les étapes du ministère et de l’ambassade pour les autres États parties. Les pays hors Convention continueront d’exiger la légalisation.</li>
+  <li><strong>Vérifiez toujours auprès de l’autorité destinataire.</strong> C’est sa liste de pièces qui décide, pas les règles générales.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="legalisation-et-apostille-en-termes-simples">Légalisation et apostille, en termes simples</h2>
+
+<p>Comment un agent à Paris ou à Ottawa saurait-il si le cachet d’une mairie de Lomé est authentique&nbsp;? C’est précisément à cela que servent la légalisation et l’apostille. Ni l’une ni l’autre ne porte sur le contenu du document&nbsp;: elles attestent seulement l’authenticité de la signature et du sceau, et la qualité de celui qui a signé.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 1: Légalisation et apostille, en termes simples">
+<table>
+<thead><tr><td></td><th scope="col">Légalisation</th><th scope="col">Apostille</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ce que c’est</th><td>Une chaîne de cachets, chacun confirmant le précédent</td><td>Un certificat unique joint au document</td></tr>
+<tr><th scope="row">Qui la délivre</th><td>Plusieurs services&nbsp;: mairie, ministère des Affaires étrangères, puis ambassade ou consulat du pays de destination</td><td>Une autorité désignée par le pays qui a délivré le document</td></tr>
+<tr><th scope="row">Où elle vaut</th><td>Dans tout pays qui l’exige</td><td>Uniquement entre pays membres de la Convention Apostille de La Haye de 1961</td></tr>
+<tr><th scope="row">Disponible aujourd’hui pour les documents togolais&nbsp;?</th><td>Oui</td><td>Pas encore</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Au Togo, on emploie aussi le mot <em>légalisation</em> pour la seule première étape, celle où la mairie certifie une signature, par exemple celle d’un traducteur. Pour un usage au Togo, cette étape suffit souvent&nbsp;; pour l’étranger, la chaîne complète peut être exigée.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="ou-en-est-le-togo-decembre-2026">Où en est le Togo (décembre 2026)</h2>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 2: Où en est le Togo (décembre 2026)">
+<table>
+<thead><tr><th scope="col">Date</th><th scope="col">Étape</th><th scope="col">État</th></tr></thead>
+<tbody>
+<tr><th scope="row">4 août 2026</th><td>Le <a href="https://presidenceduconseil.gouv.tg/2026/08/05/les-grandes-decisions-du-conseil-des-ministres-du-04-aout-2026/">Conseil des ministres adopte le projet de loi</a> autorisant l’adhésion</td><td>Fait</td></tr>
+<tr><th scope="row">14 août 2026</th><td>L’<a href="https://assemblee-nationale.tg/lassemblee-nationale-acte-ladhesion-du-togo-a-la-convention-apostille/">Assemblée nationale l’adopte à l’unanimité en première lecture</a></td><td>Fait</td></tr>
+<tr><th scope="row">20 et 25 août 2026</th><td><a href="https://www.lqdd.org/apostille-togo-convention-la-haye-legalisation/">Vote du Sénat, puis adoption définitive par l’Assemblée nationale</a></td><td>Fait</td></tr>
+<tr><th scope="row">27 août 2026</th><td><a href="https://www.lqdd.org/apostille-togo-convention-la-haye-legalisation/">Promulgation de la loi n° 2026-016</a>, publiée au Journal officiel du 28 août</td><td>Fait</td></tr>
+<tr><th scope="row">—</th><td>Le Togo dépose son adhésion auprès des Pays-Bas, dépositaire de la Convention</td><td>Pas encore</td></tr>
+<tr><th scope="row">—</th><td>Le Togo désigne l’autorité qui délivrera les apostilles et la notifie aux Pays-Bas</td><td>Pas encore</td></tr>
+<tr><th scope="row">Dépôt + environ 8 mois</th><td>Entrée en vigueur pour le Togo&nbsp;: les États parties disposent de six mois pour faire opposition, puis 60 jours s’écoulent</td><td>Pas encore</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Vérifier par vous-même.</strong> La Conférence de La Haye tient la <a href="https://www.hcch.net/fr/instruments/conventions/status-table/?cid=41">liste officielle des pays membres de la Convention Apostille</a>. Les Pays-Bas, qui reçoivent chaque adhésion, tiennent <a href="https://treatydatabase.overheid.nl/en/Treaty/Details/009051_p.html">leur propre registre des parties</a>. Le Togo ne figurait sur aucune des deux listes le 22 décembre 2026. Quand il y apparaîtra, la liste indiquera la date d’entrée en vigueur pour le Togo. D’ici là, utilisez la légalisation. Cette page sera mise à jour à chaque étape.</p>
+
+<aside class="gd-note gd-note--warning">
+  <p class="gd-note__title">Attention</p>
+  <p>Méfiez-vous de quiconque vous propose une «&nbsp;apostille togolaise&nbsp;» avant cette date&nbsp;: seul un pays qui applique la Convention peut en délivrer une.</p>
+</aside>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="avez-vous-vraiment-besoin-d-une-legalisation">Avez-vous vraiment besoin d’une légalisation&nbsp;?</h2>
+
+<p>Beaucoup de personnes paient une légalisation dont elles n’avaient pas besoin. Avant de commencer, répondez à ces quatre questions.</p>
+
+<ol class="gd-ol">
+  <li><strong>Le document servira-t-il hors du Togo&nbsp;?</strong> S’il reste au Togo, la légalisation pour l’étranger n’est pas nécessaire. Une légalisation de signature à la mairie peut suffire.</li>
+  <li><strong>La liste de pièces de l’autorité destinataire l’exige-t-elle&nbsp;?</strong> Lisez la liste de l’ambassade, de l’université, de l’employeur ou du tribunal qui recevra le document. Si elle ne demande que l’original et une traduction, arrêtez-vous là.</li>
+  <li><strong>Le dossier se dépose-t-il en ligne&nbsp;?</strong> Les démarches d’immigration en ligne demandent en général de téléverser des scans de l’original et, s’il n’est pas dans une langue acceptée, une traduction certifiée, sans légalisation. Gardez les originaux&nbsp;: un agent peut toujours demander à les voir.</li>
+  <li><strong>Un accord dispense-t-il le document&nbsp;?</strong> La France, par exemple, dispense de légalisation les actes publics togolais.</li>
+</ol>
+
+<p>Si la réponse à la question 2 est oui, ou si vous ne pouvez pas le savoir, suivez la chaîne décrite à la section suivante.</p>
+
+<h3 class="gd-h3" id="cas-connus">Cas connus</h3>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 3: Cas connus">
+<table>
+<thead><tr><th scope="col">Pays ou autorité destinataire</th><th scope="col">Légalisation exigée&nbsp;?</th><th scope="col">Ce qui est demandé à la place</th></tr></thead>
+<tbody>
+<tr><th scope="row">France</th><td>Non</td><td><a href="https://www.diplomatie.gouv.fr/files/files/leg-tableau-recap-du-droit-conventionnel-11-09-26.pdf">Dispense en vertu de l’article 25 de la convention franco-togolaise du 23 mars 1976</a>, pour toutes les catégories d’actes publics du tableau du ministère français des Affaires étrangères</td></tr>
+<tr><th scope="row">Ambassade des États-Unis à Lomé, visas d’immigrant</th><td>Non demandée</td><td><a href="https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/LOM-Lome.html">L’acte de naissance original, une traduction anglaise et une photocopie</a></td></tr>
+<tr><th scope="row">Canada (IRCC), en ligne</th><td>Non demandée</td><td>Pour un document qui n’est ni en français ni en anglais&nbsp;: <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/exigences-normalisees/traduction.html">une traduction par un traducteur agréé, ou un affidavit du traducteur</a>, avec l’original ou une copie certifiée</td></tr>
+<tr><th scope="row">Royaume-Uni (UKVI), en ligne</th><td>Non demandée</td><td><a href="https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk">La confirmation d’exactitude du traducteur, la date, et le nom complet et les coordonnées du traducteur</a></td></tr>
+<tr><th scope="row">Australie (ImmiAccount), en ligne</th><td>Non demandée</td><td><a href="https://newzealand.embassy.gov.au/wltn/Attachingdocumentstranslationstoyourapplication.html">Le nom complet, l’adresse, le téléphone et les qualifications du traducteur</a> sur chaque traduction</td></tr>
+<tr><th scope="row">Suisse, dossiers de mariage et de famille</th><td>Oui</td><td><a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">Tous les actes d’état civil étrangers légalisés</a> par le ministère des Affaires étrangères du Togo</td></tr>
+<tr><th scope="row">Autriche, admission à l’université</th><td>Oui</td><td><a href="https://www.wu.ac.at/en/programs/application-and-admission/legalize/togo">Ministère émetteur, puis ministère des Affaires étrangères du Togo, puis ambassade d’Autriche à Abuja</a></td></tr>
+<tr><th scope="row">Belgique, Italie, Émirats arabes unis</th><td>Oui, pour les dossiers familiaux et de séjour</td><td>Voir le tableau par pays ci-dessous</td></tr>
+<tr><th scope="row">Tout autre pays ou autorité</th><td>À demander</td><td>Posez la question par écrit avant de payer une légalisation</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="documents-togolais-pour-l-etranger-la-chaine-de-legalisation">Documents togolais pour l’étranger&nbsp;: la chaîne de légalisation</h2>
+
+<figure class="gd-figure" tabindex="0">
+<svg class="gd-figure__svg" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 172" role="img" aria-label="Chaîne de légalisation : émetteur, traduction assermentée, mairie, ministère des Affaires étrangères, ambassade ou consulat" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+<defs><marker id="gd6-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a9a8f"/></marker></defs>
+<text x="20" y="30" font-size="15" font-weight="600" fill="#1f1f1c">Un document togolais traduit passe par cinq étapes avant l’étranger</text>
+<text x="20" y="52" font-size="11.5" fill="#6b6b63">Seulement si le pays destinataire exige la légalisation</text>
+<path d="M150 112H164" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd6-a)"/>
+<path d="M296 112H310" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd6-a)"/>
+<path d="M442 112H456" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd6-a)"/>
+<path d="M588 112H602" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd6-a)"/>
+<rect x="20" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="32" y="100" font-weight="600" fill="#1f1f1c">Émetteur</text>
+<text x="32" y="120" font-size="11.5" fill="#6b6b63">mairie, tribunal</text>
+<text x="32" y="136" font-size="11.5" fill="#6b6b63">ou école signe</text>
+<rect x="166" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="178" y="100" font-weight="600" fill="#1f1f1c">Traduction</text>
+<text x="178" y="120" font-size="11.5" fill="#6b6b63">par un traducteur</text>
+<text x="178" y="136" font-size="11.5" fill="#6b6b63">assermenté</text>
+<rect x="312" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="324" y="100" font-weight="600" fill="#1f1f1c">Mairie</text>
+<text x="324" y="120" font-size="11.5" fill="#6b6b63">légalise les</text>
+<text x="324" y="136" font-size="11.5" fill="#6b6b63">signatures</text>
+<rect x="458" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="470" y="100" font-weight="600" fill="#1f1f1c">Ministère</text>
+<text x="470" y="120" font-size="11.5" fill="#6b6b63">Affaires</text>
+<text x="470" y="136" font-size="11.5" fill="#6b6b63">étrangères, Lomé</text>
+<rect x="604" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="616" y="100" font-weight="600" fill="#1f1f1c">Ambassade</text>
+<text x="616" y="120" font-size="11.5" fill="#6b6b63">ou consulat du</text>
+<text x="616" y="136" font-size="11.5" fill="#6b6b63">pays destinataire</text>
+</svg>
+</figure>
+
+<p>Quand le pays destinataire exige la légalisation, un document à traduire passe par cinq étapes, dans cet ordre&nbsp;:</p>
+
+<ol class="gd-ol">
+  <li><strong>Service émetteur.</strong> La mairie, le tribunal, l’école ou le ministère établit et signe l’original.</li>
+  <li><strong>Traduction assermentée.</strong> Un traducteur assermenté près la Cour d’appel de Lomé le traduit, puis signe chaque page et y appose son cachet.</li>
+  <li><strong>Mairie.</strong> <a href="https://azaeliloki.com/fr/traduction-certifiee/">La traduction est légalisée à la mairie où le traducteur est inscrit, l’original à l’état civil ou à la mairie</a>.</li>
+  <li><strong>Ministère des Affaires étrangères</strong> à Lomé. L’original et la traduction y passent ensemble.</li>
+  <li><strong>Ambassade ou consulat</strong> du pays de destination. Plusieurs pays couvrent le Togo depuis une capitale voisine comme Accra, Abuja ou Cotonou&nbsp;: vérifiez où aller avant de vous déplacer.</li>
+</ol>
+
+<p>Un document qui n’a pas besoin de traduction saute l’étape 2.</p>
+
+<p><strong>Vous vivez à l’étranger&nbsp;? Faites légaliser à l’ambassade du Togo.</strong> Les Togolais de l’extérieur, et toute personne détentrice d’un document établi par les autorités togolaises, peuvent demander sa légalisation ou sa certification à l’ambassade ou au consulat du Togo compétent, via le <a href="https://e-services.diplomatie.gouv.tg/services/6a683129c191e8a27751479f">portail consulaire en ligne du ministère des Affaires étrangères</a>. La démarche&nbsp;:</p>
+
+<ol class="gd-ol">
+  <li>Remplissez le formulaire en ligne&nbsp;; le portail désigne l’ambassade selon votre pays de résidence.</li>
+  <li>Le poste consulaire vérifie le dossier et vous notifie par SMS, e-mail et dans votre compte.</li>
+  <li>Payez les frais consulaires en ligne.</li>
+  <li>Présentez-vous à l’ambassade avec le document original à la date du rendez-vous communiqué.</li>
+</ol>
+
+<p>Pièces à prévoir&nbsp;: l’original, une copie, un passeport ou une carte d’identité en cours de validité, et l’attestation d’inscription au registre des Togolais de l’extérieur, qui se demande sur le même portail. En décembre 2026, pour un document national déposé à l’ambassade du Togo à Paris, le portail annonçait 7&nbsp;000&nbsp;FCFA et 72 heures de délai, qu’il s’agisse d’une légalisation ou d’une certification&nbsp;; conditions, frais et délais varient selon le poste et la nature du document. Le Togo n’apparaît pas dans la liste des pays de résidence&nbsp;: qui vit au Togo continue de passer par le ministère à Lomé.</p>
+
+<p><strong>Et la traduction&nbsp;?</strong> Ce service porte sur le document togolais lui-même, pas sur sa traduction. La traduction assermentée suit son propre circuit, au Togo&nbsp;: le document traduit est d’abord légalisé à la mairie, qui atteste la signature et le cachet du traducteur, non l’exactitude de la traduction, laquelle reste sous la responsabilité du traducteur assermenté. L’idéal est ensuite de le faire légaliser au ministère des Affaires étrangères à Lomé&nbsp;; prévoyez donc ces deux étapes avant que les documents quittent le pays. Azaël Iloki peut s’en charger pour vous&nbsp;; la prestation figure sur le devis. À titre indicatif, la mairie perçoit un timbre de 500&nbsp;FCFA pour chaque document traduit qu’elle légalise, et le ministère des Affaires étrangères 500&nbsp;FCFA de plus pour chacun de ces mêmes documents&nbsp;: le total dépend donc du nombre de documents apportés. À Lomé, Golfe 5 indique par exemple 500&nbsp;FCFA pour la légalisation d’un «&nbsp;autre document&nbsp;» dans ses centres d’état civil (vérifié en décembre 2026). À la mairie, la légalisation se fait en général sur place&nbsp;: s’il n’y a pas d’attente et que vous patientez, comptez souvent moins de 20 minutes&nbsp;; sinon, on peut vous demander de repasser plus tard dans la journée. Le ministère garde les documents environ quatre à cinq jours&nbsp;: déposés un lundi ou un mardi, ils sont en général prêts le vendredi. Un traitement plus rapide est parfois possible, moyennant un supplément.</p>
+
+<p><strong>Les diplômes</strong> exigent souvent le visa du ministère de l’Enseignement supérieur avant le ministère des Affaires étrangères.</p>
+
+<aside class="gd-note gd-note--example">
+  <p class="gd-note__title">Exemple</p>
+  <p>Une université autrichienne demande <a href="https://www.wu.ac.at/en/programs/application-and-admission/legalize/togo">le ministère émetteur, puis le ministère des Affaires étrangères du Togo, puis l’ambassade d’Autriche à Abuja</a>.</p>
+</aside>
+
+<p><strong>Traduire avant ou après la légalisation&nbsp;?</strong> Au Togo, la traduction assermentée vient avant la mairie et le ministère, pour que les cachets couvrent l’original et la traduction. Si la destination veut une traduction faite chez elle, ou par un traducteur qu’elle agrée, demandez si elle doit aussi couvrir les cachets de légalisation.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="documents-etrangers-pour-le-togo">Documents étrangers pour le Togo</h2>
+
+<p>La même logique vaut dans l’autre sens. Un acte de naissance, un diplôme ou un casier judiciaire étranger, destiné à une carte de séjour, un mariage, un emploi ou une société au Togo, demande en général deux choses&nbsp;:</p>
+
+<ol class="gd-ol">
+  <li><strong>Une légalisation dans le pays émetteur.</strong> Le document est légalisé par les autorités de ce pays, en général son ministère des Affaires étrangères, puis par l’ambassade ou le consulat du Togo compétent. Tant que la Convention Apostille ne s’applique pas au Togo, une apostille du pays émetteur ne remplace pas cette étape.</li>
+  <li><strong>Une traduction en français</strong>, si le document n’est pas en français, par un traducteur assermenté près la Cour d’appel de Lomé. Les administrations togolaises travaillent en français et peuvent exiger une traduction par un traducteur assermenté au Togo.</li>
+</ol>
+
+<p>Si le Togo n’a pas d’ambassade dans le pays émetteur, demandez au service togolais qui recevra le document quelle représentation il accepte, ou s’il accepte le document tel quel. Certains organismes, comme les banques ou les employeurs privés, ne demandent qu’une traduction certifiée. Le guide pour les étrangers explique <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/#utiliser-des-documents-etrangers-au-togo">comment utiliser ces documents au Togo</a>, démarche par démarche.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="traductions-et-legalisation">Traductions et légalisation</h2>
+
+<p>Un document qui part à l’étranger a souvent besoin d’une traduction autant que d’un cachet. C’est l’autorité destinataire qui décide&nbsp;: la <a href="/fr/guides/documents-visa/">liste des documents pour un visa</a> montre ce qui est habituel. Quelques règles simples évitent la plupart des refus&nbsp;:</p>
+
+<ul>
+  <li><strong>Traduisez tout le document</strong>, cachets, sceaux et mentions manuscrites compris. Une traduction partielle est une cause fréquente de demande de pièces complémentaires.</li>
+  <li><strong>Passez par un traducteur assermenté quand le document sera légalisé.</strong> La mairie légalise la signature du traducteur&nbsp;: la chaîne ne fonctionne qu’avec un traducteur dont la signature y est enregistrée.</li>
+  <li><strong>Vérifiez quelles traductions la destination accepte.</strong> Certains pays acceptent une traduction faite au Togo&nbsp;; d’autres veulent un traducteur qu’ils agréent. Pour l’Allemagne, par exemple, l’<a href="https://lome.diplo.de/tg-fr/service/2315846-2315846">ambassade d’Allemagne à Lomé</a> n’authentifie pas elle-même les traductions, confirme qu’il existe des traducteurs assermentés au Togo, et invite à vérifier auprès de l’organisme allemand demandeur si une traduction faite au Togo sera reconnue.</li>
+  <li><strong>Les démarches en ligne fixent des règles pour les traductions, pas pour la légalisation.</strong> Le Canada, le Royaume-Uni et l’Australie fixent des règles sur la certification, la signature et les coordonnées du traducteur (voir le tableau plus haut).</li>
+  <li><strong>Gardez l’original et la traduction ensemble</strong>, dans le même ordre, à chaque étape de la chaîne.</li>
+</ul>
+
+<p>Quand l’apostille s’appliquera au Togo, le certificat couvrira les actes publics délivrés au Togo. Une traduction assermentée devra-t-elle recevoir sa propre apostille&nbsp;? Cela dépendra des règles que le Togo fixera en désignant son autorité compétente.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="pays-par-pays">Pays par pays</h2>
+
+<p>La dernière colonne compte pour l’avenir&nbsp;: quand la Convention s’appliquera au Togo, l’apostille ne remplacera la légalisation que pour les pays également membres.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 4: Pays par pays">
+<table>
+<thead><tr><th scope="col">Destination</th><th scope="col">Légalisation des documents togolais aujourd’hui</th><th scope="col">Traduction</th><th scope="col">Membre de la Convention Apostille&nbsp;?</th></tr></thead>
+<tbody>
+<tr><th scope="row">France</th><td>Inutile&nbsp;: le ministère français des Affaires étrangères dispense les actes publics togolais de toutes catégories (convention de 1976, article 25)</td><td>Inutile, documents en français</td><td>Oui</td></tr>
+<tr><th scope="row">États-Unis</th><td>Non demandée par l’ambassade des États-Unis à Lomé pour les visas d’immigrant</td><td>Traduction anglaise certifiée</td><td>Oui</td></tr>
+<tr><th scope="row">Canada</th><td>Non demandée pour les dossiers IRCC en ligne</td><td>Inutile en français&nbsp;; sinon traducteur agréé ou affidavit</td><td>Oui</td></tr>
+<tr><th scope="row">Royaume-Uni</th><td>Non demandée pour les dossiers UKVI en ligne</td><td>Traduction anglaise certifiée, avec la confirmation et les coordonnées du traducteur</td><td>Oui</td></tr>
+<tr><th scope="row">Australie</th><td>Non demandée pour les dossiers ImmiAccount&nbsp;; certains postes veulent des copies notariées des documents de garde d’enfants</td><td>Traduction anglaise certifiée, avec les coordonnées du traducteur</td><td>Oui</td></tr>
+<tr><th scope="row">Belgique</th><td>Oui pour le regroupement familial&nbsp;: mairie, ministère des Affaires étrangères du Togo, puis consulat belge compétent</td><td>Français accepté par l’ambassade&nbsp;; une commune néerlandophone ou germanophone peut demander une traduction</td><td>Oui</td></tr>
+<tr><th scope="row">Suisse</th><td>Oui pour l’état civil&nbsp;: ministère des Affaires étrangères du Togo avant la représentation suisse</td><td>Demandez à l’office cantonal de l’état civil&nbsp;; le français peut ne pas suffire dans les cantons germanophones ou italophones</td><td>Oui</td></tr>
+<tr><th scope="row">Italie</th><td>Oui&nbsp;: mairie, ministère des Affaires étrangères du Togo, puis consulat général honoraire d’Italie à Lomé</td><td>Italien</td><td>Oui</td></tr>
+<tr><th scope="row">Allemagne</th><td>Les autorités allemandes peuvent plutôt faire <a href="https://lome.diplo.de/resource/blob/1814340/fb253f1cd4fde6bc58a3e9a201daa7a5/merkblatt-urkundenueberpruefung-data.pdf">vérifier les documents togolais</a> par l’ambassade à Lomé&nbsp;; un particulier ne peut pas la demander lui-même</td><td>Traduction allemande reconnue pour les documents qui ne sont ni en allemand ni en anglais</td><td>Oui</td></tr>
+<tr><th scope="row">Autriche</th><td>Oui pour l’admission à l’université&nbsp;: ministère émetteur, ministère des Affaires étrangères du Togo, ambassade d’Autriche à Abuja</td><td>Demandez à l’université</td><td>Oui</td></tr>
+<tr><th scope="row">Émirats arabes unis</th><td>Oui, sous forme de chaîne d’attestation&nbsp;: ministère des Affaires étrangères du Togo, ambassade des Émirats à Accra, puis ministère émirati des Affaires étrangères</td><td>Souvent l’arabe&nbsp;: demandez à l’autorité émiratie quelle traduction elle accepte</td><td><a href="https://www.hcch.net/fr/instruments/conventions/status-table/?cid=41">Non</a>&nbsp;: la légalisation restera même après l’adhésion du Togo</td></tr>
+<tr><th scope="row">Tout autre pays</th><td>Demandez à l’autorité destinataire</td><td>À demander</td><td>Consultez la liste de la HCCH</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Les règles changent, et chaque autorité peut exiger plus que sa liste générale. Confirmez auprès du service qui recevra votre document avant de commencer.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="ce-qui-changera-quand-l-apostille-s-appliquera">Ce qui changera quand l’apostille s’appliquera</h2>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 5: Ce qui changera quand l’apostille s’appliquera">
+<table>
+<thead><tr><td></td><th scope="col">Aujourd’hui</th><th scope="col">Quand la Convention s’appliquera au Togo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Document togolais pour un pays membre</th><td>Mairie, ministère des Affaires étrangères, puis ambassade ou consulat de destination</td><td>Une apostille de l’autorité désignée par le Togo&nbsp;; plus d’étape à l’ambassade</td></tr>
+<tr><th scope="row">Document togolais pour un pays non membre, comme les Émirats</th><td>Chaîne de légalisation</td><td>Aucun changement&nbsp;: chaîne de légalisation</td></tr>
+<tr><th scope="row">Document étranger d’un pays membre, pour le Togo</th><td>Légalisé dans le pays émetteur, puis par l’ambassade ou le consulat du Togo</td><td>Une apostille du pays émetteur&nbsp;; plus d’étape à l’ambassade du Togo</td></tr>
+<tr><th scope="row">Document étranger d’un pays non membre</th><td>Chaîne de légalisation</td><td>Aucun changement</td></tr>
+<tr><th scope="row">Traduction</th><td>Traduction assermentée, légalisée avec l’original</td><td>Toujours nécessaire si la langue diffère&nbsp;; les règles d’apostille des traductions ne sont pas encore connues</td></tr>
+<tr><th scope="row">Documents dispensés ou non demandés (France, dossiers en ligne)</th><td>Rien à faire</td><td>Rien à faire</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>C’est du côté des ambassades situées hors du Togo que le gain sera le plus net. Aujourd’hui, beaucoup font le voyage jusqu’à Accra, Abuja ou Cotonou pour un simple cachet. Pour les pays membres, ce déplacement ne sera plus nécessaire.</p>
+
+<p>Deux points à retenir le moment venu&nbsp;: si votre document a été légalisé avant la date d’entrée en vigueur, demandez à l’autorité destinataire si elle l’accepte encore, et une apostille n’est jamais nécessaire là où l’autorité destinataire ne demandait pas de légalisation.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="erreurs-frequentes">Erreurs fréquentes</h2>
+
+<ul>
+  <li><strong>Payer une légalisation que personne n’a demandée.</strong> Lisez d’abord la liste de l’autorité destinataire. Beaucoup de dossiers de visa, et les documents destinés à la France, n’en ont pas besoin.</li>
+  <li><strong>Légaliser un acte de naissance avant que la correction y soit portée.</strong> Après un <em>jugement rectificatif</em>, portez le jugement au centre d’état civil qui a délivré l’acte pour que la mention y soit inscrite, demandez une nouvelle copie, puis faites légaliser cette copie avec le jugement.</li>
+  <li><strong>Aller au ministère avant la traduction.</strong> Au Togo, la traduction vient en premier, pour que la mairie et le ministère apposent leurs cachets sur l’original et sur la traduction. Inverser l’ordre peut obliger à payer deux fois.</li>
+  <li><strong>Une traduction qui oublie les cachets.</strong> Chaque sceau, cachet et mention manuscrite doit être traduit, y compris les cachets de légalisation quand la destination le demande.</li>
+  <li><strong>Attendre l’apostille.</strong> Elle n’a pas encore de date. Si votre échéance tombe dans les prochains mois, passez par la légalisation dès maintenant.</li>
+  <li><strong>Se rendre à la mauvaise ambassade.</strong> Plusieurs pays couvrent le Togo depuis Accra, Abuja ou Cotonou. Vérifiez quelle représentation est compétente, et si elle reçoit sur rendez-vous, avant de voyager.</li>
+  <li><strong>Envoyer des originaux par la poste sans copie.</strong> Scannez en couleur chaque page et chaque cachet avant de remettre quoi que ce soit.</li>
+  <li><strong>Commencer trop tard.</strong> Certains documents de base, comme le certificat de nationalité, demandent plusieurs semaines. Comptez à rebours depuis votre échéance.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="questions-frequentes">Questions fréquentes</h2>
+
+<h3 class="gd-h3" id="le-togo-applique-t-il-l-apostille">Le Togo applique-t-il l’apostille&nbsp;?</h3>
+
+<p>Pas encore. Le Parlement a voté la loi d’adhésion à la Convention Apostille en août 2026 (loi n° 2026-016), mais en décembre 2026 le Togo n’avait pas déposé son adhésion auprès des Pays-Bas. La Convention s’applique environ huit mois après ce dépôt.</p>
+
+<h3 class="gd-h3" id="quand-l-apostille-commencera-t-elle-au-togo">Quand l’apostille commencera-t-elle au Togo&nbsp;?</h3>
+
+<p>Il n’y a pas encore de date. Tout dépend du moment où le Togo déposera son adhésion. Après le dépôt, les États parties disposent de six mois pour faire opposition, et la Convention entre en vigueur 60 jours plus tard. La liste des membres de la Conférence de La Haye indiquera la date dès que le Togo y figurera.</p>
+
+<h3 class="gd-h3" id="qui-delivrera-les-apostilles-au-togo">Qui délivrera les apostilles au Togo&nbsp;?</h3>
+
+<p>Le Togo n’a pas encore désigné l’autorité. Il doit le faire et la notifier aux Pays-Bas avant que des apostilles puissent être délivrées.</p>
+
+<h3 class="gd-h3" id="comment-legaliser-un-document-togolais-aujourd-hui">Comment légaliser un document togolais aujourd’hui&nbsp;?</h3>
+
+<p>Quand le pays destinataire l’exige&nbsp;: service émetteur, traduction assermentée si nécessaire, mairie, ministère des Affaires étrangères à Lomé, puis ambassade ou consulat du pays de destination. Un document sans traduction saute l’étape de la traduction.</p>
+
+<h3 class="gd-h3" id="faut-il-une-legalisation-pour-une-demande-de-visa">Faut-il une légalisation pour une demande de visa&nbsp;?</h3>
+
+<p>Souvent non. L’ambassade des États-Unis à Lomé demande l’original et une traduction anglaise, la France dispense de légalisation les actes publics togolais, et les démarches en ligne du Canada, du Royaume-Uni et de l’Australie fixent plutôt des règles pour les traductions. Consultez la liste de l’autorité qui recevra votre dossier.</p>
+
+<h3 class="gd-h3" id="puis-je-obtenir-une-apostille-sur-un-document-togolais">Puis-je obtenir une apostille sur un document togolais maintenant&nbsp;?</h3>
+
+<p>Non. Seul un pays qui applique la Convention peut délivrer une apostille, et ce n’est pas encore le cas du Togo. Méfiez-vous de quiconque vous propose une «&nbsp;apostille togolaise&nbsp;» avant la date d’entrée en vigueur.</p>
+
+<h3 class="gd-h3" id="l-apostille-vaudra-t-elle-pour-les-emirats-arabes-unis">L’apostille vaudra-t-elle pour les Émirats arabes unis&nbsp;?</h3>
+
+<p>Non. Les Émirats ne sont pas membres de la Convention&nbsp;: les documents togolais destinés aux Émirats passeront toujours par la chaîne d’attestation.</p>
+
+<h3 class="gd-h3" id="la-traduction-doit-elle-aussi-etre-legalisee">La traduction doit-elle aussi être légalisée&nbsp;?</h3>
+
+<p>Quand la chaîne s’applique, oui&nbsp;: la mairie légalise la signature du traducteur assermenté, puis la traduction passe au ministère et à l’ambassade avec l’original.</p>
+
+<aside class="callout-card gd-cta" aria-label="Votre document doit être traduit et légalisé ?">
+  <p><strong>Votre document doit être traduit et légalisé&nbsp;?</strong> Je le traduis, puis je peux porter moi-même le dossier à la mairie, aux Affaires étrangères et au consulat. Indiquez-moi le pays et l’autorité&nbsp;: je vous confirme si une légalisation est nécessaire.</p>
+  <p><strong>Ce qu’il faut envoyer&nbsp;:</strong> un scan ou une photo nette de chaque page, verso compris&nbsp;; le pays et l’autorité de destination&nbsp;; et votre échéance. Pour la légalisation, l’original doit me parvenir à Lomé&nbsp;: je vous donne l’adresse avec le devis.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/fr/contact/?mode=translation&amp;doc=civil#quote-intake">Demander un devis</a> <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20une%20traduction%20certifi%C3%A9e.%0A%0ADocument%C2%A0%3A%20document%20%C3%A0%20traduire%20et%20%C3%A0%20l%C3%A9galiser%0ALangue%20du%20document%C2%A0%3A%0ADestination%20(pays%20%2F%20organisme)%C2%A0%3A%0A%C3%89ch%C3%A9ance%C2%A0%3A%0AExemplaire%20papier%20cachet%C3%A9%20(oui%20%2F%20non)%C2%A0%3A" target="_blank" rel="noopener noreferrer">Ou l’envoyer par WhatsApp</a></p>
+</aside>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="a-propos-de-ce-guide">À propos de ce guide</h2>
+
+<p>Ce guide est rédigé par Azaël Iloki, traducteur assermenté français–anglais à Lomé, à partir de sources officielles et de dossiers traités pour des clients. Il est mis à jour à chaque avancée du Togo sur la Convention Apostille. Il s’agit d’une information générale, pas d’un conseil juridique&nbsp;: l’autorité qui reçoit votre document a toujours le dernier mot.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<aside class="gd-related" aria-labelledby="gd-related-title">
+  <h2 class="gd-related__title" id="gd-related-title">Guides associés</h2>
+  <ul class="gd-related__list">
+    <li><a href="/fr/guides/guide-visa-immigration-togo/">Guide des visas et de l’immigration au départ du Togo</a><span>Ce que chaque destination demande dans le reste du dossier.</span></li>
+    <li><a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/#utiliser-des-documents-etrangers-au-togo">Venir au Togo&nbsp;: visas, séjour et démarches pour les étrangers</a><span>Pour un document étranger à utiliser au Togo.</span></li>
+    <li><a href="/fr/guides/documents-visa/">Liste des documents pour un visa ou des études à l’étranger</a><span>Les pièces que la plupart des dossiers demandent, et celles qu’une autorité veut en général traduites.</span></li>
+    <li><a href="/fr/guides/traduction-equivalence-diplome/">Traduction ou équivalence&nbsp;: pourquoi le traducteur ne convertit ni les notes ni les diplômes</a><span>Si le document à légaliser est un diplôme que vous devez faire évaluer.</span></li>
+  </ul>
+</aside>
+
+<h2 class="gd-h2" id="sources">Sources</h2>
+
+<p><strong>Sources officielles et institutionnelles</strong></p>
+
+<ul>
+  <li><a href="https://www.hcch.net/fr/instruments/conventions/status-table/?cid=41">Conférence de La Haye, liste des membres de la Convention Apostille</a></li>
+  <li><a href="https://treatydatabase.overheid.nl/en/Treaty/Details/009051_p.html">Gouvernement des Pays-Bas, base des traités&nbsp;: parties à la Convention</a></li>
+  <li><a href="https://assemblee-nationale.tg/lassemblee-nationale-acte-ladhesion-du-togo-a-la-convention-apostille/">Assemblée nationale du Togo, adoption du projet de loi, 14 août 2026</a></li>
+  <li><a href="https://presidenceduconseil.gouv.tg/2026/08/05/les-grandes-decisions-du-conseil-des-ministres-du-04-aout-2026/">Conseil des ministres du 4 août 2026, adoption du projet de loi</a></li>
+  <li><a href="https://www.diplomatie.gouv.fr/files/files/leg-tableau-recap-du-droit-conventionnel-11-09-26.pdf">Ministère français des Affaires étrangères, régime de légalisation par pays (Togo&nbsp;: dispense)</a></li>
+  <li><a href="https://travel.state.gov/content/travel/en/us-visas/Supplements/Supplements_by_Post/LOM-Lome.html">Ambassade des États-Unis à Lomé, documents pour les visas d’immigrant</a></li>
+  <li><a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/organisation/publications-guides/bulletins-guides-operationnels/exigences-normalisees/traduction.html">IRCC, traduction des documents à l’appui des demandes</a></li>
+  <li><a href="https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk">Ce que UKVI attend des documents traduits</a></li>
+  <li><a href="https://newzealand.embassy.gov.au/wltn/Attachingdocumentstranslationstoyourapplication.html">Haut-Commissariat d’Australie, traductions pour les demandes de visa</a></li>
+  <li><a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">Représentation suisse, documents de mariage du Togo</a></li>
+  <li><a href="https://www.wu.ac.at/en/programs/application-and-admission/legalize/togo">WU Vienne, légalisation des documents togolais</a></li>
+  <li><a href="https://lome.diplo.de/tg-fr/service/2315846-2315846">Ambassade d’Allemagne à Lomé, traductions</a> et <a href="https://lome.diplo.de/resource/blob/1814340/fb253f1cd4fde6bc58a3e9a201daa7a5/merkblatt-urkundenueberpruefung-data.pdf">vérification des documents</a></li>
+</ul>
+
+<p><strong>Presse et sites spécialisés</strong></p>
+
+<ul>
+  <li><a href="https://www.lqdd.org/apostille-togo-convention-la-haye-legalisation/">LQDD, étapes législatives et état du dépôt</a></li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+<aside class="gd-side" aria-label="Traduction et légalisation : faut-il les deux ?">
+  <div class="gd-side__stick">
+  <nav class="gd-side__toc" aria-label="Sommaire de ce guide">
+    <p class="gd-toc__title">Sommaire</p>
+    <ol tabindex="0" aria-label="Sommaire de ce guide">
+      <li><a href="#l-essentiel">L’essentiel</a></li>
+      <li><a href="#legalisation-et-apostille-en-termes-simples">Légalisation et apostille, en termes simples</a></li>
+      <li><a href="#ou-en-est-le-togo-decembre-2026">Où en est le Togo (décembre 2026)</a></li>
+      <li><a href="#avez-vous-vraiment-besoin-d-une-legalisation">Avez-vous vraiment besoin d’une légalisation&nbsp;?</a></li>
+      <li><a href="#documents-togolais-pour-l-etranger-la-chaine-de-legalisation">Documents togolais pour l’étranger&nbsp;: la chaîne de légalisation</a></li>
+      <li><a href="#documents-etrangers-pour-le-togo">Documents étrangers pour le Togo</a></li>
+      <li><a href="#traductions-et-legalisation">Traductions et légalisation</a></li>
+      <li><a href="#pays-par-pays">Pays par pays</a></li>
+      <li><a href="#ce-qui-changera-quand-l-apostille-s-appliquera">Ce qui changera quand l’apostille s’appliquera</a></li>
+      <li><a href="#erreurs-frequentes">Erreurs fréquentes</a></li>
+      <li><a href="#questions-frequentes">Questions fréquentes</a></li>
+      <li><a href="#a-propos-de-ce-guide">À propos de ce guide</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <div class="gd-side__box">
+    <p class="gd-side__q">Traduction et légalisation&nbsp;: faut-il les deux&nbsp;?</p>
+    <p><strong>La traduction,</strong> si l’autorité en demande une et que le document n’est pas dans sa langue.</p>
+    <p><strong>La légalisation,</strong> seulement si l’autorité l’exige. Je peux porter moi-même le dossier à chaque guichet.</p>
+    <a class="btn-primary" href="/fr/contact/?mode=translation&amp;doc=civil#quote-intake">Demander un devis</a>
+    <a class="gd-side__wa" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20voudrais%20savoir%20si%20mon%20document%20a%20besoin%20d%E2%80%99une%20traduction%2C%20d%E2%80%99une%20l%C3%A9galisation%20ou%20des%20deux.%0A%0ADocument%20et%20sa%20langue%C2%A0%3A%0ADestination%20(pays%20%2F%20organisme)%C2%A0%3A" target="_blank" rel="noopener noreferrer">Un doute&nbsp;? Demandez-moi sur WhatsApp</a>
+    <a class="gd-side__wa" href="/fr/traduction-certifiee/#legalisation">Le service de légalisation</a>
+  </div>
+  </div>
+</aside>
+</article>
+</main>
+<script>
+(function () {
+  var list = document.querySelector('.gd-side__toc ol');
+  if (!list) return;
+  var links = list.querySelectorAll('a'), now = null, queued = false;
+  var heads = Array.prototype.map.call(links, function (a) { return document.getElementById(a.hash.slice(1)); });
+  function mark() {
+    queued = false;
+    if (!list.offsetHeight) return;
+    var at = -1;
+    for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top < 140; i++) at = i;
+    var link = at < 0 ? null : links[at];
+    if (link === now) return;
+    if (now) now.removeAttribute('aria-current');
+    now = link;
+    if (!now) { list.scrollTop = 0; return; }
+    now.setAttribute('aria-current', 'location');
+    list.scrollTop = now.parentNode.offsetTop - list.clientHeight / 3;
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();
+</script>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        
+        <p class="af__lead-eyebrow">Devis gratuit sous 2&nbsp;h ouvrées</p>
+        
+        <h2 class="af__lead-title">Dites-moi ce que vous avez à faire traduire.</h2>
+        
+        <p class="af__lead-sub">lun.–ven. 8&nbsp;h–20&nbsp;h · sam. 8&nbsp;h–18&nbsp;h (GMT+0)</p>
+      </div>
+      
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/fr/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Demander un devis gratuit</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Réserver un appel</a>
+      </div>
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        
+        <p class="af__tag">Traducteur assermenté · FR ↔ EN · Lomé, Togo</p>
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Assermenté · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <nav class="af__col" aria-label="Parcours">
+        <h3 class="af__h">Parcours</h3>
+        <ul class="af__links">
+          <li><a href="/fr/cabinets-juridiques/">Cabinets juridiques</a></li>
+          <li><a href="/fr/business/#svc-general">Traduction générale</a></li>
+          <li><a href="/fr/interpretation/">Interprétation</a></li>
+          <li><a href="/fr/transcription/">Transcription</a></li>
+          <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+          <li><a href="/fr/afrique-de-louest/">Afrique de l’Ouest</a></li>
+          <li><a href="/fr/traduction-certifiee/">Traduction certifiée</a></li>
+          <li><a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+          <li><a href="/fr/guides/">Guides</a></li>
+          <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+          <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+          <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Informations">
+        <h3 class="af__h">Informations</h3>
+        <ul class="af__links">
+          <li><a href="/fr/a-propos/">À propos</a></li>
+          <li><a href="/fr/avis-clients/">Avis clients</a></li>
+          <li><a href="/fr/faq/">FAQ</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+          <li><a href="/fr/conditions/">Conditions générales</a></li>
+          <li><a href="/fr/privacy.html">Confidentialité</a></li>
+          <li><a href="/fr/plan-du-site/">Plan du site</a></li>
+          <li><a href="/fr/#funnel-paths">Tous les parcours</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    
+    <p class="af__legal">© 2026 Azaël Iloki · Traducteur assermenté</p>
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · Afrique de l’Ouest</span></span>
+    
+    <div class="af__lang" role="group" aria-label="Langue">
+      <a href="/guides/apostille-legalisation-togo/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/guides/apostille-legalisation-togo/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=dad0eb8a" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script.js?v=c527d9a2" defer></script>
+</body>
+</html>

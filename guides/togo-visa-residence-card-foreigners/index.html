@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'guides/visa-immigration-guide-togo': 'guides/guide-visa-immigration-togo', 'guides/togo-visa-residence-card-foreigners': 'guides/demarches-etrangers-togo-visa-carte-de-sejour', 'guides/translation-vs-equivalence': 'guides/traduction-equivalence-diplome', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos', 'assess-my-needs': 'evaluer-mes-besoins' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Togo for Foreigners 2026: Visa, Residence Card, Procedures</title>
+<meta name="description" content="Visa, e-visa, residence card, work permit, NIF, CNSS, driving licence, marriage: every procedure for foreigners in Togo, with fees and offices.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<meta property="og:title" content="Togo for Foreigners 2026: Visa, Residence Card, Procedures">
+<meta property="og:description" content="Visa, e-visa, residence card, work permit, NIF, CNSS, driving licence, marriage: every procedure for foreigners in Togo, with fees and offices.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Azaël Iloki — Language Services">
+<meta property="og:url" content="https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Sworn Translator · Cour d’appel de Lomé">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Togo for Foreigners 2026: Visa, Residence Card, Procedures">
+<meta name="twitter:description" content="Visa, e-visa, residence card, work permit, NIF, CNSS, driving licence, marriage: every procedure for foreigners in Togo, with fees and offices.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=18418e14">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/#article",
+      "headline": "Coming to Togo: visas, residence and administrative procedures for foreigners",
+      "description": "Visa, e-visa, residence card, work permit, NIF, CNSS, driving licence, marriage: every procedure for foreigners in Togo, with fees and offices.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://azaeliloki.com/assets/images/logo-220-2.png"
+        }
+      },
+      "image": [
+        "https://azaeliloki.com/assets/og/og-default.jpg"
+      ],
+      "mainEntityOfPage": "https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://azaeliloki.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://azaeliloki.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Coming to Togo: visas, residence and administrative procedures for foreigners",
+          "item": "https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a visa to visit Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your passport. Citizens of every African country can stay up to 30 days without a visa, and ECOWAS citizens move freely under ECOWAS rules. All other nationalities need an e-visa from voyage.gouv.tg before travelling. Every traveller also completes an online travel declaration and carries a yellow fever certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a Togo e-visa cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The government fee is 25,000 FCFA for up to 15 days with one entry, 35,000 FCFA for up to 15 days with multiple entries, 45,000 FCFA for 16 to 30 days and 65,000 FCFA for 31 to 90 days. Pay only on voyage.gouv.tg; commercial sites charge up to six times more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a Togo e-visa take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to the government’s own guide, the e-visa is processed within 5 working days, so apply at least 6 working days before arrival. Payment is by bank card or mobile money (Flooz or Mixx), and the e-visa must be printed and shown at the border with your passport."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do Africans need a visa for Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Since 18 May 2026, holders of any African passport can enter Togo without a visa for up to 30 days, by air, land or sea. They must still complete the travel declaration on voyage.gouv.tg at least 24 hours before arrival and carry a yellow fever certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the yellow fever vaccine required for Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every traveller must show the WHO yellow card with a valid yellow fever vaccination to enter Togo, and travellers without it can be refused entry. One dose is valid for life. Malaria prevention is also strongly advised, so see a doctor before travelling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a residence card in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Apply to the Direction générale de la documentation nationale (DGDN) in Lomé or online on service-public.gouv.tg. Provide your passport with visa, photos, proof of address, proof of the reason for your stay, proof of means and a police record. Processing takes 30 to 45 days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a foreigner work in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with a work authorisation. The employer applies to the ministry in charge of labour, the employment contract is approved by the labour authorities, and the worker then gets an immigration visa and a residence card. Self-employed foreigners work through their registered company and still need a residence card."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a foreigner marry in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, at the town hall, before a civil registrar. The foreign spouse usually provides a passport, a birth certificate less than six months old, proof of single status, a certificate of capacity to marry from their embassy and sworn French translations. Register the marriage with your own country afterwards."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do foreign documents need to be translated in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes. Togolese authorities work in French, and most ask for a translation by a sworn translator registered with the Cour d’appel de Lomé, submitted with a copy of the original. Many also want the original legalised by the Togolese embassy. The office that receives the document decides: ask for its list first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Togo part of the Apostille Convention?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not yet. Parliament passed the law in August 2026, but Togo had not deposited its accession by December 2026. The Convention takes effect about eight months after the deposit. Until then, foreign documents must still be legalised through the Togolese embassy or consulate in the country that issued them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I claim asylum in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Present yourself to the National Coordination for Refugee Assistance (CNAR) in Lomé, or ask for protection at a border post, which must refer you to the CNAR within 15 days. The procedure is free. You may stay in Togo while the National Refugee Commission examines your claim."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a residence card cost in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "According to the official portal service-public.gouv.tg, a student card costs 100,000 FCFA for one year or 250,000 FCFA for three years. For other foreigners, the one-year temporary card costs 200,000 FCFA, the three-year ordinary card 500,000 FCFA and the five-year privileged card 800,000 FCFA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I get a certificate of non-conviction in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A foreigner living in Togo applies online on service-public.gouv.tg for the attestation de non-condamnation, which the Cour d’appel de Lomé issues. It costs 500 FCFA and takes 2 working days. Togolese citizens get a criminal record extract instead. It is required for the residence card, often by employers and for some tax certificates, and is usually accepted for three months only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I drive in Togo with a foreign licence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for 18 months from your last entry, if the licence is recognised and still valid; an international driving permit makes police checks easier. After that, you need a Togolese licence. Only licences from French-speaking countries can be converted, at the DTRF in Agoè; other holders take the Togolese test."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get a tax number (NIF) in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The tax identification number is created free of charge online at nif.otr.tg, the platform of the Office togolais des recettes. You need it to earn income, open some accounts, import a vehicle or start a business. The CFE also issues one automatically when it registers a company."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is there health insurance for foreigners in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, through Togo’s universal health insurance (AMU). Foreigners employed in the formal private sector are covered through the CNSS once their employer registers them, and the self-employed can join the CNSS scheme. Others, such as retirees and students, should take private insurance covering hospitalisation and medical evacuation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which international schools are there in Lomé?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The main ones are the Lycée français de Lomé (French curriculum, AEFE network), the British School of Lomé (English curriculum and IB Diploma) and the American International School of Lomé (American curriculum). Several bilingual schools also offer IB programmes. Apply early, with report cards and the child’s birth certificate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the emergency numbers in Togo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dial 117 for the police, 118 for the fire brigade and 8200 for an ambulance. Save these numbers before you need them, together with those of your clinic and your embassy, and keep a copy of your passport and residence card with you at all times."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-en page-guide-visa page-guides">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      <span class="ah__util-note">Sworn translator · Cour d’appel de Lomé</span>
+      
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/guides/togo-visa-residence-card-foreigners/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    <a class="ah__brand" href="/" aria-label="Azaël Iloki — home">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        <li><a href="/law-firms/" data-nav="lawfirms">Law Firms</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/" class="ah__drop-label" data-nav="business">Companies &amp; NGOs</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-en" id="ah-drop-btn-business-en">
+              <span class="visually-hidden">Show services for companies and NGOs</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-en">
+              <li class="ah__burger-only"><a href="/business/">Overview</a></li>
+              <li><a href="/business/#svc-general">Contracts, Reports &amp; Audits</a></li>
+              <li><a href="/interpretation/">Interpreting</a></li>
+              <li><a href="/transcription/">Transcription</a></li>
+              <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/west-africa/" data-nav="westafrica">West Africa</a></li>
+        
+        <li><a href="/certified-translation/" data-nav="certified">Certified Documents</a></li>
+        
+        <li><a href="/guides/" data-nav="guides" class="active" aria-current="true">Guides</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/#svc-training" class="ah__drop-label" data-nav="training">Training</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-en" id="ah-drop-btn-training-en">
+              <span class="visually-hidden">Show training</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-en">
+              <li><a href="/business/#svc-training">Corporate Training</a></li>
+              <li><a href="/business/#svc-retainer">Executive Coaching</a></li>
+              <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+              <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+              <li><a href="/tutoring/">Academic Tutoring</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/pricing/" data-nav="pricing">Pricing</a></li>
+        
+        <li><a href="/about/" data-nav="about">About</a></li>
+        
+        <li class="ah__m-only"><a href="/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/reviews/">Reviews</a></li>
+        
+        <li class="ah__m-only"><a href="/faq/">FAQ</a></li>
+        
+      </ul>
+    </nav>
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote.%0A%0AService%3A%0ADocument%20or%20need%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Request a Quote</span><span class="ah__cta-short">Quote</span></a>
+    
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main"><nav class="page-breadcrumb" aria-label="Breadcrumb">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li aria-current="page">Coming to Togo: visas, residence and administrative procedures for foreigners</li>
+  </ol>
+</nav>
+
+<section class="guide-hero gd-hero" aria-labelledby="guide-hero-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Guide</span>
+    <h1 class="guide-hero__title" id="guide-hero-heading">Coming to Togo: visas, residence and administrative procedures for foreigners</h1>
+  </div>
+</section>
+
+<article class="guide-content content-wrap gd-article" lang="en">
+<nav class="gd-which" aria-labelledby="gd-which-title">
+  <p class="gd-toc__title" id="gd-which-title">Which one applies to you?</p>
+  <ul>
+    <li><span>You live in Togo and want to visit, study, work or settle abroad.</span> <a href="/guides/visa-immigration-guide-togo/">Visa and immigration guide</a></li>
+    <li><span>You know which visa you need and want the list of documents.</span> <a href="/guides/visa-documents/">Visa document checklist</a></li>
+    <li><span>You have been asked for an “equivalence” of your diploma.</span> <a href="/guides/translation-vs-equivalence/">Translation or equivalence</a></li>
+    <li><span>You have been asked for a legalised document or an apostille.</span> <a href="/guides/apostille-legalisation-togo/">Apostille and legalisation</a></li>
+    <li class="is-here"><span>You are a foreign national coming to Togo, or already living here.</span> <strong>You are here</strong></li>
+  </ul>
+</nav>
+<aside class="gd-trust" aria-label="About the information in this guide">
+  <dl class="gd-trust__dates">
+    <div><dt>Last updated</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></div>
+    <div><dt>Reading time</dt><dd>about 2 min a section, 35 min in full</dd></div>
+  </dl>
+  <p><strong>Rules covered:</strong> The rules of Togo for foreign nationals. Each procedure names the office that decides, such as the DGDN for residence cards or the OTR for tax.</p>
+  <p>This is general information, not legal advice. Rules and fees change: confirm them with the official authority before you pay or file.</p>
+  <p class="gd-trust__links"><a href="/guides/#method">How these guides are checked</a> <a href="mailto:contact@azaeliloki.com?subject=Error%20in%20a%20guide&amp;body=Hello%20Aza%C3%ABl%2C%0D%0A%0D%0AI%20found%20an%20error%20in%20a%20guide.%0D%0A%0D%0AGuide%20(title%20or%20link)%3A%0D%0ASentence%3A%0D%0AWhat%20it%20should%20say%3A%0D%0AOfficial%20source%2C%20if%20you%20have%20it%3A">Report an error</a></p>
+</aside>
+
+<nav class="gd-toc" aria-labelledby="gd-toc-title">
+  <p class="gd-toc__title" id="gd-toc-title">Contents</p>
+  <ol>
+    <li><a href="#key-facts-for-2026">Key facts for 2026</a></li>
+    <li><a href="#at-a-glance">At a glance</a></li>
+    <li><a href="#visa-options-and-fees">Visa options and fees</a></li>
+    <li><a href="#health-and-entry-requirements">Health and entry requirements</a></li>
+    <li><a href="#arriving-in-togo">Arriving in Togo</a></li>
+    <li><a href="#administrative-procedures-for-foreigners-living-in-togo">Administrative procedures for foreigners living in Togo</a></li>
+    <li><a href="#investing-studying-and-joining-family">Investing, studying and joining family</a></li>
+    <li><a href="#marrying-in-togo-as-a-foreigner">Marrying in Togo as a foreigner</a></li>
+    <li><a href="#divorce-births-and-deaths-involving-foreigners">Divorce, births and deaths involving foreigners</a></li>
+    <li><a href="#working-in-togo">Working in Togo</a></li>
+    <li><a href="#using-foreign-documents-in-togo">Using foreign documents in Togo</a></li>
+    <li><a href="#seeking-asylum-in-togo">Seeking asylum in Togo</a></li>
+    <li><a href="#health-care-and-health-insurance">Health care and health insurance</a></li>
+    <li><a href="#schools-for-foreign-children">Schools for foreign children</a></li>
+    <li><a href="#moving-your-belongings-and-pets">Moving your belongings and pets</a></li>
+    <li><a href="#regulated-professions">Regulated professions</a></li>
+    <li><a href="#taxes-when-you-become-a-togolese-taxpayer">Taxes: when you become a Togolese taxpayer</a></li>
+    <li><a href="#everyday-formalities">Everyday formalities</a></li>
+    <li><a href="#emergency-numbers-and-embassies">Emergency numbers and embassies</a></li>
+    <li><a href="#practical-tips-and-red-flags">Practical tips and red flags</a></li>
+    <li><a href="#checklists">Checklists</a></li>
+    <li><a href="#about-this-guide">About this guide</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<h2 class="gd-h2" id="key-facts-for-2026">Key facts for 2026</h2>
+
+<p>The short version, checked in December 2026. Each point is explained, with sources, below.</p>
+
+<ul>
+  <li><strong>African nationals</strong> have entered Togo without a visa for stays of up to 30 days since 18 May 2026. They complete a free travel declaration on voyage.gouv.tg at least 24 hours before arrival.</li>
+  <li><strong>Everyone else needs an e-visa</strong> from voyage.gouv.tg, issued within 5 working days. The government fee ranges from 25,000 FCFA (up to 15 days, single entry) to 65,000 FCFA (31 to 90 days).</li>
+  <li><strong>A yellow fever vaccination certificate is compulsory</strong> for every traveller entering Togo.</li>
+  <li><strong>Settling in Togo</strong> requires a residence card (carte de séjour) from the Direction générale de la documentation nationale (DGDN). Fees run from 100,000 FCFA for a one-year student card to 800,000 FCFA for the five-year resident card, and the card takes 30 to 45 days. Other everyday procedures (certificate of non-conviction, residence certificate, tax number, social security, company creation, driving licence) are explained office by office in the administrative procedures section.</li>
+  <li><strong>Paid work requires a work authorisation</strong> requested by the employer, and an employment contract approved by the labour authorities.</li>
+  <li><strong>Only a civil marriage</strong> celebrated by a Togolese civil registrar is legally valid in Togo.</li>
+  <li><strong>Togolese offices work in French.</strong> They usually ask for foreign documents translated by a sworn translator registered with the Cour d’appel de Lomé, and often legalised. The office that receives the document decides. Togo passed the law to join the Apostille Convention in August 2026, but has not yet deposited its accession, so the Convention is not in force.</li>
+  <li><strong>Asylum claims</strong> are filed free of charge with the National Coordination for Refugee Assistance (CNAR) in Lomé or at the border.</li>
+  <li><strong>Currency:</strong> the West African CFA franc (XOF), fixed at 655.957 FCFA to the euro.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="at-a-glance">At a glance</h2>
+
+<p>What you need to enter Togo depends on your nationality. Since May 18, 2026, every African national with a valid passport can enter without a visa for up to 30 days. Everyone else applies online for an e-visa before travelling. All travellers complete an online travel declaration and carry a yellow fever vaccination certificate.</p>
+
+<p>The Council of Ministers <a href="https://www.republicoftogo.com/toutes-les-rubriques/politique/gouvernance-institutions-et-integration-africaine-au-coeur-du-conseil-des-ministres">confirmed the exemption</a> by decree on 26 May 2026.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 1: At a glance">
+<table>
+<thead><tr><th scope="col">You are</th><th scope="col">Visa</th><th scope="col">Before you travel</th><th scope="col">At the border</th></tr></thead>
+<tbody>
+<tr><th scope="row">A citizen of an ECOWAS country (Benin, Cabo Verde, Côte d’Ivoire, The Gambia, Ghana, Guinea, Guinea-Bissau, Liberia, Nigeria, Senegal, Sierra Leone). Burkina Faso, Mali and Niger left ECOWAS in 2025; their citizens are covered by the African exemption below</th><td>None, under ECOWAS free movement</td><td>Travel declaration on voyage.gouv.tg</td><td>Passport or ECOWAS identity document, yellow fever card</td></tr>
+<tr><th scope="row">A citizen of any other African country</th><td><a href="https://voyage.gouv.tg/procedure-voyages">None for stays up to 30 days</a>, since 18 May 2026</td><td>Travel declaration on voyage.gouv.tg at least 24 hours before arrival</td><td>Valid national passport, travel slip, yellow fever card</td></tr>
+<tr><th scope="row">A citizen of any other country</th><td>E-visa required</td><td>E-visa on voyage.gouv.tg at least 6 working days before arrival, plus the travel declaration</td><td>Passport, printed e-visa, yellow fever card</td></tr>
+<tr><th scope="row">Staying longer than your visa or exemption</th><td>Immigration visa, then a residence card</td><td>Apply for the right visa type before travelling</td><td>Residence card from the DGDN after arrival</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Use only the official government platform, <strong>voyage.gouv.tg</strong>. Many commercial websites sell the same e-visa for two to six times the government price.</p>
+
+<p>This guide is general information, checked on the date above. Togolese rules can change by decree with immediate effect, so confirm on voyage.gouv.tg, with the Direction générale de la documentation nationale (DGDN) or with a Togolese embassy before travelling.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="visa-options-and-fees">Visa options and fees</h2>
+
+<p>Togo issues visas online through the Togo Voyage platform. Payment is by card or mobile money (Flooz or Mixx, formerly TMoney). According to the government’s own guide, <a href="https://voyage.gouv.tg/a-propos">processing takes at most 5 working days</a>, so apply at least 6 working days before arrival. <a href="https://voyage.gouv.tg/faq">Visas on arrival and express visas are suspended</a> until further notice.</p>
+
+<h3 class="gd-h3" id="tourist-and-business-visa">Tourist and business visa</h3>
+
+<p>For tourism, family visits, and meetings, trade fairs, seminars or conferences by invitation. It does not allow paid work.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 2: Tourist and business visa">
+<table>
+<thead><tr><th scope="col">Length of stay</th><th scope="col">Entries</th><th scope="col">Government fee</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 to 15 days</th><td>Single</td><td>25,000 FCFA</td></tr>
+<tr><th scope="row">1 to 15 days</th><td>Multiple</td><td>35,000 FCFA</td></tr>
+<tr><th scope="row">16 to 30 days</th><td>Multiple</td><td>45,000 FCFA</td></tr>
+<tr><th scope="row">31 to 90 days</th><td>Multiple</td><td>65,000 FCFA</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Source: <a href="https://voyage.gouv.tg/a-propos">Togo Voyage, the official visa platform</a>.</p>
+
+<p><strong>Documents usually asked for:</strong> online application form, passport scan, recent photo, return or onward ticket, hotel booking or host’s address, and an invitation letter for business trips.</p>
+
+<h3 class="gd-h3" id="immigration-visa">Immigration visa</h3>
+
+<p>For people who will live in Togo: workers, investors, students, spouses and family members. It is issued for 31 to 90 days, multiple entry, at <a href="https://voyage.gouv.tg/a-propos">65,000 FCFA</a>, and can be renewed once. Once in Togo, the holder must apply for a residence card at the DGDN or online on service-public.gouv.tg. See “Administrative procedures for foreigners living in Togo” below.</p>
+
+<p><strong>Documents for every applicant:</strong> the online application form, the first three pages of the passport, a recent photo and, if you arrive by air, your flight booking.</p>
+
+<p><strong>Documents by reason for the stay:</strong></p>
+
+<ul>
+  <li><strong>Study or internship:</strong> proof of enrolment at an approved school or university in Togo, or an internship certificate from a company or association registered in Togo.</li>
+  <li><strong>Family reunification:</strong> an invitation letter and, if your relative in Togo is a foreign national, a copy of their residence permit.</li>
+  <li><strong>Work:</strong> an entry authorisation issued by the Ministry of Security.</li>
+</ul>
+
+<p>Source: <a href="https://voyage.gouv.tg/a-propos">Togo Voyage, types of visas</a>.</p>
+
+<h3 class="gd-h3" id="transit">Transit</h3>
+
+<p>Check with your airline whether you need a visa to change planes in Lomé. Travellers who leave the airport need a visa or an exemption.</p>
+
+<h3 class="gd-h3" id="extending-a-stay">Extending a stay</h3>
+
+<p>Ask the DGDN in Lomé to extend a visa before it expires. Overstaying can lead to a fine and problems on departure.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="health-and-entry-requirements">Health and entry requirements</h2>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Table 3: Health and entry requirements">
+<table>
+<thead><tr><th scope="col">Requirement</th><th scope="col">Detail</th></tr></thead>
+<tbody>
+<tr><th scope="row">Yellow fever</th><td>The WHO yellow card with a valid yellow fever vaccination is required to enter Togo. <a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Togo.html">Travellers without it can be refused entry</a>. One dose is valid for life</td></tr>
+<tr><th scope="row">Passport validity</th><td>The UK government advises a passport valid at least <a href="https://gov.uk/foreign-travel-advice/togo/entry-requirements">3 months after you leave Togo</a>, and 6 months on arrival for residents</td></tr>
+<tr><th scope="row">Blank pages</th><td>2 blank pages</td></tr>
+<tr><th scope="row">Travel declaration</th><td>An online registration certificate must be completed before arrival and before departure</td></tr>
+<tr><th scope="row">Cash</th><td>Amounts of about <a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Togo.html">$10,000 or more</a> must be declared on entry and on exit</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="gd-h3" id="health-advice">Health advice</h3>
+
+<ul>
+  <li>Malaria is present throughout Togo. Talk to a doctor about preventive treatment before travelling.</li>
+  <li>Bring a copy of prescriptions for any medicine you carry.</li>
+  <li>Take out travel health insurance that covers medical evacuation.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="arriving-in-togo">Arriving in Togo</h2>
+
+<h3 class="gd-h3" id="by-air-lome-airport">By air: Lomé airport</h3>
+
+<p>Most international travellers arrive at Gnassingbé Eyadéma International Airport in Lomé. Have these ready at immigration:</p>
+
+<ol class="gd-ol">
+  <li>Passport.</li>
+  <li>Printed e-visa, or proof of your exemption (African or ECOWAS passport).</li>
+  <li>The travel slip from your online travel declaration.</li>
+  <li>Yellow fever card.</li>
+  <li>Address in Togo and return or onward ticket.</li>
+</ol>
+
+<h3 class="gd-h3" id="by-land">By land</h3>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 4: By land">
+<table>
+<thead><tr><th scope="col">Neighbour</th><th scope="col">Main crossing</th><th scope="col">Notes</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ghana</th><td>Aflao / Lomé</td><td>Busiest crossing, at the edge of Lomé</td></tr>
+<tr><th scope="row">Benin</th><td>Hilla-Condéji / Sanvee-Condéji</td><td>Coastal road to Cotonou</td></tr>
+<tr><th scope="row">Burkina Faso</th><td>Cinkassé</td><td>In the far north; see the security note below</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The exemption for African nationals applies at land, air and sea borders. Visitors on an e-visa should check before travelling that it is accepted at their land crossing.</p>
+
+<h3 class="gd-h3" id="security-in-the-north">Security in the north</h3>
+
+<p>Several governments advise against travel to parts of northern Togo. According to the US State Department, <a href="https://travel.state.gov/content/passports/en/country/togo.html">the Savanes region is under a state of emergency, and non-Togolese travellers need special authorisation to travel there</a>. Check your government’s travel advice before going north of Kara, and carry a copy of your passport and visa at all times.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="administrative-procedures-for-foreigners-living-in-togo">Administrative procedures for foreigners living in Togo</h2>
+
+<p>Once you live in Togo, the visa is only the start. This section explains, procedure by procedure, which office handles it, what to bring, what it costs and how long it takes. Most offices are in Lomé. Many procedures can now be started on the government portal <a href="https://service-public.gouv.tg">service-public.gouv.tg</a>, but you usually still bring the original documents to a counter.</p>
+
+<h3 class="gd-h3" id="which-office-does-what">Which office does what</h3>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 5: Which office does what">
+<table>
+<thead><tr><th scope="col">Procedure</th><th scope="col">Office</th><th scope="col">Online?</th><th scope="col">Cost</th><th scope="col">Typical time</th></tr></thead>
+<tbody>
+<tr><th scope="row">Residence card (carte de séjour)</th><td>Direction générale de la documentation nationale (DGDN), Lomé</td><td>Form and payment online; documents at the counter</td><td>100,000 to 800,000 FCFA</td><td>30 to 45 days</td></tr>
+<tr><th scope="row">Certificate of non-conviction (attestation de non-condamnation)</th><td>Cour d’appel de Lomé</td><td>Yes, service-public.gouv.tg</td><td>500 FCFA</td><td>2 working days</td></tr>
+<tr><th scope="row">Residence certificate (certificat de résidence)</th><td>Town hall or police station where you live</td><td>No</td><td>Usually no more than 5,000 FCFA</td><td>Short</td></tr>
+<tr><th scope="row">Tax number (NIF)</th><td>Office togolais des recettes (OTR)</td><td>Yes, nif.otr.tg</td><td>Free</td><td>Immediate online</td></tr>
+<tr><th scope="row">Tax clearance (quitus fiscal)</th><td>OTR</td><td>Partly</td><td>About 3,000 FCFA in stamps</td><td>A few days</td></tr>
+<tr><th scope="row">Work authorisation and contract approval</th><td>Ministry in charge of labour, Direction générale du travail</td><td>No</td><td>Varies by job</td><td>Several weeks</td></tr>
+<tr><th scope="row">Social security registration</th><td>Caisse nationale de sécurité sociale (CNSS)</td><td>Yes, services.cnss.tg</td><td>Monthly contributions</td><td>Within 8 days of hiring</td></tr>
+<tr><th scope="row">Starting a company</th><td>Centre de formalités des entreprises (CFE), Lomé</td><td>Partly</td><td>About 30,000 to 100,000 FCFA for a simple business</td><td>24 to 72 hours</td></tr>
+<tr><th scope="row">Converting a driving licence</th><td>Direction des transports routiers et ferroviaires (DTRF), Agoè</td><td>No</td><td>Fees plus a 500 FCFA stamp</td><td>Ask at the DTRF</td></tr>
+<tr><th scope="row">Naturalisation</th><td>Ministry of Justice</td><td>No</td><td>Stamp duty</td><td>Several months</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Costs and times are indicative and were checked in December 2026. Official fees can change by decree, so confirm with the office before paying.</p>
+
+<h3 class="gd-h3" id="1-residence-card-carte-de-sejour">1. Residence card (carte de séjour)</h3>
+
+<aside class="gd-note gd-note--info">
+  <p class="gd-note__title">Information, not immigration advice.</p>
+  <p>This section lists the usual steps. I do not represent anyone before the immigration authorities. If your permit has expired or your status is unclear, ask the office in charge or a lawyer before you act.</p>
+</aside>
+
+<p>Foreigners who decide to settle in Togo <a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">must hold a residence card</a>. The official page gives no minimum length of stay. The threshold is six consecutive months, or six months in total within a year, <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/administrative-procedures-living-in-togo/">according to a practical guide based on DGDN rules</a>. In practice, anyone who settles in Togo applies soon after arriving on an immigration visa, because the visa itself lasts at most 90 days.</p>
+
+<p><strong>Card types and fees</strong> (<a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">official service-public.gouv.tg page</a>):</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 6: 1. Residence card (carte de séjour)">
+<table>
+<thead><tr><th scope="col">Card</th><th scope="col">Validity</th><th scope="col">Fee</th></tr></thead>
+<tbody>
+<tr><th scope="row">Temporary student card</th><td>1 year</td><td>100,000 FCFA</td></tr>
+<tr><th scope="row">Ordinary student card</th><td>3 years</td><td>250,000 FCFA</td></tr>
+<tr><th scope="row">Temporary card</th><td>1 year</td><td>200,000 FCFA</td></tr>
+<tr><th scope="row">Ordinary card</th><td>3 years</td><td>500,000 FCFA</td></tr>
+<tr><th scope="row">Privileged card (called “resident card” since the October 2026 update)</th><td>5 years</td><td>800,000 FCFA</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The privileged or resident card is for long-established residents, investors and highly qualified people, and is granted after an administrative inquiry. A <a href="https://visaatlas.org/policy-updates/tg-2026-10-dgdn-residence-card-refresh">Visa Atlas summary of the October 2026 update</a> reports changes to several categories, so confirm your category with the DGDN before paying.</p>
+
+<p><strong>How to apply, step by step</strong></p>
+
+<ol class="gd-ol">
+  <li>Fill in the online application on service-public.gouv.tg and say whether you are a student. An individual account makes it easier to follow your file.</li>
+  <li>The DGDN checks your data online. If something is wrong, you receive a notice to correct it; if not, you receive a payment request.</li>
+  <li>Pay by mobile money (Flooz, Mixx) or bank card (Visa, Mastercard).</li>
+  <li>Download and print the application form.</li>
+  <li>Bring the printed form and all original documents to the DGDN on a drop-off day.</li>
+  <li>Follow progress by SMS and email.</li>
+  <li>Collect the card at the DGDN on a collection day. Processing takes 30 to 45 days.</li>
+</ol>
+
+<figure class="gd-figure" tabindex="0">
+<svg class="gd-figure__svg" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 172" role="img" aria-label="Residence card in Togo: apply online, data check, payment, drop-off, collection" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+<defs><marker id="gd3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a9a8f"/></marker></defs>
+<text x="20" y="30" font-size="15" font-weight="600" fill="#1f1f1c">A residence card takes five steps and 30 to 45 days</text>
+<text x="20" y="52" font-size="11.5" fill="#6b6b63">Applying to the DGDN through service-public.gouv.tg</text>
+<path d="M150 112H164" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd3-a)"/>
+<path d="M296 112H310" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd3-a)"/>
+<path d="M442 112H456" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd3-a)"/>
+<path d="M588 112H602" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd3-a)"/>
+<rect x="20" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="32" y="100" font-weight="600" fill="#1f1f1c">Apply online</text>
+<text x="32" y="120" font-size="11.5" fill="#6b6b63">service-public</text>
+<text x="32" y="136" font-size="11.5" fill="#6b6b63">.gouv.tg</text>
+<rect x="166" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="178" y="100" font-weight="600" fill="#1f1f1c">Data check</text>
+<text x="178" y="120" font-size="11.5" fill="#6b6b63">the DGDN checks</text>
+<text x="178" y="136" font-size="11.5" fill="#6b6b63">your details</text>
+<rect x="312" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="324" y="100" font-weight="600" fill="#1f1f1c">Payment</text>
+<text x="324" y="120" font-size="11.5" fill="#6b6b63">Flooz, Mixx</text>
+<text x="324" y="136" font-size="11.5" fill="#6b6b63">or bank card</text>
+<rect x="458" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="470" y="100" font-weight="600" fill="#1f1f1c">Drop-off</text>
+<text x="470" y="120" font-size="11.5" fill="#6b6b63">originals, DGDN</text>
+<text x="470" y="136" font-size="11.5" fill="#6b6b63">Mon, Wed or Fri</text>
+<rect x="604" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="616" y="100" font-weight="600" fill="#1f1f1c">Collection</text>
+<text x="616" y="120" font-size="11.5" fill="#6b6b63">at the DGDN on</text>
+<text x="616" y="136" font-size="11.5" fill="#6b6b63">Tue, Thu or Sat</text>
+</svg>
+</figure>
+
+<p>If the DGDN finds an error at the data check, you correct it online and resubmit before paying.</p>
+
+<p><strong>Documents for every applicant</strong></p>
+
+<ul>
+  <li>The online application form, printed.</li>
+  <li>The first three pages of your passport, valid at least three months beyond the card you ask for.</li>
+  <li>A recent passport photo.</li>
+  <li>A criminal record from your home country, less than three months old (first application only), translated into French by a sworn translator if it is in another language.</li>
+  <li>A certificate of non-conviction less than three months old, from the Togolese courts or your last country of residence.</li>
+  <li>A medical certificate less than three months old from a sworn doctor.</li>
+  <li>Proof of sufficient means, such as bank statements.</li>
+  <li>Your previous card, if you are renewing.</li>
+</ul>
+
+<p><strong>Extra documents by situation</strong></p>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Table 7: 1. Residence card (carte de séjour)">
+<table>
+<thead><tr><th scope="col">Situation</th><th scope="col">Add</th></tr></thead>
+<tbody>
+<tr><th scope="row">Student or intern</th><td>Enrolment certificate from an approved Togolese school, or internship certificate from a registered Togolese company or association</td></tr>
+<tr><th scope="row">Employee</th><td>Hiring authorisation, employment contract, certificate of employment, the employer’s company card (carte de création d’entreprise), personal tax clearance, and a copy of the employer’s residence card (foreign employer) or ID (Togolese employer)</td></tr>
+<tr><th scope="row">Self-employed</th><td>Company card, company tax clearance, personal tax clearance and social security clearance</td></tr>
+<tr><th scope="row">Spouse or child</th><td>The same documents as the main applicant; minor children are exempt from bank and tax documents</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Where and when</strong></p>
+
+<p>DGDN, GTA, 322 R.P.T. (Agbalépédo), Lomé. Phone +228 22 50 78 56; website dgdn.gouv.tg; service-public helpline 8988. Documents are dropped off on Monday, Wednesday and Friday, 7:30 to 12:00 and 14:30 to 17:00. Cards are collected on Tuesday and Thursday at the same hours, and on Saturday from 8:00 to 12:00.</p>
+
+<p><strong>Renewal and penalties</strong></p>
+
+<p>Renew before the card expires, with your old card and updated documents. A foreigner who stays more than six months without a card can be fined; <a href="https://www.cyriljarnias.com/?p=41431">one practical guide reports fines of up to 1 million FCFA</a>. Keep the payment receipt with you while the card is being made.</p>
+
+<h3 class="gd-h3" id="2-certificate-of-non-conviction">2. Certificate of non-conviction</h3>
+
+<p>The residence card, many employers and some embassies ask for proof that you have no criminal record in Togo. Togolese citizens get a criminal record extract, but <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/togo.html">a foreigner living in Togo requests an attestation de non-condamnation from the Cour d’appel de Lomé</a>. You can <a href="https://service-public.gouv.tg/service/66ad0d1a77147a240f6d7547/justice/demande-d-extrait-de-casier-judiciaire">apply online on service-public.gouv.tg</a>, with your birth certificate, passport or residence card. It costs 500 FCFA and takes 2 working days; you collect it from the centre you choose or by post. No law sets how long it is valid, but in practice it is accepted for three months.</p>
+
+<h3 class="gd-h3" id="3-residence-certificate">3. Residence certificate</h3>
+
+<p>A certificat de résidence proves where you live. It is asked for to marry, register a birth with some embassies, open accounts and complete tax files; the Swiss Embassy, for example, <a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">asks for one less than six months old after a marriage in Togo</a>. Ask the town hall (mairie) or the police station of your neighbourhood. Bring your passport, residence card or visa, your lease or your host’s certificate, and, if asked, a sketch map of your home. Fees are modest, usually no more than 5,000 FCFA.</p>
+
+<h3 class="gd-h3" id="4-tax-number-and-tax-clearance">4. Tax number and tax clearance</h3>
+
+<p>Everyone who earns income, rents property, imports a vehicle or opens a business in Togo needs a tax identification number (NIF) from the Office togolais des recettes (OTR). <a href="https://nif.otr.tg/">The NIF can be created online at nif.otr.tg</a>, <a href="https://osiris.sn/togo-deux-plateformes-numeriques-pour-rationaliser-les-processus-de-declaration.html">free of charge according to press reports</a>.</p>
+
+<p>The tax clearance (quitus fiscal) is required for the residence card of employees and the self-employed. For a business, the OTR’s form for tax certificates asked a foreign manager for a valid residence card and a valid certificate of non-conviction, plus a 1,000 FCFA e-stamp per certificate. That form is no longer on the OTR’s website: confirm the current list and stamp with <a href="https://otr.tg/impots">the OTR</a>, on 8201 in Togo, before you apply. The OTR is at 41 rue des Impôts, Lomé (phone +228 22 53 14 00; WhatsApp +228 90 99 41 01).</p>
+
+<h3 class="gd-h3" id="5-social-security-cnss">5. Social security (CNSS)</h3>
+
+<p>Every salaried worker in Togo, Togolese or foreign, must be registered with the Caisse nationale de sécurité sociale. <a href="https://cnss.tg/cnss-media/2023/03/CAISSE-NATIONALE-DE-SECURITE-SOCIALE-DU-TOGO_DEFINITIF-1.pdf">The employer must register the worker within 8 days of hiring</a>, online, with a birth document and an ID photo. If the employer has not done it after one month, the worker can go to the CNSS directly, and that request cannot be grounds for dismissal. Self-employed foreigners need a CNSS clearance for their residence card.</p>
+
+<h3 class="gd-h3" id="6-starting-a-business">6. Starting a business</h3>
+
+<p>The Centre de formalités des entreprises (CFE), at the Chamber of Commerce in Lomé, is a one-stop shop for registration in the trade register (RCCM), the tax number and CNSS registration. The official fees are <a href="https://service-public.gouv.tg/service/62197bd433c0179346497cd0/creation-dissolution/creer-une-entreprise-individuelle">25,400 FCFA for a sole proprietorship</a> and <a href="https://service-public.gouv.tg/service/62197bd433c0179346497ce2/creation-dissolution/creer-une-societe">28,250 FCFA for a company</a>; nationals of countries outside ECOWAS pay 30,400 and 33,250 FCFA. Foreign managers should prepare:</p>
+
+<ul>
+  <li>passport and residence card or immigration visa;</li>
+  <li>certificate of non-conviction or sworn statement of no conviction, as the CFE asks;</li>
+  <li>articles of association (for a company) and proof of address of the premises;</li>
+  <li>passport photos.</li>
+</ul>
+
+<p>The CFE rejects files for photos in the wrong format, expired identity documents and unreadable scans, so check these before filing. Once the company exists, the manager applies for a self-employed residence card.</p>
+
+<h3 class="gd-h3" id="7-opening-a-bank-account">7. Opening a bank account</h3>
+
+<p>Banks in Lomé set their own lists, but a resident foreigner is generally asked for a valid residence card or visa, a tax number (NIF), proof of income such as payslips or an employment contract, and proof of address. A residence certificate or a recent utility bill usually serves as proof of address. Mobile money (Flooz, Mixx) works for many daily payments and only needs a registered SIM card.</p>
+
+<h3 class="gd-h3" id="8-driving-in-togo">8. Driving in Togo</h3>
+
+<ul>
+  <li><strong>Foreign licence:</strong> <a href="https://idaoffice.org/fr/countries/togo/">a foreign licence recognised by Togo is valid for 18 months from your last entry</a>, unless it expires earlier. Carry an international driving permit as well.</li>
+  <li><strong>Converting a licence:</strong> <a href="https://service-public.gouv.tg/service/62197bd433c0179346497bf4/habitat-transport/conversion-de-permis-de-conduire">only licences from French-speaking countries (and Togolese military licences) can be converted</a> into a Togolese licence, valid five years. Bring the original licence, a certificate of authenticity from the issuing authority, a birth certificate, ID, two photos, a medical certificate, an eyesight certificate, a 500 FCFA stamp and the application form to the DTRF at Agoè (phone +228 22 51 42 63). This procedure is not yet online.</li>
+  <li><strong>Other licences:</strong> holders of licences from other countries take the Togolese test after training at an approved driving school.</li>
+</ul>
+
+<h3 class="gd-h3" id="9-vehicles">9. Vehicles</h3>
+
+<p>A vehicle imported through the Port of Lomé is cleared through customs by the OTR, which needs your NIF, and then registered. Since late 2024, registration requests go through the OTR’s SYDONIA World system, usually handled by a licensed customs agent. The OTR notice that announced it is no longer online: confirm the procedure with <a href="https://otr.tg/douanes">OTR customs</a>. A vehicle registered abroad that enters Togo temporarily needs a laissez-passer, which <a href="https://lpv.otr.tg/">the OTR issues online</a>.</p>
+
+<h3 class="gd-h3" id="10-housing-and-land">10. Housing and land</h3>
+
+<ul>
+  <li><strong>Renting:</strong> ask for a written lease signed by the owner, and keep it: the DGDN, banks and town halls ask for proof of address.</li>
+  <li><strong>Buying land or a house:</strong> Togo’s 2018 Land and Property Code <a href="https://leap.unep.org/en/countries/tg/national-legislation/loi-ndeg2018-005-du-14-juin-2018-portant-code-foncier-et-domanial">provides measures in favour of private investment, national and foreign</a>. Buy only land that has, or can obtain, a land title (titre foncier), check it at the land registry (conservation foncière) of the OTR, and sign before a notary. Avoid land in a public-utility zone: the land registry <a href="https://fr.allafrica.com/stories/202607200184.html">warned in July 2026 that buyers there risk losing everything</a>. Obtaining a new land title can take <a href="https://fr.allafrica.com/stories/202601210095.html">two years or more</a>.</li>
+</ul>
+
+<h3 class="gd-h3" id="11-becoming-togolese">11. Becoming Togolese</h3>
+
+<p>Under the <a href="https://www.refworld.org/legal/legislation/natlegbod/1978/fr/19942">1978 Nationality Code</a>, naturalisation is granted by decree after an inquiry. The applicant must be at least 21 and have lived habitually in Togo for the five years before applying; a foreigner born in Togo or married to a Togolese woman is exempt from that period. The application goes to the Minister of Justice. The same Code lets a foreign woman who marries a Togolese man acquire Togolese nationality at the marriage unless she declines it beforehand. Later laws promote equality between spouses, but the Code itself has not been rewritten, so ask the Ministry of Justice how it applies to your case.</p>
+
+<h3 class="gd-h3" id="12-leaving-togo-for-good">12. Leaving Togo for good</h3>
+
+<ul>
+  <li>Return your residence card to the immigration services or the police at your point of departure.</li>
+  <li>Settle taxes, close or transfer accounts and end your lease in writing.</li>
+  <li>Ask your employer for a certificate of employment and a CNSS statement of your contributions.</li>
+  <li>Complete the travel declaration on voyage.gouv.tg before departure, as on arrival.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="investing-studying-and-joining-family">Investing, studying and joining family</h2>
+
+<h3 class="gd-h3" id="investors-and-entrepreneurs">Investors and entrepreneurs</h3>
+
+<ol class="gd-ol">
+  <li>Register the company at the Centre de formalités des entreprises (CFE), at the Chamber of Commerce in Lomé. It handles registration in the trade register (RCCM), the tax number and social security in one place.</li>
+  <li>Enter on an immigration visa, or switch from a visit once the company exists.</li>
+  <li>Apply for a residence card at the DGDN. Investors and highly qualified people can qualify for the 5-year resident card.</li>
+  <li>Larger projects can seek benefits under the Investment Code or in the special economic zones. Ask the investment promotion agency before investing.</li>
+</ol>
+
+<h3 class="gd-h3" id="students">Students</h3>
+
+<ol class="gd-ol">
+  <li>Obtain admission from a Togolese university or school (for example the University of Lomé or the University of Kara).</li>
+  <li>Have your previous diplomas recognised by the institution or the Ministry of Higher Education, with sworn French translations if they are in another language and the institution asks for them. A translation does not replace recognition: see <a href="/guides/translation-vs-equivalence/#the-short-answer">translation or equivalence</a>.</li>
+  <li>Enter on an immigration visa, or use the exemption if you are African, and enrol.</li>
+  <li>Apply for the student residence card (1 year at 100,000 FCFA, or 3 years at 250,000 FCFA).</li>
+</ol>
+
+<h3 class="gd-h3" id="joining-a-family-member">Joining a family member</h3>
+
+<p>Spouses and children of foreigners living legally in Togo, and of Togolese citizens, apply for a residence card as family members. They usually need:</p>
+
+<ul>
+  <li>the marriage certificate, or the child’s birth certificate;</li>
+  <li>the family member’s residence card or Togolese identity document;</li>
+  <li>proof of address and of the family’s means;</li>
+  <li>French translations of foreign documents, legalised where required.</li>
+</ul>
+
+<h3 class="gd-h3" id="retirees">Retirees</h3>
+
+<p>Retirees can obtain a residence card by showing a regular pension, bank statements and proof of address in Togo.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="marrying-in-togo-as-a-foreigner">Marrying in Togo as a foreigner</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">In short</p>
+  <p>Only a civil marriage celebrated by the civil registrar (officier d’état civil) is a legal marriage in Togo. Customary, religious, common-law and proxy marriages are not recognised. <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Togo.html">The ceremony must take place before the mayor of one spouse’s place of residence</a>, and the certificate is issued on the day with a family record book (livret de famille).</p>
+</aside>
+
+<h3 class="gd-h3" id="step-by-step">Step by step</h3>
+
+<ol class="gd-ol">
+  <li><strong>Check your own country’s rules first.</strong> Many countries require their nationals to obtain a certificate before marrying abroad. France, for example, requires a certificate of capacity to marry (certificat de capacité à mariage) from its consulate in Lomé, after banns are published.</li>
+  <li><strong>Collect your documents</strong> (list below), translated into French and legalised where required.</li>
+  <li><strong>File the marriage application at the town hall</strong> of the Togolese spouse’s residence, or of the foreign spouse’s residence in Togo. Fees vary by town hall and by the day of the week.</li>
+  <li><strong>Publication of banns.</strong> The planned marriage is posted publicly so that objections can be made.</li>
+  <li><strong>Ceremony</strong> before the civil registrar, with witnesses. You receive the marriage certificate and family record book.</li>
+  <li><strong>Register the marriage in your home country.</strong> Ask your embassy to transcribe or record it. Without this step, the marriage may not be recognised at home and a spouse visa can be refused.</li>
+</ol>
+
+<h3 class="gd-h3" id="documents-usually-required-from-a-foreign-spouse">Documents usually required from a foreign spouse</h3>
+
+<ul>
+  <li>Passport and residence card or visa.</li>
+  <li>Full birth certificate, issued less than 6 months ago.</li>
+  <li>Proof of single status: a certificate of celibacy (certificat de célibat) or, if you were married before, the final divorce judgment or the former spouse’s death certificate.</li>
+  <li>A certificate of custom or capacity to marry from your embassy, stating that you are free to marry under your law.</li>
+  <li>Proof of address in Togo.</li>
+  <li>A French translation, by a sworn translator, of the documents in another language that the town hall wants translated.</li>
+</ul>
+
+<p>The Swiss Embassy’s checklist for marriages celebrated in Togo also lists <a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">a certificate of non-opposition to the marriage and the certificate of publication of banns</a>, which your own embassy may ask for after the wedding.</p>
+
+<h3 class="gd-h3" id="common-problems">Common problems</h3>
+
+<ul>
+  <li><strong>Different spellings</strong> of a name across documents. Correct them before filing.</li>
+  <li><strong>Documents older than 6 months.</strong> Many town halls and embassies refuse them.</li>
+  <li><strong>A previous marriage not legally ended</strong>, including one celebrated abroad. The town hall will not proceed.</li>
+</ul>
+
+<aside class="callout-card gd-cta" aria-label="Marrying in Togo with documents in English?">
+  <p><strong>Marrying in Togo with documents in English?</strong> I translate the birth certificate, proof of single status and certificate of capacity to marry into French for the town hall.</p>
+  <p><strong>What to send:</strong> a scan or clear photo of each document, back included; the town hall; the date of the ceremony; and whether you need a stamped paper copy.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/contact/?mode=translation&amp;doc=civil#quote-intake">Get a quote</a> <a href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote%20for%20a%20certified%20translation.%0A%0ADocument%3A%20documents%20for%20a%20marriage%20in%20Togo%0ALanguage%20of%20the%20document%3A%0ADestination%20(country%20%2F%20institution)%3A%0ADeadline%3A%0AStamped%20paper%20copy%20(yes%20%2F%20no)%3A" target="_blank" rel="noopener noreferrer">Or send it on WhatsApp</a></p>
+</aside>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="divorce-births-and-deaths-involving-foreigners">Divorce, births and deaths involving foreigners</h2>
+
+<h3 class="gd-h3" id="divorce">Divorce</h3>
+
+<p>A civil marriage can be ended in Togo only by a judgment of the Tribunal de première instance of a spouse’s place of residence. Once the judgment is final, it is recorded in the margin of the marriage certificate and of the birth certificates held in Togo. For use abroad, ask for:</p>
+
+<ol class="gd-ol">
+  <li>a certified copy of the full judgment;</li>
+  <li>proof that it is final, such as a certificate of no appeal;</li>
+  <li>the marriage certificate showing the divorce in the margin;</li>
+  <li>a sworn translation, and legalisation if your country requires it.</li>
+</ol>
+
+<p>Many countries then require the foreign divorce to be recorded or recognised by their own authorities before you can remarry there. A divorce pronounced abroad that must take effect in Togo generally needs recognition by a Togolese court (exequatur).</p>
+
+<h3 class="gd-h3" id="birth-of-a-child-in-togo">Birth of a child in Togo</h3>
+
+<ol class="gd-ol">
+  <li><strong>Register the birth at the état civil</strong> of the place of birth within 45 days, with the hospital’s birth attestation and the parents’ identity documents. Registration is free within that period. Later registration needs a court order.</li>
+  <li><strong>Register the birth with your own embassy</strong> so the child obtains your nationality and a passport.</li>
+  <li><strong>Apply for the child’s residence card</strong> if the family lives in Togo.</li>
+</ol>
+
+<h3 class="gd-h3" id="death-of-a-foreigner-in-togo">Death of a foreigner in Togo</h3>
+
+<ol class="gd-ol">
+  <li><strong>Declare the death at the état civil</strong> of the place of death, with the medical declaration of death and the deceased’s identity document.</li>
+  <li><strong>Inform the deceased’s embassy</strong>, which can register the death and help with repatriation.</li>
+  <li><strong>Repatriation</strong> usually needs the death certificate, a burial permit or authorisation to transport the body, and the embassy’s documents. The Ministry of Security issues the authorisation to transfer remains: <a href="https://service-public.gouv.tg/service/68892e5ccd5d771319b084e1/securite-surete/demande-d-autorisation-de-transfert-de-restes-ou-de-depouill">the request is made online</a>, with a 500 FCFA tax stamp. Funeral companies in Lomé handle these formalities.</li>
+  <li><strong>Translate and legalise</strong> the death certificate for estate, insurance and pension procedures abroad.</li>
+</ol>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="working-in-togo">Working in Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">In short</p>
+  <p>A foreigner may take paid work in Togo only with a work authorisation, and the employer starts the procedure. ECOWAS nationals benefit from the free movement protocols, but still register with the labour authorities and the DGDN.</p>
+</aside>
+
+<h3 class="gd-h3" id="step-by-step-2">Step by step</h3>
+
+<ol class="gd-ol">
+  <li><strong>The employer applies for a work authorisation</strong> from the ministry in charge of labour and employment, showing why the job needs a foreign worker.</li>
+  <li><strong>The employment contract is approved.</strong> Fixed-term contracts must carry the <a href="https://wageindicator.org/fr-tg/travail-au-togo/convention-collective/convention-collective-de-la-zone-franche-du-togo">stamp (visa) of the Director General of Labour</a>, and hiring a foreign national follows articles 46 and 47 of the Labour Code (Law 2021-012 of June 18, 2021).</li>
+  <li><strong>The worker obtains an immigration visa</strong> on voyage.gouv.tg, using the approved contract and an entry authorisation for professional purposes issued by the Ministry of Security. A person or company already in Togo <a href="https://service-public.gouv.tg/service/676b18265e5ff67b7575fa9b/papiers-citoyennete/31uzhjbp3f29">requests that authorisation online</a> for the worker: it takes two weeks, costs a 5,000 FCFA tax stamp per person and is valid for six months, renewable.</li>
+  <li><strong>On arrival, the worker applies for a residence card</strong> at the DGDN.</li>
+  <li><strong>The employer registers the worker</strong> with the national social security fund (CNSS) and the tax authorities.</li>
+</ol>
+
+<h3 class="gd-h3" id="documents-the-employer-and-worker-usually-provide">Documents the employer and worker usually provide</h3>
+
+<ul>
+  <li>Draft or signed employment contract.</li>
+  <li>Company registration (RCCM extract).</li>
+  <li>A note explaining why a foreign worker is needed.</li>
+  <li>The worker’s CV, and diplomas and certificates legalised and translated into French.</li>
+  <li>A medical certificate.</li>
+  <li>The worker’s police record from their country.</li>
+  <li>Passport copy.</li>
+</ul>
+
+<p>Source: <a href="https://africarrieres.com/togo/en/guide/employeur-entreprise/foreign-workers">Africarrières guide to hiring foreign workers in Togo</a>. Processing times and fees vary by sector and contract. Ask the Direction générale du travail for the current list before filing.</p>
+
+<h3 class="gd-h3" id="self-employed-and-remote-workers">Self-employed and remote workers</h3>
+
+<p>A foreigner who sets up a business works under their company’s registration, not a work authorisation, and still needs a residence card. People employed abroad who work remotely from Togo should check their tax and residence position before staying more than 6 months.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="using-foreign-documents-in-togo">Using foreign documents in Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">In short</p>
+  <p>Togolese authorities work in French. Town halls, courts, notaries, the DGDN, banks and universities usually ask for foreign documents in French, and many also want them legalised. The office that receives your document decides: ask for its list before you pay for either.</p>
+</aside>
+
+<h3 class="gd-h3" id="translation">Translation</h3>
+
+<p>For a document in English, German, Chinese or any language other than French, the translation asked for is usually one by a sworn translator registered with the Cour d’appel de Lomé. The translator stamps and signs each page and certifies it as accurate. Submit the translation with a copy of the original, never on its own.</p>
+
+<aside class="callout-card gd-cta" aria-label="Is a Togolese office asking for your document in French?">
+  <p><strong>Is a Togolese office asking for your document in French?</strong> I translate criminal records, diplomas, birth and marriage certificates and company documents from English into French.</p>
+  <p><strong>What to send:</strong> a scan or clear photo of every page, back included; the office that asked for it; your deadline; and whether you need a stamped paper copy.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/contact/?mode=translation&amp;doc=police#quote-intake">Get a quote</a> <a href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote%20for%20a%20certified%20translation.%0A%0ADocument%3A%20document%20in%20English%2C%20for%20use%20in%20Togo%0ALanguage%20of%20the%20document%3A%0ADestination%20(country%20%2F%20institution)%3A%0ADeadline%3A%0AStamped%20paper%20copy%20(yes%20%2F%20no)%3A" target="_blank" rel="noopener noreferrer">Or send it on WhatsApp</a></p>
+</aside>
+
+<h3 class="gd-h3" id="legalisation">Legalisation</h3>
+
+<p>Before you start, check in the legalisation guide <a href="/guides/apostille-legalisation-togo/#foreign-documents-for-use-in-togo">what applies to foreign documents used in Togo</a>.</p>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Table 8: Legalisation">
+<table>
+<thead><tr><th scope="col">Where the document was issued</th><th scope="col">Usual chain before use in Togo</th></tr></thead>
+<tbody>
+<tr><th scope="row">A country with a Togolese embassy or consulate</th><td>Issuing office, then the country’s foreign ministry, then the Togolese embassy or consulate</td></tr>
+<tr><th scope="row">A country without a Togolese mission</th><td>Issuing office, foreign ministry, then the Togolese embassy accredited to that country</td></tr>
+<tr><th scope="row">Togo itself (for use abroad)</th><td>Issuing office, sworn translation if needed, town hall for the signatures, then Togo’s Ministry of Foreign Affairs, then the destination’s embassy or consulate, only if the receiving country requires legalisation</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="gd-h3" id="the-apostille">The apostille</h3>
+
+<p>Togo’s Parliament <a href="https://assemblee-nationale.tg/lassemblee-nationale-acte-ladhesion-du-togo-a-la-convention-apostille/">passed the law authorising accession to the 1961 Apostille Convention in August 2026</a>, and it was promulgated as Law No. 2026-016. By December 2026, Togo did not yet appear on the <a href="https://www.hcch.net/en/instruments/conventions/status-table/?cid=41">HCCH status table</a>, which means the accession had not been deposited. Once Togo deposits its accession and the Convention takes effect (about eight months later under its rules), apostilled documents from the other member states will be accepted in Togo without consular legalisation, and Togolese documents will be apostilled for use abroad. Until then, legalisation still applies.</p>
+
+<h3 class="gd-h3" id="tips">Tips</h3>
+
+<ul>
+  <li>Ask the receiving office exactly what it needs: original, certified copy, translation, legalisation, and how recent.</li>
+  <li>Civil-status documents older than 3 to 6 months are often refused.</li>
+  <li>Keep the full chain together: original, translation and every stamp.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="seeking-asylum-in-togo">Seeking asylum in Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">In short</p>
+  <p>Togo has its own asylum procedure. According to Togo’s refugee law, as published by UNHCR, <a href="https://webarchive.archive.unhcr.org/20170623182923if_/http://www.refworld.org/pdfid/49faa7452.pdf">the claim is filed with the National Coordination for Refugee Assistance (CNAR), the secretariat of the National Refugee Commission, or at a Togolese border post</a>. Border officials then refer the applicant to the CNAR within 15 days. The procedure is free of charge.</p>
+</aside>
+
+<aside class="gd-note gd-note--info">
+  <p class="gd-note__title">Information, not immigration advice.</p>
+  <p>This section describes the procedure in general terms. I do not assess claims or represent applicants. Before you file or appeal, speak to a lawyer, UNHCR or a specialised NGO; many offer free help.</p>
+</aside>
+
+<ol class="gd-ol">
+  <li>Present yourself to the CNAR in Lomé, or declare your need for protection at the border.</li>
+  <li>Register, give your identity and explain why you cannot return to your country.</li>
+  <li>Attend the interview. You are allowed to stay in Togo while the claim is examined.</li>
+  <li>The National Refugee Commission decides. A refused applicant can ask for a review.</li>
+</ol>
+
+<p>UNHCR works in Togo with the CNAR and partner organisations and can give free information and support.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="health-care-and-health-insurance">Health care and health insurance</h2>
+
+<p>Togo’s universal health insurance (assurance maladie universelle, AMU) was created by a 2021 law and <a href="https://www.republicoftogo.com/toutes-les-rubriques/sante/la-sante-n-a-pas-de-prix-mais-elle-a-un-cout">extended to the whole country in 2024</a>. Two bodies run it: the <a href="https://fr.allafrica.com/stories/202609140313.html">CNSS for the private sector and non-salaried workers, and the INAM for the public sector</a>. In practice:</p>
+
+<ul>
+  <li><strong>Salaried foreigners</strong> in the formal private sector are covered through the CNSS once their employer registers them.</li>
+  <li><strong>Self-employed foreigners</strong> can join through the CNSS scheme for non-salaried workers.</li>
+  <li><strong>Everyone else</strong>, including retirees, students and family members without a Togolese employer, should take out private health insurance that covers hospitalisation and medical evacuation. Private insurers also sell top-up cover alongside the AMU.</li>
+</ul>
+
+<p>Most good private clinics are in Lomé. Keep a copy of your prescriptions, your blood group and any medical history in French: doctors in Togo work in French, so a medical file from abroad in another language should be translated before you need it.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="schools-for-foreign-children">Schools for foreign children</h2>
+
+<p>Lomé has several international schools, each following a foreign curriculum:</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 9: Schools for foreign children">
+<table>
+<thead><tr><th scope="col">School</th><th scope="col">Curriculum</th><th scope="col">Language</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.lfl-togo.org/">Lycée français de Lomé</a></th><td>French national curriculum, AEFE network, from nursery to final year</td><td>French, with English from nursery</td></tr>
+<tr><th scope="row"><a href="https://ibo.org/fr/school/000796/">British School of Lomé</a></th><td>English curriculum and International Baccalaureate Diploma (IB school since 1994)</td><td>English, with French</td></tr>
+<tr><th scope="row">American International School of Lomé</th><td>American K-12 curriculum, in Kégué</td><td>English</td></tr>
+<tr><th scope="row">Other schools</th><td>IB programmes at <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/best-international-schools-togo/">Arc-en-Ciel International School and Lycée International Cours Lumière</a></td><td>Bilingual</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>To enrol, schools usually ask for the child’s birth certificate, passport, previous report cards, a certificate from the last school and a vaccination record. Report cards in a language the school does not use may need a translation. Togolese public and private schools follow the national curriculum in French; a foreign certificate is placed by level after the school assesses it.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="moving-your-belongings-and-pets">Moving your belongings and pets</h2>
+
+<ul>
+  <li><strong>Household goods:</strong> shipments are cleared through customs by the Office togolais des recettes (OTR). <a href="https://iamovers.org/country-guide/togo/">Movers list the usual documents</a> as a detailed inventory, a copy of the passport and residence documents, a work transfer certificate or letter from the employer, and a tax number (NIF), yours or your employer’s. Ask your mover or a licensed customs agent which exemptions apply to a change of residence before shipping.</li>
+  <li><strong>Forbidden goods:</strong> firearms and ammunition may not be imported.</li>
+  <li><strong>Vehicles:</strong> see “Vehicles” in the administrative procedures section.</li>
+  <li><strong>Pets:</strong> dogs and cats need a health certificate, up-to-date vaccinations (including rabies) and an import authorisation, and are checked by a vet on arrival. Togo is <a href="https://www.cyriljarnias.com/expatriation/sinstaller-au-togo-expatrie-guide-complet/expatriation-avec-animaux-de-compagnie-togo/">classed as high-risk for rabies</a>, which matters when you later take the pet to Europe: plan the rabies antibody test early.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="regulated-professions">Regulated professions</h2>
+
+<p>A work authorisation is not enough for regulated professions: you also need to be admitted by the professional body. Doctors, for example, must register with the Ordre national des médecins du Togo; <a href="https://fr.allafrica.com/stories/202507210167.html">only a registered doctor may practise legally</a>, and the Order prosecutes illegal practice. Pharmacists, dentists, midwives, vets, lawyers, notaries, architects and chartered accountants have their own orders or approval rules. Expect to provide certified copies of diplomas, proof of registration in your home country, a certificate of good standing and a criminal record, all in French or with a sworn translation.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="taxes-when-you-become-a-togolese-taxpayer">Taxes: when you become a Togolese taxpayer</h2>
+
+<p>Under Togo’s General Tax Code, a person has their tax domicile in Togo when their home or main place of stay is there, or when they work in Togo, <a href="https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-10/LOI-2018-24_CODE-GENERAL-DES-IMP%C3%94TS%20%281%29.pdf">salaried or not</a>. Tax residents are taxed on their income in Togo; non-residents only on income from Togolese sources. Employers withhold tax on salaries.</p>
+
+<p>To avoid paying twice, check whether your country has a tax treaty with Togo. France does: <a href="https://www.impots.gouv.fr/togo">the France–Togo convention</a> has applied since 1975 and decides which country taxes each kind of income. Ask the OTR or a tax adviser for a tax residence certificate if your home country asks for one.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="everyday-formalities">Everyday formalities</h2>
+
+<ul>
+  <li><strong>Phone line:</strong> every SIM card must be registered in the buyer’s name, under a <a href="https://arcep.tg/wp-content/uploads/2026/07/decret-2024-071-PR-du-26-decembre-2024-portant-identification-systematique-et-obligatoire-des-abonnes.pdf">2024 decree on the compulsory identification of subscribers</a>. Bring your passport to the operator’s shop.</li>
+  <li><strong>Certified signatures and copies:</strong> town halls and prefectures certify signatures (légalisation de signature) and certify copies of documents. Bring the original, the copy and your ID; you sign in front of the officer.</li>
+  <li><strong>Proof of life for pensions:</strong> pension funds abroad ask retirees for a yearly certificate of life (certificat de vie). Your embassy or the town hall can usually sign the fund’s own form; send it before the fund’s deadline.</li>
+  <li><strong>Household staff:</strong> a cook, guard, driver or nanny is an employee. Register as a domestic employer with the CNSS, which has a <a href="https://cnss.tg/cnss-media/2021/04/Manuel-de-procedure-des-services-en-ligne.pdf">dedicated registration form for domestic employers</a>, and give each worker a written contract.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="emergency-numbers-and-embassies">Emergency numbers and embassies</h2>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Table 10: Emergency numbers and embassies">
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">Number</th></tr></thead>
+<tbody>
+<tr><th scope="row">Police</th><td>117</td></tr>
+<tr><th scope="row">Fire brigade</th><td>118</td></tr>
+<tr><th scope="row">Ambulance</th><td>8200</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Source: <a href="https://dfa.ie/travel/travel-advice/a-z-list-of-countries/togo/">Irish Department of Foreign Affairs, Togo travel advice</a>. Save the numbers of your clinic and your embassy as well.</p>
+
+<p>Embassies in Lomé include those of the United States, France, Germany, China, India and most neighbouring countries, and Switzerland has a consulate general. Some countries cover Togo from abroad: <a href="https://www.gov.uk/government/publications/togo-prisoner-pack/information-pack-for-british-nationals-arrested-or-detained-in-togo">the British High Commission in Accra, with an honorary consul in Lomé</a>, and the Irish Embassy in Abuja; Russia covers Togo from its embassy in Cotonou. Register with your embassy when you settle in Togo.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="practical-tips-and-red-flags">Practical tips and red flags</h2>
+
+<ul>
+  <li><strong>Use only voyage.gouv.tg</strong> for visas and travel declarations. Other sites charge far more, and some are fake.</li>
+  <li><strong>Never pay an “agent” for an exemption.</strong> African and ECOWAS nationals enter without a visa; only the travel declaration is required.</li>
+  <li><strong>Carry a copy of your passport, visa and residence card or receipt</strong> at all times. Police checks are common, especially on roads to the north.</li>
+  <li><strong>Respect the special authorisation</strong> needed for non-Togolese travellers in the Savanes region.</li>
+  <li><strong>Money:</strong> the currency is the West African CFA franc (XOF), pegged to the euro at 655.957 FCFA per euro. Mobile money (Flooz, Mixx) is widely used.</li>
+  <li><strong>Do not work on a visitor visa.</strong> It can lead to a fine, removal and difficulty obtaining a residence card later.</li>
+  <li><strong>Register with your embassy</strong> if you live in Togo.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="checklists">Checklists</h2>
+
+<h3 class="gd-h3" id="short-visit-tourism-family-business">Short visit (tourism, family, business)</h3>
+
+<ul class="gd-checklist">
+  <li>Passport valid at least 3 months after departure, with 2 blank pages</li>
+  <li>E-visa printed, or proof of African or ECOWAS nationality</li>
+  <li>Travel declaration completed on voyage.gouv.tg</li>
+  <li>Yellow fever card</li>
+  <li>Return ticket and accommodation address</li>
+  <li>Invitation letter (business trips)</li>
+  <li>Travel health insurance</li>
+</ul>
+
+<h3 class="gd-h3" id="first-steps-after-settling-in">First steps after settling in</h3>
+
+<ul class="gd-checklist">
+  <li>Written lease or host’s certificate</li>
+  <li>Residence certificate from the town hall or police station</li>
+  <li>Certificate of non-conviction, requested on service-public.gouv.tg</li>
+  <li>Medical certificate less than 3 months old</li>
+  <li>Criminal record from your home country, translated into French if needed</li>
+  <li>Tax number (NIF) on nif.otr.tg</li>
+  <li>Residence card application on service-public.gouv.tg, then filing at the DGDN</li>
+  <li>Bank or mobile money account</li>
+  <li>Driving licence conversion within 18 months, if your licence can be converted</li>
+  <li>Registration with your embassy</li>
+</ul>
+
+<aside class="callout-card gd-cta" aria-label="Putting together a residence card file?">
+  <p><strong>Putting together a residence card file?</strong> Four answers are enough to start: how many documents, from which country, in which language, and for when. The criminal record must be less than three months old, so check its date before you send it.</p>
+  <p><strong>What to send:</strong> one scan or clear photo per document.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/contact/?mode=translation&amp;doc=several#quote-intake">Get a quote</a> <a href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote%20for%20several%20documents.%0A%0AFile%3A%20residence%20card%0ANumber%20of%20documents%3A%0ADestination%20(country%20%2F%20institution)%3A%0ALanguage%20needed%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer">Or send it on WhatsApp</a></p>
+</aside>
+
+<h3 class="gd-h3" id="moving-to-togo-to-work">Moving to Togo to work</h3>
+
+<ul class="gd-checklist">
+  <li>Employment contract approved by the labour authorities</li>
+  <li>Diplomas and certificates legalised and translated into French</li>
+  <li>Police record from your country</li>
+  <li>Medical certificate</li>
+  <li>Immigration visa (or African/ECOWAS exemption)</li>
+  <li>Residence card application at the DGDN after arrival</li>
+  <li>CNSS registration by the employer</li>
+</ul>
+
+<h3 class="gd-h3" id="moving-to-togo-to-study">Moving to Togo to study</h3>
+
+<ul class="gd-checklist">
+  <li>Admission letter</li>
+  <li>Diplomas and transcripts, translated into French if needed</li>
+  <li>Proof of funds or scholarship</li>
+  <li>Immigration visa (or exemption)</li>
+  <li>Student residence card</li>
+</ul>
+
+<h3 class="gd-h3" id="marrying-in-togo">Marrying in Togo</h3>
+
+<ul class="gd-checklist">
+  <li>Birth certificate less than 6 months old</li>
+  <li>Certificate of celibacy, or divorce judgment, or former spouse’s death certificate</li>
+  <li>Certificate of custom or capacity to marry from your embassy</li>
+  <li>Passport and residence proof</li>
+  <li>Sworn French translations and legalisation</li>
+  <li>Plan to register the marriage with your embassy afterwards</li>
+</ul>
+
+<h3 class="gd-h3" id="joining-family-in-togo">Joining family in Togo</h3>
+
+<ul class="gd-checklist">
+  <li>Marriage or birth certificate, translated and legalised</li>
+  <li>Family member’s residence card or Togolese ID</li>
+  <li>Proof of address and means</li>
+  <li>Residence card application at the DGDN</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="about-this-guide">About this guide</h2>
+
+<p>This guide was written by Azaël Iloki, sworn French–English translator at the Cour d’appel de Lomé, who translates and certifies the documents foreigners need for their procedures in Togo. Its sources are linked in the text and listed at the end: official sources first, then press articles and specialist websites where no official page was found. The guide is reviewed every quarter and whenever a major rule changes.</p>
+
+<p><strong>Disclaimer.</strong> This guide is general information, not legal advice. Togolese rules can change by decree with immediate effect, and each office decides on the files it receives. Confirm current requirements with the office concerned before you pay or file, and consult a lawyer for disputes, refusals and complex family or business situations.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="frequently-asked-questions">Frequently asked questions</h2>
+
+<h3 class="gd-h3" id="do-i-need-a-visa-to-visit-togo">Do I need a visa to visit Togo?</h3>
+
+<p>It depends on your passport. Citizens of every African country can stay up to 30 days without a visa, and ECOWAS citizens move freely under ECOWAS rules. All other nationalities need an e-visa from voyage.gouv.tg before travelling. Every traveller also completes an online travel declaration and carries a yellow fever certificate.</p>
+
+<h3 class="gd-h3" id="how-much-does-a-togo-e-visa-cost">How much does a Togo e-visa cost?</h3>
+
+<p>The government fee is 25,000 FCFA for up to 15 days with one entry, 35,000 FCFA for up to 15 days with multiple entries, 45,000 FCFA for 16 to 30 days and 65,000 FCFA for 31 to 90 days. Pay only on voyage.gouv.tg; commercial sites charge up to six times more.</p>
+
+<h3 class="gd-h3" id="how-long-does-a-togo-e-visa-take">How long does a Togo e-visa take?</h3>
+
+<p>According to the government’s own guide, the e-visa is processed within 5 working days, so apply at least 6 working days before arrival. Payment is by bank card or mobile money (Flooz or Mixx), and the e-visa must be printed and shown at the border with your passport.</p>
+
+<h3 class="gd-h3" id="do-africans-need-a-visa-for-togo">Do Africans need a visa for Togo?</h3>
+
+<p>No. Since 18 May 2026, holders of any African passport can enter Togo without a visa for up to 30 days, by air, land or sea. They must still complete the travel declaration on voyage.gouv.tg at least 24 hours before arrival and carry a yellow fever certificate.</p>
+
+<h3 class="gd-h3" id="is-the-yellow-fever-vaccine-required-for-togo">Is the yellow fever vaccine required for Togo?</h3>
+
+<p>Yes. Every traveller must show the WHO yellow card with a valid yellow fever vaccination to enter Togo, and travellers without it can be refused entry. One dose is valid for life. Malaria prevention is also strongly advised, so see a doctor before travelling.</p>
+
+<h3 class="gd-h3" id="how-do-i-get-a-residence-card-in-togo">How do I get a residence card in Togo?</h3>
+
+<p>Apply to the Direction générale de la documentation nationale (DGDN) in Lomé or online on service-public.gouv.tg. Provide your passport with visa, photos, proof of address, proof of the reason for your stay, proof of means and a police record. Processing takes 30 to 45 days.</p>
+
+<h3 class="gd-h3" id="can-a-foreigner-work-in-togo">Can a foreigner work in Togo?</h3>
+
+<p>Yes, with a work authorisation. The employer applies to the ministry in charge of labour, the employment contract is approved by the labour authorities, and the worker then gets an immigration visa and a residence card. Self-employed foreigners work through their registered company and still need a residence card.</p>
+
+<h3 class="gd-h3" id="can-a-foreigner-marry-in-togo">Can a foreigner marry in Togo?</h3>
+
+<p>Yes, at the town hall, before a civil registrar. The foreign spouse usually provides a passport, a birth certificate less than six months old, proof of single status, a certificate of capacity to marry from their embassy and sworn French translations. Register the marriage with your own country afterwards.</p>
+
+<h3 class="gd-h3" id="do-foreign-documents-need-to-be-translated-in-togo">Do foreign documents need to be translated in Togo?</h3>
+
+<p>Usually, yes. Togolese authorities work in French, and most ask for a translation by a sworn translator registered with the Cour d’appel de Lomé, submitted with a copy of the original. Many also want the original legalised by the Togolese embassy. The office that receives the document decides: ask for its list first.</p>
+
+<h3 class="gd-h3" id="is-togo-part-of-the-apostille-convention">Is Togo part of the Apostille Convention?</h3>
+
+<p>Not yet. Parliament passed the law in August 2026, but Togo had not deposited its accession by December 2026. The Convention takes effect about eight months after the deposit. Until then, foreign documents must still be legalised through the Togolese embassy or consulate in the country that issued them.</p>
+
+<h3 class="gd-h3" id="how-do-i-claim-asylum-in-togo">How do I claim asylum in Togo?</h3>
+
+<p>Present yourself to the National Coordination for Refugee Assistance (CNAR) in Lomé, or ask for protection at a border post, which must refer you to the CNAR within 15 days. The procedure is free. You may stay in Togo while the National Refugee Commission examines your claim.</p>
+
+<h3 class="gd-h3" id="how-much-does-a-residence-card-cost-in-togo">How much does a residence card cost in Togo?</h3>
+
+<p>According to the official portal service-public.gouv.tg, a student card costs 100,000 FCFA for one year or 250,000 FCFA for three years. For other foreigners, the one-year temporary card costs 200,000 FCFA, the three-year ordinary card 500,000 FCFA and the five-year privileged card 800,000 FCFA.</p>
+
+<h3 class="gd-h3" id="where-do-i-get-a-certificate-of-non-conviction-in-togo">Where do I get a certificate of non-conviction in Togo?</h3>
+
+<p>A foreigner living in Togo applies online on service-public.gouv.tg for the attestation de non-condamnation, which the Cour d’appel de Lomé issues. It costs 500 FCFA and takes 2 working days. Togolese citizens get a criminal record extract instead. It is required for the residence card, often by employers and for some tax certificates, and is usually accepted for three months only.</p>
+
+<h3 class="gd-h3" id="can-i-drive-in-togo-with-a-foreign-licence">Can I drive in Togo with a foreign licence?</h3>
+
+<p>Yes, for 18 months from your last entry, if the licence is recognised and still valid; an international driving permit makes police checks easier. After that, you need a Togolese licence. Only licences from French-speaking countries can be converted, at the DTRF in Agoè; other holders take the Togolese test.</p>
+
+<h3 class="gd-h3" id="how-do-i-get-a-tax-number-nif-in-togo">How do I get a tax number (NIF) in Togo?</h3>
+
+<p>The tax identification number is created free of charge online at nif.otr.tg, the platform of the Office togolais des recettes. You need it to earn income, open some accounts, import a vehicle or start a business. The CFE also issues one automatically when it registers a company.</p>
+
+<h3 class="gd-h3" id="is-there-health-insurance-for-foreigners-in-togo">Is there health insurance for foreigners in Togo?</h3>
+
+<p>Yes, through Togo’s universal health insurance (AMU). Foreigners employed in the formal private sector are covered through the CNSS once their employer registers them, and the self-employed can join the CNSS scheme. Others, such as retirees and students, should take private insurance covering hospitalisation and medical evacuation.</p>
+
+<h3 class="gd-h3" id="which-international-schools-are-there-in-lome">Which international schools are there in Lomé?</h3>
+
+<p>The main ones are the Lycée français de Lomé (French curriculum, AEFE network), the British School of Lomé (English curriculum and IB Diploma) and the American International School of Lomé (American curriculum). Several bilingual schools also offer IB programmes. Apply early, with report cards and the child’s birth certificate.</p>
+
+<h3 class="gd-h3" id="what-are-the-emergency-numbers-in-togo">What are the emergency numbers in Togo?</h3>
+
+<p>Dial 117 for the police, 118 for the fire brigade and 8200 for an ambulance. Save these numbers before you need them, together with those of your clinic and your embassy, and keep a copy of your passport and residence card with you at all times.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<aside class="gd-related" aria-labelledby="gd-related-title">
+  <h2 class="gd-related__title" id="gd-related-title">Related guides</h2>
+  <ul class="gd-related__list">
+    <li><a href="/guides/apostille-legalisation-togo/#foreign-documents-for-use-in-togo">Apostille and legalisation in Togo</a><span>How a foreign document is legalised before a Togolese office accepts it.</span></li>
+    <li><a href="/guides/translation-vs-equivalence/">Translation or equivalence: why translators don’t convert grades or degrees</a><span>If a Togolese employer or university asks about your foreign diploma.</span></li>
+    <li><a href="/guides/visa-immigration-guide-togo/#marriage-and-partner-routes">Visa and immigration guide for applicants from Togo</a><span>If your spouse or partner in Togo will join you abroad.</span></li>
+  </ul>
+</aside>
+
+<h2 class="gd-h2" id="sources">Sources</h2>
+
+<p>Checked in December 2026.</p>
+
+<p><strong>Official and institutional sources</strong></p>
+
+<ul>
+  <li>Togo Voyage, official visa and travel declaration platform: voyage.gouv.tg</li>
+  <li><a href="https://voyage.gouv.tg/a-propos">Togo Voyage: visa types and fees</a>, <a href="https://voyage.gouv.tg/procedure-voyages">travel procedures</a> and <a href="https://voyage.gouv.tg/faq">questions</a></li>
+  <li><a href="https://travel.state.gov/content/passports/en/country/togo.html">US State Department, Togo country information</a> and <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Togo.html">civil documents</a></li>
+  <li><a href="https://gov.uk/foreign-travel-advice/togo/entry-requirements">UK Foreign Office, Togo entry requirements</a></li>
+  <li><a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">Swiss Embassy, documents after a marriage in Togo</a></li>
+  <li><a href="https://webarchive.archive.unhcr.org/20170623182923if_/http://www.refworld.org/pdfid/49faa7452.pdf">Togo refugee law, via UNHCR Refworld</a></li>
+  <li><a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">service-public.gouv.tg, residence card application</a></li>
+  <li><a href="https://service-public.gouv.tg/service/62197bd433c0179346497bf4/habitat-transport/conversion-de-permis-de-conduire">service-public.gouv.tg, driving licence conversion</a></li>
+  <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/togo.html">Government of Canada, police certificates from Togo</a></li>
+  <li>OTR, the Togolese revenue office: <a href="https://otr.tg/impots">taxes</a> and <a href="https://otr.tg/douanes">customs</a></li>
+  <li><a href="https://cnss.tg/cnss-media/2023/03/CAISSE-NATIONALE-DE-SECURITE-SOCIALE-DU-TOGO_DEFINITIF-1.pdf">CNSS Togo, employer and worker registration</a></li>
+  <li><a href="https://www.refworld.org/legal/legislation/natlegbod/1978/fr/19942">Togolese Nationality Code of 1978, via Refworld</a></li>
+  <li><a href="https://leap.unep.org/en/countries/tg/national-legislation/loi-ndeg2018-005-du-14-juin-2018-portant-code-foncier-et-domanial">Land and Property Code of 2018, via UNEP LEAP</a></li>
+</ul>
+
+<p><strong>Press and specialist sources</strong></p>
+
+<ul>
+  <li><a href="https://www.republicoftogo.com/toutes-les-rubriques/politique/gouvernance-institutions-et-integration-africaine-au-coeur-du-conseil-des-ministres">Council of Ministers of 26 May 2026, visa exemption for African nationals</a></li>
+  <li><a href="https://visaatlas.org/policy-updates/tg-2026-10-dgdn-residence-card-refresh">Visa Atlas: residence card update of October 2026</a></li>
+  <li><a href="https://wageindicator.org/fr-tg/travail-au-togo/convention-collective/convention-collective-de-la-zone-franche-du-togo">Free zone collective agreement, hiring foreign workers</a></li>
+  <li><a href="https://africarrieres.com/togo/en/guide/employeur-entreprise/foreign-workers">Africarrières, foreign workers in Togo</a></li>
+  <li><a href="https://fr.allafrica.com/stories/202608050441.html">Council of Ministers on the Apostille Convention (allAfrica)</a></li>
+  <li>Practical guides: <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/administrative-procedures-living-in-togo/">Cyril Jarnias, administrative procedures in Togo (May 2026)</a>; <a href="https://idaoffice.org/fr/countries/togo/">IDA, driving in Togo</a></li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+<aside class="gd-side" aria-label="Is your document in English, for an office in Togo?">
+  <div class="gd-side__stick">
+  <nav class="gd-side__toc" aria-label="Contents of this guide">
+    <p class="gd-toc__title">Contents</p>
+    <ol tabindex="0" aria-label="Contents of this guide">
+      <li><a href="#key-facts-for-2026">Key facts for 2026</a></li>
+      <li><a href="#at-a-glance">At a glance</a></li>
+      <li><a href="#visa-options-and-fees">Visa options and fees</a></li>
+      <li><a href="#health-and-entry-requirements">Health and entry requirements</a></li>
+      <li><a href="#arriving-in-togo">Arriving in Togo</a></li>
+      <li><a href="#administrative-procedures-for-foreigners-living-in-togo">Administrative procedures for foreigners living in Togo</a></li>
+      <li><a href="#investing-studying-and-joining-family">Investing, studying and joining family</a></li>
+      <li><a href="#marrying-in-togo-as-a-foreigner">Marrying in Togo as a foreigner</a></li>
+      <li><a href="#divorce-births-and-deaths-involving-foreigners">Divorce, births and deaths involving foreigners</a></li>
+      <li><a href="#working-in-togo">Working in Togo</a></li>
+      <li><a href="#using-foreign-documents-in-togo">Using foreign documents in Togo</a></li>
+      <li><a href="#seeking-asylum-in-togo">Seeking asylum in Togo</a></li>
+      <li><a href="#health-care-and-health-insurance">Health care and health insurance</a></li>
+      <li><a href="#schools-for-foreign-children">Schools for foreign children</a></li>
+      <li><a href="#moving-your-belongings-and-pets">Moving your belongings and pets</a></li>
+      <li><a href="#regulated-professions">Regulated professions</a></li>
+      <li><a href="#taxes-when-you-become-a-togolese-taxpayer">Taxes: when you become a Togolese taxpayer</a></li>
+      <li><a href="#everyday-formalities">Everyday formalities</a></li>
+      <li><a href="#emergency-numbers-and-embassies">Emergency numbers and embassies</a></li>
+      <li><a href="#practical-tips-and-red-flags">Practical tips and red flags</a></li>
+      <li><a href="#checklists">Checklists</a></li>
+      <li><a href="#about-this-guide">About this guide</a></li>
+      <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <div class="gd-side__box">
+    <p class="gd-side__q">Is your document in English, for an office in Togo?</p>
+    <p><strong>Usually,</strong> it needs a sworn translation into French: Togolese offices work in French.</p>
+    <p><strong>Ask the office first</strong> which documents it wants translated or legalised.</p>
+    <a class="btn-primary" href="/contact/?mode=translation#quote-intake">Get a quote</a>
+    <a class="gd-side__wa" href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20to%20know%20whether%20my%20documents%20need%20a%20sworn%20translation%20for%20use%20in%20Togo.%0A%0ADocuments%20and%20their%20language%3A%0AOffice%20that%20will%20receive%20them%3A" target="_blank" rel="noopener noreferrer">Not sure? Ask me on WhatsApp</a>
+    <a class="gd-side__wa" href="/certified-translation/">How certified translation works</a>
+  </div>
+  </div>
+</aside>
+</article>
+</main>
+<script>
+(function () {
+  var list = document.querySelector('.gd-side__toc ol');
+  if (!list) return;
+  var links = list.querySelectorAll('a'), now = null, queued = false;
+  var heads = Array.prototype.map.call(links, function (a) { return document.getElementById(a.hash.slice(1)); });
+  function mark() {
+    queued = false;
+    if (!list.offsetHeight) return;
+    var at = -1;
+    for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top < 140; i++) at = i;
+    var link = at < 0 ? null : links[at];
+    if (link === now) return;
+    if (now) now.removeAttribute('aria-current');
+    now = link;
+    if (!now) { list.scrollTop = 0; return; }
+    now.setAttribute('aria-current', 'location');
+    list.scrollTop = now.parentNode.offsetTop - list.clientHeight / 3;
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();
+</script>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        <p class="af__lead-eyebrow">Free quote within 2 working hours</p>
+        
+        <h2 class="af__lead-title">Tell me what you need</h2>
+        
+        <p class="af__lead-sub">Mon–Fri 8:00–20:00 · Sat 8:00–18:00 (GMT+0)</p>
+        
+      </div>
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Request a Free Quote</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book a Discovery Call</a>
+      </div>
+      
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        <p class="af__tag">Sworn translator · French–English · Lomé, Togo</p>
+        
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Sworn · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="af__col" aria-label="Services">
+        <h3 class="af__h">Services</h3>
+        <ul class="af__links">
+          <li><a href="/law-firms/">Law Firms</a></li>
+          <li><a href="/business/#svc-general">General Translation</a></li>
+          <li><a href="/interpretation/">Interpreting</a></li>
+          <li><a href="/transcription/">Transcription</a></li>
+          <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+          <li><a href="/west-africa/">West Africa</a></li>
+          <li><a href="/certified-translation/">Certified Translation</a></li>
+          <li><a href="/guides/visa-documents/">Visa Documents</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/business/#svc-training">Corporate Training</a></li>
+          <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+          <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+          <li><a href="/tutoring/">Academic Tutoring</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Information">
+        <h3 class="af__h">Information</h3>
+        <ul class="af__links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/reviews/">Client Reviews</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/sitemap/">Site Map</a></li>
+          <li><a href="/#funnel-paths">All Services</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    <p class="af__legal">© 2026 Azaël Iloki · Sworn translator</p>
+    
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · West Africa</span></span>
+    <div class="af__lang" role="group" aria-label="Language">
+      <a href="/guides/togo-visa-residence-card-foreigners/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+    
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=dad0eb8a" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script.js?v=c527d9a2" defer></script>
+</body>
+</html>

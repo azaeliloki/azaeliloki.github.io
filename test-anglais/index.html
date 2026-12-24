@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- Only this page's own code and the Google web app: this also blocks the visit counter that Cloudflare adds to every page. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; media-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>Test de langue</title>
+<meta name="claude:search" content="An online English or French placement test for phones. The person answers short grammar questions, reads texts, listens to clips and writes a short message, one part at a time. Cobalt header, white page, large answer buttons. Also called a level test or quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/images/logo-72-2.png" type="image/png">
+<style>
+/* The website's colours, gold buttons and 8px corners. System fonts keep the page light on mobile data. */
+:root{color-scheme:light dark;--main:#122c4d;--on:#fff;--bg:#edeee8;--ink:#0e233f;--mark:#6b5510;--tint:#fff;--line:#768190;--soft:#5c6570;
+--btn:#c9a658;--btnink:#122c4d;--pick:#122c4d;--sel:#f6eed8}
+/* Dark version written as a media query, not light-dark(): older phones do not know light-dark() and would lose every colour. */
+@media (prefers-color-scheme:dark){:root{--main:#1b3f6b;--bg:#0e1a2b;--ink:#edeee8;--mark:#e3c06f;--tint:#182a42;--line:#6f86a5;--soft:#cbd6e4;--pick:#e3c06f;--sel:#2a3a4c}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--main);color:var(--on);padding:18px 0 20px}
+.w{max-width:680px;margin:0 auto;padding-inline:20px}
+h1{font-size:clamp(30px,8vw,44px);line-height:1.08;margin:26px 0 10px;text-wrap:balance}
+h2{font-size:23px;line-height:1.2;margin:0 0 8px}h3{font-size:19px;line-height:1.3;margin:0 0 10px}
+p{margin:0 0 12px}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.bar{height:6px;border-radius:3px;background:#ffffff40;margin-top:12px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+main{padding:24px 0 48px}
+main:focus{outline:0}
+.steps{list-style:none;margin:0 0 22px;padding:0}.steps li{display:flex;gap:14px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.steps b{flex:1}.steps span{color:var(--soft);font-size:15px;white-space:nowrap}
+.note{color:var(--soft);font-size:15px}
+.text{background:var(--tint);border-radius:8px;padding:18px 18px 8px;margin:14px 0 28px;white-space:pre-line}
+fieldset{border:0;margin:0 0 30px;padding:0}legend{padding:0;font-weight:650;font-size:18px;line-height:1.45;margin-bottom:10px;white-space:pre-line}
+label.o{display:flex;gap:12px;align-items:center;min-height:50px;padding:10px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--tint);cursor:pointer}
+label.o input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--pick)}
+label.o:has(:checked){border-color:var(--pick);background:var(--sel)}label.o:has(:focus-visible){outline:3px solid var(--mark);outline-offset:2px}
+label.k{border-style:dashed;color:var(--soft)}
+.miss legend{color:var(--mark)}
+button{font:inherit;font-weight:650;min-height:52px;padding:12px 22px;border-radius:8px;border:1.5px solid var(--btn);background:var(--btn);color:var(--btnink);cursor:pointer}
+button.b{background:transparent;color:var(--ink);border-color:var(--line);font-weight:500}button:disabled{background:transparent;border-color:var(--line);color:var(--soft);cursor:default}
+button:focus-visible,textarea:focus-visible,a.go:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.go{width:100%}a.go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:52px;padding:12px 22px;border-radius:8px;background:var(--btn);color:var(--btnink);font-weight:650;text-decoration:none;text-align:center}.err{color:var(--mark);font-weight:600;min-height:1.6em;margin:0 0 8px}
+.play{background:var(--tint);border-radius:8px;padding:18px;margin:14px 0 26px}.play div{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}.play button{flex:1 1 170px}
+textarea{width:100%;min-height:220px;font:inherit;padding:14px;border-radius:8px;border:1.5px solid var(--line);background:var(--tint);color:var(--ink);resize:vertical}
+.demo{background:var(--ink);color:var(--bg);font-size:14px;padding:9px 0}.demo .w{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.demo select,.demo button{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px}
+.out{overflow-x:auto}.out table{border-collapse:collapse;font-size:15px;margin:8px 0 20px;width:100%}.out td{border-bottom:1px solid var(--line);padding:7px 8px 7px 0;vertical-align:top}.out td:first-child{color:var(--soft);width:42%}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w"><div class="top"><span id="name">Test de langue</span><span id="step"></span></div><div class="bar" id="bar" hidden><i></i></div><div id="hero"></div></div></header>
+<main tabindex="-1"><div class="w" id="app"><p>Chargement…</p></div></main>
+<noscript><div class="w">Activez JavaScript pour passer le test.</div></noscript>
+<script>
+// Address of the Google Apps Script web app (ends with /exec), and folder of the audio clips.
+var API = "https://script.google.com/macros/s/AKfycbwFbwt4Bf42QdbWQSWyWhDFlYM-t7KRyQ9Xl8zr_N0leFRl4MihgQQSxj1LY-OTDLrI9g/exec", AUDIO = "/test-anglais/audio/", SLOTS = "https://calendly.com/iloki-azael/consultation";
+</script>
+<script>
+{
+const T = {
+ vous:{name:"Test d'anglais",title:"Où en est votre anglais ?",intro:"Ce test situe votre niveau, pour préparer un programme qui vous convient. Installez-vous au calme, avec des écouteurs si possible.",
+  parts:[["Phrases à compléter","4 min"],["Lire et écouter","8 à 12 min"],["Écrire un message","4 à 8 min"]],
+  rules:"Répondez seul(e), sans dictionnaire ni traducteur : un résultat trop haut donnerait des cours trop difficiles. Si vous ne savez pas, touchez « Je ne sais pas ».",
+  data:"Vos réponses servent uniquement à votre formation. Elles sont enregistrées sous un code et lues par Azaël. Elles sont gardées pendant la formation et 12 mois après. Vous pouvez demander à les voir ou à les supprimer (loi n° 2019-014).",
+  start:"Commencer",next:"Continuer",dk:"Je ne sais pas",p1:"Phrases à compléter",p1i:"Choisissez la réponse qui complète la phrase.",
+  read:"Lire",readi:"Lisez le texte, puis répondez aux trois questions. Vous pouvez relire.",listen:"Écouter",listeni:"Lisez d'abord les questions. Vous pouvez écouter deux fois.",
+  play:"Écouter",again:"Écouter une 2ᵉ fois",played:"Vous avez écouté deux fois.",playing:"Lecture en cours…",loading:"Chargement du son…",sound:"Problème de son",soundok:"C'est noté. Passez à la suite : Azaël fera cette partie avec vous.",undo:"Réessayer le son",
+  write:"Écrire",writei:"Écrivez en anglais, sans aide. Les erreurs sont normales. Ne donnez pas d'informations privées.",goal:(a,b,t)=>`De ${a} à ${b} mots · environ ${t} minutes`,words:n=>n+(n>1?" mots":" mot"),
+  miss:"Répondez à toutes les questions, ou touchez « Je ne sais pas ».",missl:"Écoutez au moins une fois, ou touchez « Problème de son ».",empty:"Écrivez au moins une phrase.",send:"Envoyer",sending:"Envoi…",
+  net:"La connexion a échoué. Vos réponses sont gardées sur ce téléphone. Réessayez.",link:"Ce lien ne fonctionne pas. Demandez un nouveau lien à Azaël.",consent:"L'accord du parent est nécessaire avant de commencer. Contactez Azaël.",retry:"Réessayer",
+  end:"Merci, c'est terminé.",endi:"Prochaine étape : un entretien de 15 à 20 minutes avec Azaël, pour l'oral et vos objectifs. Il vous donnera ensuite votre niveau.",slot:"Choisir un créneau",of:(a,b)=>`Partie ${a} sur ${b}`}
+};
+T.tu={...T.vous,title:"Où en est ton anglais ?",intro:"Ce test situe ton niveau, pour préparer des cours qui te conviennent. Installe-toi au calme, avec des écouteurs si possible.",
+  rules:"Réponds seul(e), sans dictionnaire ni traducteur : un résultat trop haut donnerait des cours trop difficiles. Si tu ne sais pas, touche « Je ne sais pas ». Ce n'est pas une note pour l'école.",
+  data:"Tes réponses servent uniquement à tes cours. Elles sont enregistrées sous un code et lues par Azaël. Elles sont gardées pendant les cours et 12 mois après. Toi ou ton parent pouvez demander à les voir ou à les supprimer (loi n° 2019-014).",
+  p1i:"Choisis la réponse qui complète la phrase.",readi:"Lis le texte, puis réponds aux trois questions. Tu peux relire.",listeni:"Lis d'abord les questions. Tu peux écouter deux fois.",played:"Tu as écouté deux fois.",soundok:"C'est noté. Passe à la suite : Azaël fera cette partie avec toi.",
+  writei:"Écris en anglais, sans aide. Les erreurs sont normales. Ne donne pas d'informations privées.",miss:"Réponds à toutes les questions, ou touche « Je ne sais pas ».",missl:"Écoute au moins une fois, ou touche « Problème de son ».",empty:"Écris au moins une phrase.",
+  net:"La connexion a échoué. Tes réponses sont gardées sur ce téléphone. Réessaie.",link:"Ce lien ne fonctionne pas. Ton parent peut demander un nouveau lien à Azaël.",consent:"L'accord de ton parent est nécessaire avant de commencer. Ton parent peut contacter Azaël.",
+  endi:"Montre cet écran à ton parent. Prochaine étape : un entretien de 15 à 20 minutes avec Azaël, en présence de ton parent. Il vous donnera ensuite ton niveau."};
+T.en={name:"English test",title:"How good is your English?",intro:"This test finds your level, so that your programme fits you. Sit somewhere quiet, with earphones if you can.",
+  parts:[["Complete the sentences","4 min"],["Read and listen","8 to 12 min"],["Write a message","4 to 8 min"]],
+  rules:"Answer alone, without a dictionary or translator: a result that is too high would make your lessons too hard. If you don't know, tap “I don't know”.",
+  data:"Your answers are used only for your training. They are saved under a code and read by Azaël. They are kept during the course and for 12 months after it. You can ask to see or delete them (Togo's Law no. 2019-014).",
+  start:"Start",next:"Continue",dk:"I don't know",p1:"Complete the sentences",p1i:"Choose the answer that completes the sentence.",read:"Read",readi:"Read the text, then answer the three questions. You can read it again.",listen:"Listen",listeni:"Read the questions first. You can listen twice.",
+  play:"Listen",again:"Listen again",played:"You have listened twice.",playing:"Playing…",loading:"Loading the sound…",sound:"Sound problem",soundok:"Noted. Carry on: Azaël will do this part with you.",undo:"Try the sound again",
+  write:"Write",writei:"Write in English, without help. Mistakes are normal. Don't give private information.",goal:(a,b,t)=>`${a} to ${b} words · about ${t} minutes`,words:n=>n+(n===1?" word":" words"),
+  miss:"Answer every question, or tap “I don't know”.",missl:"Listen at least once, or tap “Sound problem”.",empty:"Write at least one sentence.",send:"Send",sending:"Sending…",net:"The connection failed. Your answers are kept on this phone. Try again.",
+  link:"This link doesn't work. Ask Azaël for a new one.",consent:"A parent's agreement is needed before you start. Please contact Azaël.",retry:"Try again",end:"Thank you, you've finished.",endi:"Next step: a 15–20 minute conversation with Azaël, for speaking and your goals. He will then give you your level.",slot:"Pick a time",of:(a,b)=>`Part ${a} of ${b}`};
+// The French test uses the same texts, except these.
+const F = {
+ vous:{name:"Test de français",title:"Où en est votre français ?",writei:"Écrivez en français, sans aide. Les erreurs sont normales. Si votre clavier n'a pas d'accents, ce n'est pas grave. Ne donnez pas d'informations privées."},
+ tu:{name:"Test de français",title:"Où en est ton français ?",writei:"Écris en français, sans aide. Les erreurs sont normales. Si ton clavier n'a pas d'accents, ce n'est pas grave. Ne donne pas d'informations privées."},
+ en:{name:"French test",title:"How good is your French?",writei:"Write in French, without help. Mistakes are normal. Missing accents are fine if your keyboard doesn't have them. Don't give private information."}
+};
+
+const $ = (s,r=document) => r.querySelector(s), app = $("#app"), PARTS = {router:1,set1:2,set2:3,writing:4};
+const el = (tag,props={},...kids) => { const e = Object.assign(document.createElement(tag),props); e.append(...kids); return e; };
+let token = (location.hash.match(/t=([0-9a-f]{40})/)||[])[1] || "", t = T.vous, cur = null, d = null, audio = null;
+
+// Unsent answers stay on this phone, so a reload or a lost connection loses nothing.
+const keyOf = () => "test-" + token.slice(0,12);
+const store = { get(){ try { return JSON.parse(localStorage.getItem(keyOf())) } catch { return null } }, set(v){ try { localStorage.setItem(keyOf(),JSON.stringify(v)) } catch {} }, clear(){ try { localStorage.removeItem(keyOf()) } catch {} } };
+const save = () => store.set({stage:cur.stage,d});
+
+async function call(q) {
+  if (window.demoServer) return window.demoServer(q);
+  const c = new AbortController(), timer = setTimeout(() => c.abort(), 40000);
+  try { // text/plain avoids a preflight request, which Apps Script does not answer
+    const r = await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({...q,t:token}),signal:c.signal});
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+async function ask(q, onFail) {
+  let r; try { r = await call(q) } catch { r = {ok:false,error:"retry"} }
+  if (r.ok) return show(r.block);
+  if (r.error === "retry") return onFail();
+  store.clear(); page([el("h2",{textContent:t[r.error]||t.link})]);
+}
+function page(kids, hero=[]) { $("#hero").replaceChildren(...hero); app.replaceChildren(...kids); scrollTo(0,0); $("main").focus({preventScroll:true}); }
+function failStart(q) { page([el("p",{textContent:t.net}), el("button",{className:"go",textContent:t.retry,onclick:() => ask(q,() => failStart(q))})]); }
+
+function question(x, group) {
+  const f = el("fieldset",{},el("legend",{textContent:x.q.replace(/_{4}/g,"______")}));
+  f.dataset.id = x.id;
+  [...x.o,t.dk].forEach((o,i,a) => { const v = i === a.length-1 ? -1 : i, r = el("input",{type:"radio",name:x.id,value:v,checked:d.ans[x.id] === v});
+    r.onchange = () => { d.ans[x.id] = v; f.classList.remove("miss"); $("#err").textContent = ""; save(); };
+    f.append(el("label",{className:"o"+(v<0?" k":"")},r,el("span",{textContent:o}))); });
+  return f;
+}
+function finish(label, check) {
+  const err = el("p",{className:"err",id:"err",role:"alert"}), b = el("button",{className:"go",textContent:label});
+  b.onclick = async () => {
+    const bad = check(); if (bad) { err.textContent = bad[0]; bad[1]?.scrollIntoView({block:"center"}); return; }
+    if (audio) audio.pause();
+    b.disabled = true; b.textContent = t.sending; err.textContent = "";
+    d.sec += (Date.now()-d.from)/1000; d.from = Date.now(); save();
+    await ask({a:"submit",stage:cur.stage,d}, () => { b.disabled = false; b.textContent = label; err.textContent = t.net; });
+  };
+  return [err,b];
+}
+const missing = ids => { const m = ids.filter(i => d.ans[i] === undefined).map(i => $(`fieldset[data-id="${i}"]`)); m.forEach(f => f.classList.add("miss")); return m.length ? [t.miss,m[0]] : null; };
+
+function player(b) {
+  const play = el("button",{type:"button",id:"play"}), snd = el("button",{type:"button",className:"b",id:"snd"}), msg = el("p",{className:"note",role:"status"}), box = el("div",{className:"play"},el("div",{},play,snd),msg);
+  audio = new Audio(); audio.preload = "auto"; audio.src = AUDIO + b.audio;
+  let on = false;
+  const draw = () => { play.textContent = on ? t.playing : d.plays ? t.again : t.play; play.disabled = on || d.plays > 1 || d.sound; snd.textContent = d.sound ? t.undo : t.sound; msg.textContent = d.sound ? t.soundok : d.plays > 1 && !on ? t.played : ""; };
+  const fail = () => { on = false; d.sound = true; save(); draw(); };
+  play.onclick = async () => { on = true; draw(); msg.textContent = t.loading; try { audio.currentTime = 0; await audio.play(); d.plays++; save(); $("#err").textContent = ""; msg.textContent = ""; } catch { fail(); } };
+  audio.onended = () => { on = false; draw(); }; audio.onerror = () => { if (on) fail(); };
+  snd.onclick = () => { audio.pause(); on = false; d.sound = !d.sound; if (!d.sound) audio.load(); save(); $("#err").textContent = ""; draw(); };
+  draw(); return box;
+}
+function show(b) {
+  if (audio) { audio.pause(); audio = null; }
+  cur = b; t = T[b.ui] || T.vous; if (b.test === "fr") t = {...t,...(F[b.ui] || F.vous)}; document.documentElement.lang = b.ui === "en" ? "en" : "fr"; document.title = $("#name").textContent = t.name;
+  const n = PARTS[b.stage]; $("#bar").hidden = !n; $("#step").textContent = n ? t.of(n,4) : ""; if (n) $("#bar i").style.width = (n-1)*25+8+"%";
+  if (b.stage === "welcome") {
+    const go = el("button",{className:"go",textContent:t.start}); go.onclick = () => { go.disabled = true; ask({a:"start"},() => failStart({a:"start"})); };
+    return page([el("ul",{className:"steps"},...t.parts.map(p => el("li",{},el("b",{textContent:p[0]}),el("span",{textContent:p[1]})))),el("p",{textContent:t.rules}),el("p",{className:"note",textContent:t.data}),go],[el("h1",{textContent:t.title}),el("p",{textContent:t.intro})]);
+  }
+  if (b.stage === "done") { store.clear(); page([el("h2",{textContent:t.end}),el("p",{textContent:t.endi}),el("p",{},el("a",{className:"go",href:SLOTS,textContent:t.slot}))]); return window.demoDone?.(app); }
+  const old = store.get(); d = old && old.stage === b.stage ? old.d : {ans:{},plays:0,sound:false,text:"",sec:0}; d.from = Date.now();
+  if (b.stage === "router") page([el("h2",{textContent:t.p1}),el("p",{textContent:t.p1i}),...b.items.map(x => question(x)),...finish(t.next,() => missing(b.items.map(x => x.id)))]);
+  else if (b.stage === "writing") {
+    const c = el("p",{className:"note",role:"status"}), a = el("textarea",{id:"text",value:d.text,spellcheck:false,autocapitalize:"sentences",lang:b.test === "fr" ? "fr" : "en",maxLength:4000}), count = () => c.textContent = t.words((a.value.trim().match(/\S+/g)||[]).length);
+    a.setAttribute("autocorrect","off"); a.setAttribute("autocomplete","off"); a.setAttribute("aria-label",t.write);
+    a.oninput = () => { d.text = a.value; count(); save(); }; count();
+    page([el("h2",{textContent:t.write}),el("p",{textContent:t.writei}),el("div",{className:"text"},el("p",{textContent:b.task}),el("p",{className:"note",textContent:t.goal(b.min,b.max,b.time)})),a,c,...finish(t.send,() => a.value.trim() ? null : [t.empty,a])]);
+  } else page([el("h2",{textContent:t.read}),el("p",{textContent:t.readi}),el("div",{className:"text",lang:b.test === "fr" ? "fr" : "en"},el("h3",{textContent:b.rtitle}),el("p",{textContent:b.rtext})),...b.r.map(x => question(x)),
+    el("h2",{textContent:t.listen}),el("p",{textContent:t.listeni}),player(b),...b.l.map(x => question(x)),
+    ...finish(t.next,() => { if (d.sound) b.l.forEach(x => { if (d.ans[x.id] === undefined) d.ans[x.id] = -1; }); else if (!d.plays) return missing(b.r.map(x => x.id)) || [t.missl,$(".play")]; return missing([...b.r,...b.l].map(x => x.id)); })]);
+}
+window.restart = tok => { token = tok; ask({a:"open"},() => failStart({a:"open"})); };
+if (window.demoServer) window.demoStart(); else if (token) restart(token); else page([el("h2",{textContent:t.link})]);
+addEventListener("hashchange",() => { const m = location.hash.match(/t=([0-9a-f]{40})/); if (m && m[1] !== token) restart(m[1]); });
+}
+</script>
+</body>
+</html>

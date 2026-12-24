@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'guides/visa-immigration-guide-togo': 'guides/guide-visa-immigration-togo', 'guides/togo-visa-residence-card-foreigners': 'guides/demarches-etrangers-togo-visa-carte-de-sejour', 'guides/translation-vs-equivalence': 'guides/traduction-equivalence-diplome', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos', 'assess-my-needs': 'evaluer-mes-besoins' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Why translators don’t convert grades or degrees</title>
+<meta name="description" content="A certified translation says what your document says; an equivalence says what it is worth. Grades, degrees, FCFA, police records explained.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/guides/translation-vs-equivalence/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/guides/translation-vs-equivalence/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/guides/traduction-equivalence-diplome/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/guides/translation-vs-equivalence/">
+<meta property="og:title" content="Why translators don’t convert grades or degrees">
+<meta property="og:description" content="A certified translation says what your document says; an equivalence says what it is worth. Grades, degrees, FCFA, police records explained.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Azaël Iloki — Language Services">
+<meta property="og:url" content="https://azaeliloki.com/guides/translation-vs-equivalence/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Sworn Translator · Cour d’appel de Lomé">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why translators don’t convert grades or degrees">
+<meta name="twitter:description" content="A certified translation says what your document says; an equivalence says what it is worth. Grades, degrees, FCFA, police records explained.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=18418e14">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://azaeliloki.com/guides/translation-vs-equivalence/#article",
+      "headline": "Why certified translators don’t convert grades or degrees: translation vs. equivalence",
+      "description": "A certified translation says what your document says; an equivalence says what it is worth. Grades, degrees, FCFA, police records explained.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-20",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://azaeliloki.com/assets/images/logo-220-2.png"
+        }
+      },
+      "image": [
+        "https://azaeliloki.com/assets/og/og-default.jpg"
+      ],
+      "mainEntityOfPage": "https://azaeliloki.com/guides/translation-vs-equivalence/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://azaeliloki.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://azaeliloki.com/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why certified translators don’t convert grades or degrees: translation vs. equivalence",
+          "item": "https://azaeliloki.com/guides/translation-vs-equivalence/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://azaeliloki.com/guides/translation-vs-equivalence/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can a certified translator convert my grades into a GPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A certified translation reproduces your grades exactly as printed, for example 14/20. Converting them into a GPA is part of a credential evaluation, done by an evaluation service or by the institution that receives your file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the translator write “Bachelor’s degree” for my Licence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The translation keeps the title Licence and may add a short note explaining it. Whether it is comparable to a bachelor’s degree is decided by an equivalence body such as WES, UK ENIC, ENIC-NARIC France or the ZAB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Baccalauréat a bachelor’s degree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Despite the similar word, the Togolese Baccalauréat is the secondary-school leaving examination, not a university degree. A certified translation keeps the French term to avoid that confusion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a translation, an equivalence, or both?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the authority. Many need only a certified translation. Immigration to Canada, work visas for the United States and many jobs in Germany need an equivalence as well, and the equivalence body usually asks for the certified translation with your documents."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which comes first, the translation or the equivalence?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The translation. Evaluators read your original documents together with their certified translation, then issue the equivalence."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a translator add an explanation of my degree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, as a clearly labelled translator’s note that describes the term. The note never states an equivalent in another country’s system."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I translate my own diploma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. Most evaluators and authorities want a professional or sworn translator, and WES states that it does not accept translations made by applicants."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an “equivalence” the same in every country?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Canada issues an Educational Credential Assessment, the UK and Germany a Statement of Comparability, and France an attestation de comparabilité, because French law no longer recognises a legal equivalence of foreign diplomas. Each is valid for its own country and purpose."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will the translator convert FCFA amounts into euros or dollars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Amounts stay in FCFA, exactly as on the bank statement or payslip. Immigration authorities convert them with their own reference rate on the date of application; the UK, for example, uses the OANDA rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my criminal record translated as a “police certificate”?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is translated as what it is: an extract from the criminal record (extrait du casier judiciaire), issued by the court registry. Authorities such as IRCC know this document under its Togolese name and accept it as the police certificate for Togo."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-en page-guide-visa page-guides">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      <span class="ah__util-note">Sworn translator · Cour d’appel de Lomé</span>
+      
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/guides/translation-vs-equivalence/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/guides/traduction-equivalence-diplome/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    <a class="ah__brand" href="/" aria-label="Azaël Iloki — home">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        <li><a href="/law-firms/" data-nav="lawfirms">Law Firms</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/" class="ah__drop-label" data-nav="business">Companies &amp; NGOs</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-en" id="ah-drop-btn-business-en">
+              <span class="visually-hidden">Show services for companies and NGOs</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-en">
+              <li class="ah__burger-only"><a href="/business/">Overview</a></li>
+              <li><a href="/business/#svc-general">Contracts, Reports &amp; Audits</a></li>
+              <li><a href="/interpretation/">Interpreting</a></li>
+              <li><a href="/transcription/">Transcription</a></li>
+              <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/west-africa/" data-nav="westafrica">West Africa</a></li>
+        
+        <li><a href="/certified-translation/" data-nav="certified">Certified Documents</a></li>
+        
+        <li><a href="/guides/" data-nav="guides" class="active" aria-current="true">Guides</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/#svc-training" class="ah__drop-label" data-nav="training">Training</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-en" id="ah-drop-btn-training-en">
+              <span class="visually-hidden">Show training</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-en">
+              <li><a href="/business/#svc-training">Corporate Training</a></li>
+              <li><a href="/business/#svc-retainer">Executive Coaching</a></li>
+              <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+              <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+              <li><a href="/tutoring/">Academic Tutoring</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/pricing/" data-nav="pricing">Pricing</a></li>
+        
+        <li><a href="/about/" data-nav="about">About</a></li>
+        
+        <li class="ah__m-only"><a href="/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/reviews/">Reviews</a></li>
+        
+        <li class="ah__m-only"><a href="/faq/">FAQ</a></li>
+        
+      </ul>
+    </nav>
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote.%0A%0AService%3A%0ADocument%20or%20need%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Request a Quote</span><span class="ah__cta-short">Quote</span></a>
+    
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main"><nav class="page-breadcrumb" aria-label="Breadcrumb">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/">Home</a></li>
+    <li><a href="/guides/">Guides</a></li>
+    <li aria-current="page">Why certified translators don’t convert grades or degrees: translation vs. equivalence</li>
+  </ol>
+</nav>
+
+<section class="guide-hero gd-hero" aria-labelledby="guide-hero-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Guide</span>
+    <h1 class="guide-hero__title" id="guide-hero-heading">Why certified translators don’t convert grades or degrees: translation vs. equivalence</h1>
+  </div>
+</section>
+
+<article class="guide-content content-wrap gd-article" lang="en">
+<nav class="gd-which" aria-labelledby="gd-which-title">
+  <p class="gd-toc__title" id="gd-which-title">Which one applies to you?</p>
+  <ul>
+    <li><span>You live in Togo and want to visit, study, work or settle abroad.</span> <a href="/guides/visa-immigration-guide-togo/">Visa and immigration guide</a></li>
+    <li><span>You know which visa you need and want the list of documents.</span> <a href="/guides/visa-documents/">Visa document checklist</a></li>
+    <li class="is-here"><span>You have been asked for an “equivalence” of your diploma.</span> <strong>You are here</strong></li>
+    <li><span>You have been asked for a legalised document or an apostille.</span> <a href="/guides/apostille-legalisation-togo/">Apostille and legalisation</a></li>
+    <li><span>You are a foreign national coming to Togo, or already living here.</span> <a href="/guides/togo-visa-residence-card-foreigners/">Coming to Togo</a></li>
+  </ul>
+</nav>
+<aside class="gd-trust" aria-label="About the information in this guide">
+  <dl class="gd-trust__dates">
+    <div><dt>Last updated</dt><dd><time datetime="2026-12-22">22 December 2026</time></dd></div>
+    <div><dt>Reading time</dt><dd>about 10 min</dd></div>
+  </dl>
+  <p><strong>Rules covered:</strong> The practice of certified translation, and the rules of the bodies that assess Togolese diplomas in Canada, the United States, the United Kingdom, France, Germany and the CAMES area. The body that receives your file decides.</p>
+  <p>This is general information, not legal advice. Rules and fees change: confirm them with the official authority before you pay or file.</p>
+  <p class="gd-trust__links"><a href="/guides/#method">How these guides are checked</a> <a href="mailto:contact@azaeliloki.com?subject=Error%20in%20a%20guide&amp;body=Hello%20Aza%C3%ABl%2C%0D%0A%0D%0AI%20found%20an%20error%20in%20a%20guide.%0D%0A%0D%0AGuide%20(title%20or%20link)%3A%0D%0ASentence%3A%0D%0AWhat%20it%20should%20say%3A%0D%0AOfficial%20source%2C%20if%20you%20have%20it%3A">Report an error</a></p>
+</aside>
+
+<nav class="gd-toc" aria-labelledby="gd-toc-title">
+  <p class="gd-toc__title" id="gd-toc-title">Contents</p>
+  <ol>
+    <li><a href="#the-short-answer">The short answer</a></li>
+    <li><a href="#translation-and-equivalence-are-two-different-services">Translation and equivalence are two different services</a></li>
+    <li><a href="#why-a-certified-translator-must-not-convert">Why a certified translator must not convert</a></li>
+    <li><a href="#common-togolese-documents-what-the-translation-says-and">Common Togolese documents: what the translation says, and what it doesn’t</a></li>
+    <li><a href="#beyond-diplomas-the-same-rule-for-every-document">Beyond diplomas: the same rule for every document</a></li>
+    <li><a href="#who-issues-equivalences">Who issues equivalences</a></li>
+    <li><a href="#what-a-good-certified-translation-does-instead">What a good certified translation does instead</a></li>
+    <li><a href="#what-you-should-do">What you should do</a></li>
+    <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+    <li><a href="#about-this-article">About this article</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<h2 class="gd-h2" id="the-short-answer">The short answer</h2>
+
+<p>A certified translation tells a foreign reader <strong>what your document says</strong>. It does not tell them <strong>what your document is worth</strong> in their country. That second question, whether your <em>Licence</em> counts as a bachelor’s degree or what 14/20 means as a GPA, is called an <strong>equivalence</strong> or <strong>credential evaluation</strong>, and it is the job of official bodies and accredited evaluators, not of translators.</p>
+
+<p>So when you ask a certified translator to write “Bachelor’s degree” for <em>Licence</em> or “3.5 GPA” for 14/20, the answer will be no. Not because the translator is being difficult, but because doing it would make the translation inaccurate, could get your file rejected, and would take a decision away from the people whose job it is to make it.</p>
+
+<p>This guide explains the difference, shows how common Togolese diplomas are handled, applies the same rule to other documents (police records, notarial deeds, company papers, bank statements), and tells you who issues equivalences in the main destination countries.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="translation-and-equivalence-are-two-different-services">Translation and equivalence are two different services</h2>
+
+<p>The US association of credential evaluators, NACES, sums it up well: a certified translation exists <a href="https://naces.org/?p=497">to let institutions read the content of your original documents</a>. An evaluation goes further and places your qualification in the receiving country’s system. One US university puts the difference plainly: the evaluation is <a href="https://oiss.yale.edu/node/2286">not a simple English translation</a> but a statement of US degree equivalency.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 1: Translation and equivalence are two different services">
+<table>
+<thead><tr><td></td><th scope="col">Certified translation</th><th scope="col">Equivalence / credential evaluation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Question it answers</th><td>What does the document say?</td><td>What is it worth here?</td></tr>
+<tr><th scope="row">Who does it</th><td>A sworn or certified translator</td><td>An official recognition body or accredited evaluator</td></tr>
+<tr><th scope="row">What it contains</th><td>Every word, stamp, signature and grade of the original, in another language</td><td>A comparison to a national level or degree, sometimes a converted grade average</td></tr>
+<tr><th scope="row">What it never contains</th><td>A conversion, an opinion or an added equivalent</td><td>A translation of your document</td></tr>
+<tr><th scope="row">Typical users</th><td>Embassies, courts, universities, employers</td><td>Immigration programmes, universities, employers, regulated professions</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>The two usually work together, and in that order: the evaluator reads your <strong>original</strong> documents <strong>and</strong> their certified translation, then issues the equivalence. A translation that has already “converted” grades or degree titles gives the evaluator wrong data to work from.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="why-a-certified-translator-must-not-convert">Why a certified translator must not convert</h2>
+
+<p><strong>1. The certification would no longer be true.</strong> A sworn translator signs a statement that the translation is complete and faithful to the original. If the original says <em>Licence</em> and the translation says “Bachelor’s degree”, the translator has certified something the document does not say.</p>
+
+<p><strong>2. Receiving authorities forbid it.</strong> Many say so in writing. WES, one of the main evaluators for Canada and the US, wants <a href="https://www.wes.org/translation-requirements-for-a-wes-credential-evaluation/">exact, word-for-word translations</a> because its evaluators need to read every translated course title and grade. The University of Alberta wants translations that keep <a href="https://www.ualberta.ca/en/graduate-studies/resources/policies-procedures/graduate-program-manual/section-5-admissions/5-7-international-documents.html">the same order and format as the original, with nothing left out, altered or added</a>.</p>
+
+<p><strong>3. The evaluator needs the original figures.</strong> Turning 14/20 into a GPA requires knowing the grading scale, the institution and the programme. Evaluation services do this themselves: once the documents are available in English, the evaluator <a href="https://myiee.org/blog/translate-foreign-diploma-to-english-how-to-translate-a-foreign-diploma-to-english/">calculates a US-style grade point average and converts the credits</a>. A grade already converted by a translator gives them nothing reliable to work from.</p>
+
+<p><strong>4. There is often no single right equivalent.</strong> Each country compares a foreign diploma with its own system and its own criteria, and the result can depend on the purpose: study, work or immigration. A translator who picks one equivalent is guessing on behalf of an authority that has not yet decided.</p>
+
+<p><strong>5. It can look like fraud.</strong> An immigration officer who compares the original and the translation and finds “Master’s degree” where the original says <em>Maîtrise</em>, or a better grade than the one printed, may treat the file as misrepresentation. In Canada, misrepresenting a material fact makes a person <a href="https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-40.html">inadmissible for five years</a>, even when someone else prepared the document.</p>
+
+<p><strong>6. Legal terms follow the same rule.</strong> A <em>jugement supplétif</em> is not simply a “birth certificate”, and a <em>casier judiciaire</em> bulletin is not automatically a US “police clearance”. The translator renders the term accurately and, where useful, explains it in a note. Deciding whether it satisfies a requirement is the receiving authority’s call.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="common-togolese-documents-what-the-translation-says-and">Common Togolese documents: what the translation says, and what it doesn’t</h2>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 2: Common Togolese documents: what the translation says, and what it doesn’t">
+<table>
+<thead><tr><th scope="col">On the Togolese document</th><th scope="col">In a certified translation</th><th scope="col">What the translation will <strong>not</strong> say</th></tr></thead>
+<tbody>
+<tr><th scope="row"><em>Baccalauréat</em> (BAC II)</th><td><em>Baccalauréat</em> (BAC II), with a translator’s note describing it as the national secondary-school leaving examination</td><td>“Bachelor’s degree”: a false friend that would overstate the level</td></tr>
+<tr><th scope="row"><em>Licence</em></th><td><em>Licence</em>, with a note if useful (in the LMD system, the first university degree)</td><td>“Bachelor’s degree” or “BA/BSc”</td></tr>
+<tr><th scope="row"><em>Master</em></th><td><em>Master</em></td><td>“Master of Science” or “Master of Arts” unless those words are on the original</td></tr>
+<tr><th scope="row"><em>Maîtrise</em>, <em>DEA</em>, <em>DESS</em> (older degrees)</th><td>The original title, with a descriptive note</td><td>A modern equivalent such as “Master’s”</td></tr>
+<tr><th scope="row"><em>BTS</em> (<em>Brevet de technicien supérieur</em>)</th><td><em>Brevet de technicien supérieur</em> (BTS)</td><td>“Associate degree” or “HND”</td></tr>
+<tr><th scope="row">Grade 14/20</th><td>14/20</td><td>“B+”, “3.5 GPA” or “70%”</td></tr>
+<tr><th scope="row"><em>Mention Bien</em></th><td><em>Mention Bien</em> (literally “Good”), with the scale if it appears on the document</td><td>“Upper second-class honours” or “cum laude”</td></tr>
+<tr><th scope="row">Credits (<em>crédits</em>)</th><td>The number of credits as printed</td><td>US semester hours or UK credits</td></tr>
+<tr><th scope="row"><em>Jugement supplétif d’acte de naissance</em></th><td>Supplementary judgment in lieu of a birth certificate (<em>jugement supplétif</em>)</td><td>Simply “birth certificate”</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Togo reorganised its universities into the three cycles <em>Licence</em>, <em>Master</em> and <em>Doctorat</em> following <a href="https://hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/C2023-EV-0990013M-DEI-ETAB230023913-RD.pdf">a presidential decree of 21 July 2008</a>, so older diplomas (<em>Maîtrise</em>, <em>DEA</em>, <em>DESS</em>) and newer ones sit side by side in many families. That is one more reason to keep each title exactly as printed.</p>
+
+<p>The pattern is always the same: the original term stays visible, an accurate rendering or a short note helps the reader, and any comparison is left to the body that is entitled to make it.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="beyond-diplomas-the-same-rule-for-every-document">Beyond diplomas: the same rule for every document</h2>
+
+<p>The temptation to “convert” is not limited to grades. It comes up with almost every document in a visa, study or business file. The rule does not change: the translation renders what the document says, and the receiving authority decides what it means for its own system.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 3: Beyond diplomas: the same rule for every document">
+<table>
+<thead><tr><th scope="col">Document</th><th scope="col">What the certified translation does</th><th scope="col">What it will not do</th></tr></thead>
+<tbody>
+<tr><th scope="row">Criminal record (<em>extrait du casier judiciaire</em>, <em>bulletin n° 3</em>)</th><td>Translates the title as an extract from the criminal record and keeps the original name. Canada, for instance, lists <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/togo.html">this document under its Togolese name, issued by the court registry</a>, and an <em>attestation de non-condamnation</em> for foreigners living in Togo</td><td>Rename it a “police clearance” or an “FBI-style background check”, which would misstate who issued it</td></tr>
+<tr><th scope="row">Notarial deeds (<em>acte notarié</em>, <em>notaire</em>)</th><td>Translates <em>notaire</em> as “notary”, with a note if needed that it is a civil-law notary</td><td>Write “notary public” without explanation: in the US, a notary public is usually <a href="https://www.nationalnotary.org/notary-bulletin/blog/2011/11/common-civil-law-notaries">a ministerial officer with a far more limited role than a civil-law notary</a></td></tr>
+<tr><th scope="row">Company documents (<em>SARL</em>, <em>SA</em>, <em>RCCM</em>)</th><td>Keeps the legal form and register as printed, with a literal rendering: <em>société à responsabilité limitée</em> (SARL)</td><td>Turn a SARL into an “LLC” or a “Ltd”: company forms differ in law from one country to another</td></tr>
+<tr><th scope="row">Bank statements and amounts</th><td>Keeps every amount in FCFA, exactly as printed</td><td>Convert to euros, pounds or dollars. Authorities do it themselves: the UK Home Office <a href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-finance">converts foreign currency using the OANDA spot rate on the date of application</a>, so a converted figure in the translation would be both useless and out of date</td></tr>
+<tr><th scope="row">Marriage documents (<em>régime matrimonial</em>)</th><td>Translates the property regime literally, such as community or separation of property</td><td>Replace it with a foreign concept such as a “prenuptial agreement”</td></tr>
+<tr><th scope="row">Dates, numbers and units</th><td>Keeps every date, figure and unit; may write the month in words to avoid 03/04 confusion</td><td>Convert hectares to acres, metres to feet, or adjust a date</td></tr>
+<tr><th scope="row">Names and addresses</th><td>Copies names exactly as on the original</td><td>Anglicise or “correct” names, even to match your passport (a note can point out a difference)</td></tr>
+<tr><th scope="row">Job and professional titles (<em>ingénieur</em>, <em>avocat</em>, <em>infirmier</em>)</th><td>Translates the title accurately</td><td>Imply a licence: whether you may practise as an engineer, lawyer or nurse abroad is decided by that country’s regulator</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="who-issues-equivalences">Who issues equivalences</h2>
+
+<p>Equivalence is an official or accredited service. These are the bodies that applicants from Togo meet most often:</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Table 4: Who issues equivalences">
+<table>
+<thead><tr><th scope="col">Country</th><th scope="col">Who assesses foreign qualifications</th><th scope="col">What you receive</th></tr></thead>
+<tbody>
+<tr><th scope="row">Canada</th><td>For immigration, <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/education-assessment.html">an organization designated by IRCC</a>, such as World Education Services (WES); professional bodies for doctors, pharmacists and architects</td><td>An Educational Credential Assessment (ECA), which checks that the diploma is authentic and equal to a Canadian one, valid five years</td></tr>
+<tr><th scope="row">United States</th><td>Private evaluation services; for work visas, US universities point employers to <a href="https://ischo.mit.edu/mit-administrators/visa-processing-information/h-1b-visa/credential-evaluators">members of NACES</a></td><td>A credential evaluation stating the US equivalent, document by document or course by course</td></tr>
+<tr><th scope="row">United Kingdom</th><td><a href="https://www.enic.org.uk/Qualifications/SOC">UK ENIC</a>, the national agency</td><td>A Statement of Comparability with the comparable UK level, which does not compare grades</td></tr>
+<tr><th scope="row">France</th><td><a href="https://www.france-education-international.fr/article/les-procedures-devaluation-des-diplomes-au-centre-enic-naric-france?langue=fr">ENIC-NARIC France</a>, part of France Éducation international</td><td>An <em>attestation de comparabilité</em> placing the diploma within the French framework, valid in France only</td></tr>
+<tr><th scope="row">Germany</th><td>The <a href="https://www.kmk.org/zab/central-office-for-foreign-education/about-the-zab.html">Central Office for Foreign Education (ZAB)</a>; its anabin database gives a first indication</td><td>A Statement of Comparability (<em>Zeugnisbewertung</em>)</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Two points are worth knowing:</p>
+
+<ul>
+  <li><strong>France does not issue “equivalences”.</strong> French law no longer recognises a legal equivalence between a foreign diploma and a French one. A French parliamentary answer on Togo <a href="https://questions.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE94189.pdf">called the notion obsolete</a>, even though the 1976 France–Togo cultural agreement still uses the word. What France issues is a comparability certificate. For it, ENIC-NARIC France wants <a href="https://www.france-education-international.fr/article/comment-demander-une-attestation">a French translation by a sworn translator or the official authorities of the country of origin</a>, except for documents in a few languages such as English.</li>
+  <li><strong>Within the CAMES area</strong>, which includes Togo, the African and Malagasy Council for Higher Education runs <a href="https://www.lecames.org/wp-content/uploads/2020/10/Arre%CC%82te%CC%81-fixant-la-proce%CC%81dure-de-de%CC%81livrance-dune-Attestation-de-diplo%CC%82me-PRED.pdf">a recognition and equivalence programme (PRED)</a> for diplomas it has accredited; the request goes through the institution.</li>
+</ul>
+
+<p>Each of these bodies sets its own rules for the documents it wants, and most ask for the original and a certified translation. Check their list before ordering a translation, so that every document they need is translated once.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="what-a-good-certified-translation-does-instead">What a good certified translation does instead</h2>
+
+<p>Refusing to convert does not mean leaving the reader lost. A careful translator makes the document easy to evaluate without deciding anything for the evaluator:</p>
+
+<ul>
+  <li><strong>Keeps the original term visible.</strong> Degree titles, institution names and official terms appear in the original language, in italics or in brackets, next to an accurate English rendering where one exists.</li>
+  <li><strong>Adds short translator’s notes.</strong> A bracketed note can say what a term refers to (“<em>Baccalauréat</em>: national secondary-school leaving examination”) without claiming it equals anything abroad. Notes are labelled as the translator’s, so nobody mistakes them for the issuing body’s words.</li>
+  <li><strong>Reproduces the grading scale.</strong> If the transcript or diploma states that grades are out of 20, or prints the thresholds for each <em>mention</em>, the translation keeps them. That is exactly the information an evaluator needs.</li>
+  <li><strong>Translates everything.</strong> Stamps, seals, signatures, handwritten notes and the back of the document, including legalisation stamps and any note of a correction (<em>mention</em>) on a birth certificate.</li>
+  <li><strong>Stays consistent.</strong> The same term is translated the same way across your diploma, transcript and certificates, and names are spelled exactly as on the original. If they differ from your passport, say so: the translator cannot change them, but a note can point out the difference.</li>
+  <li><strong>Follows the layout.</strong> Tables, columns and the order of information mirror the original, so the reader can match each line to the source.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="what-you-should-do">What you should do</h2>
+
+<ol class="gd-ol">
+  <li><strong>Find out what the receiving authority asks for.</strong> A translation only, an equivalence only, or both. Immigration programmes in Canada, work visas in the United States and job applications in Germany often need both. The visa guide covers <a href="/guides/visa-immigration-guide-togo/#canada">Canada</a>, <a href="/guides/visa-immigration-guide-togo/#germany">Germany</a> and the other destinations, and the <a href="/guides/visa-documents/#education">checklist</a> lists the usual education documents.</li>
+  <li><strong>Get official copies first.</strong> Request recent certified copies of your diploma and transcripts from the school or university, and the <em>relevés de notes</em> for every year if the evaluator wants them.</li>
+  <li><strong>Order the certified translation, if the authority asks for one.</strong> Give the translator the official documents, not student copies, and tell them where the translation will be used, so the right certification is attached.</li>
+  <li><strong>Legalise if required.</strong> Some evaluators and countries want the documents legalised, sometimes with a certification from the Ministry of Higher Education first. Check before you start, because the stamps must then be translated too: see <a href="/guides/apostille-legalisation-togo/#do-you-need-legalisation-at-all">whether you need legalisation at all</a>.</li>
+  <li><strong>Apply for the equivalence.</strong> Send the originals or certified copies with the translation to the designated body, following its own instructions on how documents must reach it.</li>
+  <li><strong>Keep everything together.</strong> The equivalence report, the translation and the original documents are a set: keep scans of all three for future applications.</li>
+</ol>
+
+<p>Do not translate your own documents, even if your English is excellent: WES, for example, <a href="https://www.wes.org/translation-requirements-for-a-wes-credential-evaluation/">does not accept translations made by applicants</a>.</p>
+
+<p>If you are unsure whether you need an equivalence, ask the receiving authority in writing. A translator can tell you what the translation will contain, but only the authority can tell you what it will accept.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="frequently-asked-questions">Frequently asked questions</h2>
+
+<h3 class="gd-h3" id="can-a-certified-translator-convert-my-grades-into-a-gpa">Can a certified translator convert my grades into a GPA?</h3>
+
+<p>No. A certified translation reproduces your grades exactly as printed, for example 14/20. Converting them into a GPA is part of a credential evaluation, done by an evaluation service or by the institution that receives your file.</p>
+
+<h3 class="gd-h3" id="can-the-translator-write-bachelor-s-degree-for-my-licence">Can the translator write “Bachelor’s degree” for my Licence?</h3>
+
+<p>No. The translation keeps the title <em>Licence</em> and may add a short note explaining it. Whether it is comparable to a bachelor’s degree is decided by an equivalence body such as WES, UK ENIC, ENIC-NARIC France or the ZAB.</p>
+
+<h3 class="gd-h3" id="is-the-baccalaureat-a-bachelor-s-degree">Is the Baccalauréat a bachelor’s degree?</h3>
+
+<p>No. Despite the similar word, the Togolese <em>Baccalauréat</em> is the secondary-school leaving examination, not a university degree. A certified translation keeps the French term to avoid that confusion.</p>
+
+<h3 class="gd-h3" id="do-i-need-a-translation-an-equivalence-or-both">Do I need a translation, an equivalence, or both?</h3>
+
+<p>It depends on the authority. Many need only a certified translation. Immigration to Canada, work visas for the United States and many jobs in Germany need an equivalence as well, and the equivalence body usually asks for the certified translation with your documents.</p>
+
+<h3 class="gd-h3" id="which-comes-first-the-translation-or-the-equivalence">Which comes first, the translation or the equivalence?</h3>
+
+<p>The translation. Evaluators read your original documents together with their certified translation, then issue the equivalence.</p>
+
+<h3 class="gd-h3" id="can-a-translator-add-an-explanation-of-my-degree">Can a translator add an explanation of my degree?</h3>
+
+<p>Yes, as a clearly labelled translator’s note that describes the term. The note never states an equivalent in another country’s system.</p>
+
+<h3 class="gd-h3" id="can-i-translate-my-own-diploma">Can I translate my own diploma?</h3>
+
+<p>Usually not. Most evaluators and authorities want a professional or sworn translator, and WES states that it does not accept translations made by applicants.</p>
+
+<h3 class="gd-h3" id="is-an-equivalence-the-same-in-every-country">Is an “equivalence” the same in every country?</h3>
+
+<p>No. Canada issues an Educational Credential Assessment, the UK and Germany a Statement of Comparability, and France an <em>attestation de comparabilité</em>, because French law no longer recognises a legal equivalence of foreign diplomas. Each is valid for its own country and purpose.</p>
+
+<h3 class="gd-h3" id="will-the-translator-convert-fcfa-amounts-into-euros-or">Will the translator convert FCFA amounts into euros or dollars?</h3>
+
+<p>No. Amounts stay in FCFA, exactly as on the bank statement or payslip. Immigration authorities convert them with their own reference rate on the date of application; the UK, for example, uses the OANDA rate.</p>
+
+<h3 class="gd-h3" id="is-my-criminal-record-translated-as-a-police-certificate">Is my criminal record translated as a “police certificate”?</h3>
+
+<p>It is translated as what it is: an extract from the criminal record (<em>extrait du casier judiciaire</em>), issued by the court registry. Authorities such as IRCC know this document under its Togolese name and accept it as the police certificate for Togo.</p>
+
+<aside class="callout-card gd-cta" aria-label="Has an evaluation body asked for your diploma in English?">
+  <p><strong>Has an evaluation body asked for your diploma in English?</strong> I translate diplomas, transcripts and certificates in full. The grades stay as they are, and a translator’s note explains the scale.</p>
+  <p><strong>What to send:</strong> a scan or clear photo of every page, back included; the evaluation body and its document list; your deadline; and whether you need a stamped paper copy.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/contact/?mode=translation&amp;doc=diploma#quote-intake">Get a quote</a> <a href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote%20for%20a%20certified%20translation.%0A%0ADocument%3A%20diploma%20and%20transcripts%2C%20for%20an%20evaluation%0ALanguage%20of%20the%20document%3A%0ADestination%20(country%20%2F%20institution)%3A%0ADeadline%3A%0AStamped%20paper%20copy%20(yes%20%2F%20no)%3A" target="_blank" rel="noopener noreferrer">Or send it on WhatsApp</a></p>
+</aside>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<h2 class="gd-h2" id="about-this-article">About this article</h2>
+
+<p>Written by Azaël Iloki, sworn French–English translator in Lomé, from the published rules of the bodies cited and from translation practice. It is general information: the authority that receives your documents decides what it accepts.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+
+<aside class="gd-related" aria-labelledby="gd-related-title">
+  <h2 class="gd-related__title" id="gd-related-title">Related guides</h2>
+  <ul class="gd-related__list">
+    <li><a href="/guides/visa-documents/#education">Visa and study-abroad document checklist</a><span>The diplomas, transcripts and letters a study file usually contains.</span></li>
+    <li><a href="/guides/visa-immigration-guide-togo/">Visa and immigration guide for applicants from Togo</a><span>The visa route for the country that will assess your diploma.</span></li>
+    <li><a href="/guides/apostille-legalisation-togo/#do-you-need-legalisation-at-all">Apostille and legalisation in Togo</a><span>If the evaluator wants the diploma legalised first.</span></li>
+  </ul>
+</aside>
+
+<h2 class="gd-h2" id="sources">Sources</h2>
+
+<p><strong>Official and institutional sources</strong></p>
+
+<ul>
+  <li><a href="https://naces.org/?p=497">NACES, translation and educational evaluation</a></li>
+  <li><a href="https://www.wes.org/translation-requirements-for-a-wes-credential-evaluation/">WES, translation requirements for a credential evaluation</a></li>
+  <li><a href="https://oiss.yale.edu/node/2286">Yale OISS, credential evaluations</a></li>
+  <li><a href="https://www.ualberta.ca/en/graduate-studies/resources/policies-procedures/graduate-program-manual/section-5-admissions/5-7-international-documents.html">University of Alberta, international documents</a></li>
+  <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/atlantic-immigration/education-assessment.html">IRCC, educational credential assessment</a></li>
+  <li><a href="https://laws-lois.justice.gc.ca/eng/acts/I-2.5/section-40.html">Immigration and Refugee Protection Act, section 40 (misrepresentation)</a></li>
+  <li><a href="https://ischo.mit.edu/mit-administrators/visa-processing-information/h-1b-visa/credential-evaluators">MIT ISchO, credential evaluators for H-1B</a></li>
+  <li><a href="https://www.enic.org.uk/Qualifications/SOC">UK ENIC, Statement of Comparability</a></li>
+  <li><a href="https://www.france-education-international.fr/article/les-procedures-devaluation-des-diplomes-au-centre-enic-naric-france?langue=fr">France Éducation international, ENIC-NARIC France procedures</a> and <a href="https://www.france-education-international.fr/article/comment-demander-une-attestation">how to apply</a></li>
+  <li><a href="https://questions.assemblee-nationale.fr/dyn/12/questions/QANR5L12QE94189.pdf">French National Assembly, written answer on equivalence and the France–Togo agreement</a></li>
+  <li><a href="https://www.kmk.org/zab/central-office-for-foreign-education/about-the-zab.html">ZAB, Central Office for Foreign Education</a></li>
+  <li><a href="https://www.lecames.org/wp-content/uploads/2020/10/Arre%CC%82te%CC%81-fixant-la-proce%CC%81dure-de-de%CC%81livrance-dune-Attestation-de-diplo%CC%82me-PRED.pdf">CAMES, recognition and equivalence programme (PRED)</a></li>
+  <li><a href="https://hceres.fr/sites/default/files/media/publications/rapports_evaluations/pdf/C2023-EV-0990013M-DEI-ETAB230023913-RD.pdf">Hcéres, evaluation report on the University of Lomé (LMD reform)</a></li>
+  <li><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/application/medical-police/police-certificates/how/togo.html">IRCC, how to get a police certificate in Togo</a></li>
+  <li><a href="https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-finance">UK Immigration Rules, Appendix Finance (currency conversion)</a></li>
+</ul>
+
+<p><strong>Press and specialist sources</strong></p>
+
+<ul>
+  <li><a href="https://myiee.org/blog/translate-foreign-diploma-to-english-how-to-translate-a-foreign-diploma-to-english/">IEE, how foreign diplomas are translated and evaluated</a></li>
+  <li><a href="https://www.nationalnotary.org/notary-bulletin/blog/2011/11/common-civil-law-notaries">National Notary Association, common law vs civil law notaries</a></li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Back to contents</a></p>
+<aside class="gd-side" aria-label="Has someone asked for your diploma in English or French?">
+  <div class="gd-side__stick">
+  <nav class="gd-side__toc" aria-label="Contents of this guide">
+    <p class="gd-toc__title">Contents</p>
+    <ol tabindex="0" aria-label="Contents of this guide">
+      <li><a href="#the-short-answer">The short answer</a></li>
+      <li><a href="#translation-and-equivalence-are-two-different-services">Translation and equivalence are two different services</a></li>
+      <li><a href="#why-a-certified-translator-must-not-convert">Why a certified translator must not convert</a></li>
+      <li><a href="#common-togolese-documents-what-the-translation-says-and">Common Togolese documents: what the translation says, and what it doesn’t</a></li>
+      <li><a href="#beyond-diplomas-the-same-rule-for-every-document">Beyond diplomas: the same rule for every document</a></li>
+      <li><a href="#who-issues-equivalences">Who issues equivalences</a></li>
+      <li><a href="#what-a-good-certified-translation-does-instead">What a good certified translation does instead</a></li>
+      <li><a href="#what-you-should-do">What you should do</a></li>
+      <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
+      <li><a href="#about-this-article">About this article</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <div class="gd-side__box">
+    <p class="gd-side__q">Has someone asked for your diploma in English or French?</p>
+    <p><strong>I translate</strong> diplomas and transcripts in full, with the original grades.</p>
+    <p><strong>The equivalence</strong> comes from the evaluation body, not from the translator.</p>
+    <a class="btn-primary" href="/contact/?mode=translation&amp;doc=diploma#quote-intake">Get a quote</a>
+    <a class="gd-side__wa" href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20to%20know%20whether%20my%20diploma%20needs%20a%20sworn%20translation.%0A%0ADocuments%20and%20their%20language%3A%0ABody%20that%20will%20receive%20them%3A" target="_blank" rel="noopener noreferrer">Not sure? Ask me on WhatsApp</a>
+    <a class="gd-side__wa" href="/certified-translation/">How certified translation works</a>
+  </div>
+  </div>
+</aside>
+</article>
+</main>
+<script>
+(function () {
+  var list = document.querySelector('.gd-side__toc ol');
+  if (!list) return;
+  var links = list.querySelectorAll('a'), now = null, queued = false;
+  var heads = Array.prototype.map.call(links, function (a) { return document.getElementById(a.hash.slice(1)); });
+  function mark() {
+    queued = false;
+    if (!list.offsetHeight) return;
+    var at = -1;
+    for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top < 140; i++) at = i;
+    var link = at < 0 ? null : links[at];
+    if (link === now) return;
+    if (now) now.removeAttribute('aria-current');
+    now = link;
+    if (!now) { list.scrollTop = 0; return; }
+    now.setAttribute('aria-current', 'location');
+    list.scrollTop = now.parentNode.offsetTop - list.clientHeight / 3;
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();
+</script>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        <p class="af__lead-eyebrow">Free quote within 2 working hours</p>
+        
+        <h2 class="af__lead-title">Tell me what you need</h2>
+        
+        <p class="af__lead-sub">Mon–Fri 8:00–20:00 · Sat 8:00–18:00 (GMT+0)</p>
+        
+      </div>
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Request a Free Quote</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book a Discovery Call</a>
+      </div>
+      
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        <p class="af__tag">Sworn translator · French–English · Lomé, Togo</p>
+        
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Sworn · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="af__col" aria-label="Services">
+        <h3 class="af__h">Services</h3>
+        <ul class="af__links">
+          <li><a href="/law-firms/">Law Firms</a></li>
+          <li><a href="/business/#svc-general">General Translation</a></li>
+          <li><a href="/interpretation/">Interpreting</a></li>
+          <li><a href="/transcription/">Transcription</a></li>
+          <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+          <li><a href="/west-africa/">West Africa</a></li>
+          <li><a href="/certified-translation/">Certified Translation</a></li>
+          <li><a href="/guides/visa-documents/">Visa Documents</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/business/#svc-training">Corporate Training</a></li>
+          <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+          <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+          <li><a href="/tutoring/">Academic Tutoring</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Information">
+        <h3 class="af__h">Information</h3>
+        <ul class="af__links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/reviews/">Client Reviews</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/sitemap/">Site Map</a></li>
+          <li><a href="/#funnel-paths">All Services</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    <p class="af__legal">© 2026 Azaël Iloki · Sworn translator</p>
+    
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · West Africa</span></span>
+    <div class="af__lang" role="group" aria-label="Language">
+      <a href="/guides/translation-vs-equivalence/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/guides/traduction-equivalence-diplome/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+    
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=dad0eb8a" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script.js?v=c527d9a2" defer></script>
+</body>
+</html>

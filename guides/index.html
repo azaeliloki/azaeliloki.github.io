@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'guides/visa-immigration-guide-togo': 'guides/guide-visa-immigration-togo', 'guides/togo-visa-residence-card-foreigners': 'guides/demarches-etrangers-togo-visa-carte-de-sejour', 'guides/translation-vs-equivalence': 'guides/traduction-equivalence-diplome', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos', 'assess-my-needs': 'evaluer-mes-besoins' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Guides: Visas, Legalisation and Documents in Togo</title>
+<meta name="description" content="Practical guides from a sworn translator in Lomé: visas for Togolese applicants, moving to Togo, apostille and legalisation, translation vs. equivalence.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/guides/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/guides/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/guides/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/guides/">
+<meta property="og:title" content="Guides: Visas, Legalisation and Documents in Togo">
+<meta property="og:description" content="Practical guides from a sworn translator in Lomé: visas for Togolese applicants, moving to Togo, apostille and legalisation, translation vs. equivalence.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:site_name" content="Azaël Iloki — Language Services">
+<meta property="og:url" content="https://azaeliloki.com/guides/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Sworn Translator · Cour d’appel de Lomé">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guides: Visas, Legalisation and Documents in Togo">
+<meta name="twitter:description" content="Practical guides from a sworn translator in Lomé: visas for Togolese applicants, moving to Togo, apostille and legalisation, translation vs. equivalence.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=18418e14">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<link rel="stylesheet" href="/assets/css/guides-hub.css?v=a73f4f02">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://azaeliloki.com/guides/#page",
+      "name": "Guides to Visas, Legalisation and Documents",
+      "description": "Practical guides from a sworn translator in Lomé: visas for Togolese applicants, moving to Togo, apostille and legalisation, translation vs. equivalence.",
+      "inLanguage": "en",
+      "url": "https://azaeliloki.com/guides/",
+      "dateModified": "2026-12-22",
+      "hasPart": [
+        {
+          "@type": "Article",
+          "headline": "Visa and immigration guide for applicants from Togo",
+          "url": "https://azaeliloki.com/guides/visa-immigration-guide-togo/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Visa & Study-Abroad Document Checklist (files from Togo)",
+          "url": "https://azaeliloki.com/guides/visa-documents/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Coming to Togo: visas, residence and administrative procedures for foreigners",
+          "url": "https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Apostille and legalisation in Togo: the complete guide",
+          "url": "https://azaeliloki.com/guides/apostille-legalisation-togo/"
+        },
+        {
+          "@type": "Article",
+          "headline": "Why certified translators don’t convert grades or degrees: translation vs. equivalence",
+          "url": "https://azaeliloki.com/guides/translation-vs-equivalence/"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://azaeliloki.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://azaeliloki.com/guides/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-en page-guide-visa page-guides">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      <span class="ah__util-note">Sworn translator · Cour d’appel de Lomé</span>
+      
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/guides/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/guides/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    <a class="ah__brand" href="/" aria-label="Azaël Iloki — home">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        <li><a href="/law-firms/" data-nav="lawfirms">Law Firms</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/" class="ah__drop-label" data-nav="business">Companies &amp; NGOs</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-en" id="ah-drop-btn-business-en">
+              <span class="visually-hidden">Show services for companies and NGOs</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-en">
+              <li class="ah__burger-only"><a href="/business/">Overview</a></li>
+              <li><a href="/business/#svc-general">Contracts, Reports &amp; Audits</a></li>
+              <li><a href="/interpretation/">Interpreting</a></li>
+              <li><a href="/transcription/">Transcription</a></li>
+              <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/west-africa/" data-nav="westafrica">West Africa</a></li>
+        
+        <li><a href="/certified-translation/" data-nav="certified">Certified Documents</a></li>
+        
+        <li><a href="/guides/" data-nav="guides" class="active" aria-current="page">Guides</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/business/#svc-training" class="ah__drop-label" data-nav="training">Training</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-en" id="ah-drop-btn-training-en">
+              <span class="visually-hidden">Show training</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-en">
+              <li><a href="/business/#svc-training">Corporate Training</a></li>
+              <li><a href="/business/#svc-retainer">Executive Coaching</a></li>
+              <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+              <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+              <li><a href="/tutoring/">Academic Tutoring</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/pricing/" data-nav="pricing">Pricing</a></li>
+        
+        <li><a href="/about/" data-nav="about">About</a></li>
+        
+        <li class="ah__m-only"><a href="/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/reviews/">Reviews</a></li>
+        
+        <li class="ah__m-only"><a href="/faq/">FAQ</a></li>
+        
+      </ul>
+    </nav>
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Hello%20Aza%C3%ABl%2C%20I%20would%20like%20a%20quote.%0A%0AService%3A%0ADocument%20or%20need%3A%0ADeadline%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Request a Quote</span><span class="ah__cta-short">Quote</span></a>
+    
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main"><nav class="page-breadcrumb" aria-label="Breadcrumb">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/">Home</a></li>
+    <li aria-current="page">Guides</li>
+  </ol>
+</nav>
+
+<section class="guide-hero gd-hero gh-hero" aria-labelledby="guide-hero-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Free guides</span>
+    <h1 class="guide-hero__title" id="guide-hero-heading">Guides to Visas, Legalisation and Documents</h1>
+    <p class="gh-lead">Five guides to the paperwork between Togo and other countries: visas, residence, legalisation, diplomas, and the documents each file needs.</p>
+    <search class="gh-search">
+      <form id="gh-search" role="search" action="/guides/" data-index="/guides/search-index.json" data-text="{&quot;none&quot;:&quot;Nothing matches “{q}”. Try a country, a document or a procedure, or write to me at&quot;,&quot;one&quot;:&quot;1 section found&quot;,&quot;many&quot;:&quot;{n} sections found&quot;,&quot;first&quot;:&quot;showing the first {k}&quot;,&quot;all&quot;:&quot;Show all {n}&quot;,&quot;fail&quot;:&quot;The search could not load. The guides are all listed further down this page.&quot;}">
+        <label for="gh-q">Search the guides</label>
+        <div class="gh-search__row">
+          <input type="search" id="gh-q" name="q" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" aria-controls="gh-results">
+          <button class="btn-primary" type="submit">Search</button>
+        </div>
+        <div class="gh-try"><span>Try:</span> <button type="button" data-q="Canada study permit">Canada study permit</button> <button type="button" data-q="birth certificate">birth certificate</button> <button type="button" data-q="residence card">residence card</button></div>
+      </form>
+      <div class="gh-results" id="gh-results" hidden>
+        <p id="gh-status" role="status"></p>
+        <ul></ul>
+        <button class="gh-more" type="button" hidden></button>
+      </div>
+    </search>
+    <p class="gh-who">They are for Togolese applicants going abroad, foreigners coming to Togo, students, families, and the firms that handle their files.</p>
+    <div class="gd-meta">
+      <p class="gd-updated">Latest update: <time datetime="2026-12-22">22 December 2026</time></p>
+    </div>
+  </div>
+</section>
+
+<section class="gh-sec gh-sec--why" aria-labelledby="gh-why">
+  <div class="section-inner gh-start">
+    <h2 class="gh-h2" id="gh-why">Why use these guides?</h2>
+    <ul class="gh-why">
+      <li><strong>Written by a sworn translator in Lomé.</strong> I am Azaël Iloki, sworn translator before the Cour d’appel de Lomé, French and English. These are the documents I translate. <a href="/about/">About me</a></li>
+      <li><strong>About Togo.</strong> Every guide covers documents and procedures that start or end in Togo.</li>
+      <li><strong>Official sources first.</strong> The link sits beside the statement it supports. <a href="/guides/#method">How these guides are checked</a></li>
+      <li><strong>Updated when requirements change.</strong> The date at the top of each guide is the day its text last changed.</li>
+      <li><strong>Free to read.</strong> No account, and no obligation to buy a service.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="gh-sec gh-sec--white" aria-labelledby="gh-start">
+  <div class="section-inner gh-start">
+    <div class="gh-start__intro">
+      <h2 class="gh-h2" id="gh-start">Start here: what is your situation?</h2>
+      <p>Choose the line closest to yours. It opens the sections that answer it.</p>
+      <p>Everything in the guides is free to read. A gold box marks a paid service.</p>
+    </div>
+    <div>
+    <details class="gh-sit" name="situation" open>
+      <summary>I am applying for a visa from Togo</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/visa-immigration-guide-togo/#united-states">United States</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#schengen-area-france-germany-belgium-and-others">France and the Schengen area</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#united-kingdom">United Kingdom</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#canada">Canada</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/">Another destination</a></li>
+          <li><a href="/guides/visa-documents/">Which documents usually need a sworn translation</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Sworn translation, French to English or English to French, of the documents your authority asks for.</p>
+        <a href="/certified-translation/">Certified translation</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I am going abroad to study</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/visa-immigration-guide-togo/#studying-in-france-the-campus-france-route">France: the Campus France route</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#student-checklist-german-embassy-lome">Germany: student checklist</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#study-permit-checklist">Canada: study permit checklist</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#student-visa-money">United Kingdom: student visa money</a></li>
+          <li><a href="/guides/visa-documents/#education">Education documents to prepare</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#the-short-answer">Asked for an “equivalence” too?</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Sworn translation of your diplomas and transcripts. I translate what they say; an equivalence comes from another body.</p>
+        <a href="/certified-translation/">Certified translation</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I have been asked for the equivalence of my diploma</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/translation-vs-equivalence/#the-short-answer">Translation and equivalence: the short answer</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#who-issues-equivalences">Who issues equivalences</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#common-togolese-documents-what-the-translation-says-and">Common Togolese documents</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#what-you-should-do">What you should do</a></li>
+          <li><a href="/guides/visa-documents/#education">Education documents to prepare</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Sworn translation of the diploma and transcripts, when the evaluator asks for one.</p>
+        <a href="/certified-translation/">Certified translation</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I have been asked for an apostille or a legalised document</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/apostille-legalisation-togo/#do-you-need-legalisation-at-all">Do you need legalisation at all?</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#togolese-documents-for-use-abroad-the-legalisation-chain">Togolese documents going abroad</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#foreign-documents-for-use-in-togo">Foreign documents used in Togo</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#country-by-country">Country by country</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Legalisation of your document and its translation: I take the file to each office myself.</p>
+        <a href="/certified-translation/#legalisation">Legalisation service</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I am a foreigner coming to Togo, or living here</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#visa-options-and-fees">Visa options and fees</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#1-residence-card-carte-de-sejour">Residence card</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#working-in-togo">Working in Togo</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#using-foreign-documents-in-togo">Using foreign documents in Togo</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#checklists">Checklists</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Sworn translation into French of documents issued in English.</p>
+        <a href="/certified-translation/">Certified translation</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I am getting married, or joining my family</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/visa-immigration-guide-togo/#marriage-and-partner-routes">Marriage and partner routes abroad</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#children-and-other-family-events">Children and other family events</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#divorce-death-and-earlier-marriages">After a divorce or a death</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#marrying-in-togo-as-a-foreigner">Marrying in Togo as a foreigner</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#joining-a-family-member">Joining a family member in Togo</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Sworn translation of birth, marriage and divorce records.</p>
+        <a href="/certified-translation/">Certified translation</a>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>My visa was refused</summary>
+      <div class="gh-sit__body gh-sit__body--free">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/visa-immigration-guide-togo/#common-grounds-and-the-right-response">Common grounds and the right response</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#how-to-challenge-a-refusal-by-country">How to challenge a refusal, by country</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#before-reapplying">Before reapplying</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#fraud-and-scams-how-to-protect-yourself">Fraud and scams: how to protect yourself</a></li>
+        </ul>
+      </div>
+      </div>
+    </details>
+    <details class="gh-sit" name="situation">
+      <summary>I handle files for a firm, an employer or an NGO</summary>
+      <div class="gh-sit__body">
+      <div>
+        <span class="gh-label">Free guides</span>
+        <ul class="gh-links">
+          <li><a href="/guides/visa-immigration-guide-togo/#employment-routes-compared">Employment routes compared</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#working-in-togo">Bringing a foreign employee to Togo</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#6-starting-a-business">Starting a business in Togo</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#country-by-country">Legalisation, country by country</a></li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <span class="gh-label">Paid service</span>
+        <p>Translation of client files, contracts and company documents.</p>
+        <a href="/law-firms/">Law firms</a>
+        <a href="/business/">Companies and NGOs</a>
+      </div>
+      </div>
+    </details>
+    </div>
+  </div>
+</section>
+
+<section class="gh-sec" aria-labelledby="gh-all">
+  <div class="section-inner">
+    <h2 class="gh-h2" id="gh-all">All the guides</h2>
+    <section class="gh-group gh-t1" aria-labelledby="gh-group-1">
+      <div class="gh-group__side">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20V6l8-3v17"/><path d="M13 8h2"/><path d="M15 13h6"/><path d="m18.500 10.500 2.500 2.500-2.500 2.500"/></svg>
+        <h3 id="gh-group-1">Leaving Togo</h3>
+        <p>For applicants from Togo who want to visit, study, work, marry or settle abroad.</p>
+      </div>
+      <div class="gh-group__list">
+      <article class="gh-guide">
+        <h4><a href="/guides/visa-immigration-guide-togo/">Visa and immigration guide for applicants from Togo</a></h4>
+        <p class="gh-date"><span>Updated <time datetime="2026-12-22">22 December 2026</time></span><span>Reading time: about 2 min a section, 1&nbsp;h&nbsp;20 in full</span><span class="gh-recent" data-date="2026-12-22" hidden>Recently updated</span></p>
+        <p>Rules, fees and document lists for each destination, with family, work, refusals and fraud.</p>
+        <p><strong>Who it is for:</strong> You are choosing a destination or a visa, preparing a file, or answering a refusal.</p>
+        <span class="gh-label">Go straight to</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-immigration-guide-togo/#united-states">United States</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#schengen-area-france-germany-belgium-and-others">Schengen area</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#germany">Germany</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#italy">Italy</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#united-kingdom">United Kingdom</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#ireland">Ireland</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#canada">Canada</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#united-arab-emirates">United Arab Emirates</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#saudi-arabia-and-the-gulf">Saudi Arabia and the Gulf</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#russia">Russia</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#turkey-turkiye">Turkey</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#china-and-morocco">China and Morocco</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#india-japan-south-korea-and-australia">India, Japan, South Korea, Australia</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/#other-african-destinations">Other African countries</a></li>
+        </ul>
+        <span class="gh-label">Goes with</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-documents/">Document checklist</a></li>
+          <li><a href="/guides/translation-vs-equivalence/">Translation or equivalence</a></li>
+        </ul>
+      </article>
+      <article class="gh-guide">
+        <h4><a href="/guides/visa-documents/">Visa and study-abroad document checklist</a></h4>
+        <p class="gh-date"><span>Updated <time datetime="2026-12-22">22 December 2026</time></span><span>Reading time: about 3 min</span><span class="gh-recent" data-date="2026-12-22" hidden>Recently updated</span></p>
+        <p>The documents most files ask for, and which ones usually need a sworn translation.</p>
+        <p><strong>Who it is for:</strong> You know which visa you need and are gathering the papers.</p>
+        <span class="gh-label">Go straight to</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-documents/#visa-checklist">The checklist</a></li>
+          <li><a href="/guides/visa-documents/#country-notes">Notes by country</a></li>
+        </ul>
+        <span class="gh-label">Goes with</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-immigration-guide-togo/">Visa guide</a></li>
+          <li><a href="/guides/translation-vs-equivalence/">Translation or equivalence</a></li>
+        </ul>
+      </article>
+      </div>
+    </section>
+    <section class="gh-group gh-t2" aria-labelledby="gh-group-2">
+      <div class="gh-group__side">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M11 20V3l8 3v14"/><path d="M3 13h6"/><path d="m6.500 10.500 2.500 2.500-2.500 2.500"/><path d="M14 12h.01"/></svg>
+        <h3 id="gh-group-2">Coming to Togo</h3>
+        <p>For foreigners who visit, work, study, marry or live in Togo.</p>
+      </div>
+      <div class="gh-group__list">
+      <article class="gh-guide">
+        <h4><a href="/guides/togo-visa-residence-card-foreigners/">Coming to Togo: visas, residence and procedures for foreigners</a></h4>
+        <p class="gh-date"><span>Updated <time datetime="2026-12-22">22 December 2026</time></span><span>Reading time: about 2 min a section, 35 min in full</span><span class="gh-recent" data-date="2026-12-22" hidden>Recently updated</span></p>
+        <p>From the e-visa to the residence card, work, marriage, tax and everyday formalities.</p>
+        <p><strong>Who it is for:</strong> You are a foreign national planning a trip, a move, a job or a marriage in Togo, or an employer bringing someone here.</p>
+        <span class="gh-label">Go straight to</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#visa-options-and-fees">Visa options and fees</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#1-residence-card-carte-de-sejour">Residence card</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#working-in-togo">Working in Togo</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#marrying-in-togo-as-a-foreigner">Marrying in Togo</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#8-driving-in-togo">Driving</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#emergency-numbers-and-embassies">Emergency numbers</a></li>
+        </ul>
+        <span class="gh-label">Goes with</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/apostille-legalisation-togo/#foreign-documents-for-use-in-togo">Apostille and legalisation</a></li>
+          <li><a href="/guides/translation-vs-equivalence/">Translation or equivalence</a></li>
+        </ul>
+      </article>
+      </div>
+    </section>
+    <section class="gh-group gh-t3" aria-labelledby="gh-group-3">
+      <div class="gh-group__side">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
+        <h3 id="gh-group-3">Documents, credentials and legalisation</h3>
+        <p>For any file, in either direction: what legalisation, translation and equivalence are each for.</p>
+      </div>
+      <div class="gh-group__list">
+      <article class="gh-guide">
+        <h4><a href="/guides/apostille-legalisation-togo/">Apostille and legalisation in Togo</a></h4>
+        <p class="gh-date"><span>Updated <time datetime="2026-12-22">22 December 2026</time></span><span>Reading time: about 15 min</span><span class="gh-recent" data-date="2026-12-22" hidden>Recently updated</span></p>
+        <p>Where Togo stands on the apostille, when legalisation is needed, and the order of the steps.</p>
+        <p><strong>Who it is for:</strong> An authority wants an apostille or a legalised document, or you do not know whether yours needs one.</p>
+        <span class="gh-label">Go straight to</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/apostille-legalisation-togo/#do-you-need-legalisation-at-all">Do you need it at all?</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#togolese-documents-for-use-abroad-the-legalisation-chain">The legalisation chain</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#country-by-country">Country by country</a></li>
+          <li><a href="/guides/apostille-legalisation-togo/#common-mistakes">Common mistakes</a></li>
+        </ul>
+        <span class="gh-label">Goes with</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-immigration-guide-togo/">Visa guide</a></li>
+          <li><a href="/guides/togo-visa-residence-card-foreigners/#using-foreign-documents-in-togo">Coming to Togo</a></li>
+        </ul>
+      </article>
+      <article class="gh-guide">
+        <h4><a href="/guides/translation-vs-equivalence/">Translation or equivalence: why translators don’t convert grades or degrees</a></h4>
+        <p class="gh-date"><span>Updated <time datetime="2026-12-22">22 December 2026</time></span><span>Reading time: about 10 min</span><span class="gh-recent" data-date="2026-12-22" hidden>Recently updated</span></p>
+        <p>What a certified translation says, what an equivalence says, and who issues each.</p>
+        <p><strong>Who it is for:</strong> A university, an employer or an immigration service asks for the “equivalence” of your diploma, or you would like your grades converted.</p>
+        <span class="gh-label">Go straight to</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/translation-vs-equivalence/#the-short-answer">The short answer</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#who-issues-equivalences">Who issues equivalences</a></li>
+          <li><a href="/guides/translation-vs-equivalence/#what-you-should-do">What you should do</a></li>
+        </ul>
+        <span class="gh-label">Goes with</span>
+        <ul class="gh-jump">
+          <li><a href="/guides/visa-documents/#education">Document checklist</a></li>
+          <li><a href="/guides/visa-immigration-guide-togo/">Visa guide</a></li>
+        </ul>
+      </article>
+      </div>
+    </section>
+  </div>
+</section>
+
+<section class="gh-sec gh-sec--white" aria-labelledby="gh-split">
+  <div class="section-inner">
+    <h2 class="gh-h2" id="gh-split">What is free and what is paid</h2>
+    <div class="gh-split">
+      <div class="gh-split__free">
+        <h3>The guides</h3>
+        <ul>
+          <li>Rules, fees, document lists and links to the sources.</li>
+          <li>General information, not legal advice. Rules and fees change, and the authority that receives your file has the last word.</li>
+        </ul>
+      </div>
+      <div class="gh-paid">
+        <h3>Sworn translation</h3>
+        <ul>
+          <li>Needed only when an authority asks for a certified translation, French to English or English to French.</li>
+          <li>Usually not needed for a document already in the language of the destination.</li>
+          <li>Price and deadline confirmed in a quote, within 2 working hours.</li>
+        </ul>
+        <a href="/certified-translation/">How certified translation works</a>
+        <a href="/pricing/">Prices</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gh-sec" aria-labelledby="method">
+  <div class="section-inner">
+    <h2 class="gh-h2" id="method">How These Guides Are Researched, Checked and Corrected</h2>
+    <ul class="gh-method">
+      <li><strong>Who writes them.</strong> I do: Azaël Iloki, sworn French–English translator before the Cour d’appel de Lomé. I translate the documents these files contain; I am not a lawyer or an immigration adviser.</li>
+      <li><strong>Which sources come first.</strong> The law, the government portal, the ministry or the embassy, before anything else. The link sits beside the statement it supports. When no official page can be found, I may cite a press article or a specialist website: follow the link to see which it is, and confirm the point with the authority before you act on it.</li>
+      <li><strong>How often they are checked.</strong> The visa guide and the guide for foreigners in Togo are reviewed every quarter and whenever a major rule changes; the apostille guide, whenever Togo moves forward on the Convention. The others are corrected when a source changes or a reader reports an error.</li>
+      <li><strong>What the date means.</strong> The date at the top of each guide is the day its text last changed. The English and French versions are updated together.</li>
+      <li><strong>How to report an error.</strong> Tell me which guide and which sentence, with the official page if you have it. The button below opens an email with the questions ready.</li>
+      <li><strong>How corrections are made.</strong> I check your message against the source. If the guide is wrong, I correct both versions and the date at the top changes.</li>
+    </ul>
+    <a class="btn-secondary" href="mailto:contact@azaeliloki.com?subject=Error%20in%20a%20guide&amp;body=Hello%20Aza%C3%ABl%2C%0D%0A%0D%0AI%20found%20an%20error%20in%20a%20guide.%0D%0A%0D%0AGuide%20(title%20or%20link)%3A%0D%0ASentence%3A%0D%0AWhat%20it%20should%20say%3A%0D%0AOfficial%20source%2C%20if%20you%20have%20it%3A">Report an error</a>
+  </div>
+</section>
+</main>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        <p class="af__lead-eyebrow">Free quote within 2 working hours</p>
+        
+        <h2 class="af__lead-title">Tell me what you need</h2>
+        
+        <p class="af__lead-sub">Mon–Fri 8:00–20:00 · Sat 8:00–18:00 (GMT+0)</p>
+        
+      </div>
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Request a Free Quote</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Book a Discovery Call</a>
+      </div>
+      
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        <p class="af__tag">Sworn translator · French–English · Lomé, Togo</p>
+        
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Sworn · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      <nav class="af__col" aria-label="Services">
+        <h3 class="af__h">Services</h3>
+        <ul class="af__links">
+          <li><a href="/law-firms/">Law Firms</a></li>
+          <li><a href="/business/#svc-general">General Translation</a></li>
+          <li><a href="/interpretation/">Interpreting</a></li>
+          <li><a href="/transcription/">Transcription</a></li>
+          <li><a href="/content-translation/">Web Content &amp; SEO</a></li>
+          <li><a href="/west-africa/">West Africa</a></li>
+          <li><a href="/certified-translation/">Certified Translation</a></li>
+          <li><a href="/guides/visa-documents/">Visa Documents</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/business/#svc-training">Corporate Training</a></li>
+          <li><a href="/icao-english/">ICAO Level 4 (Aviation)</a></li>
+          <li><a href="/courses/#course-pricing-hub">Language Courses</a></li>
+          <li><a href="/tutoring/">Academic Tutoring</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Information">
+        <h3 class="af__h">Information</h3>
+        <ul class="af__links">
+          <li><a href="/about/">About</a></li>
+          <li><a href="/reviews/">Client Reviews</a></li>
+          <li><a href="/faq/">FAQ</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="/terms/">Terms of Service</a></li>
+          <li><a href="/privacy.html">Privacy Policy</a></li>
+          <li><a href="/sitemap/">Site Map</a></li>
+          <li><a href="/#funnel-paths">All Services</a></li>
+        </ul>
+      </nav>
+      
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    <p class="af__legal">© 2026 Azaël Iloki · Sworn translator</p>
+    
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · West Africa</span></span>
+    <div class="af__lang" role="group" aria-label="Language">
+      <a href="/guides/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/guides/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+    
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=dad0eb8a" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script.js?v=c527d9a2" defer></script>
+<script src="/assets/js/guides-hub.js?v=2bcbb8bf" defer></script>
+</body>
+</html>

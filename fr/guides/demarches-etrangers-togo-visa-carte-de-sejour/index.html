@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<script>document.documentElement.classList.add('js')</script>
+<script>(function () { var KEY = 'azael_lang_pref'; var FR_SLUG_FROM_EN = { 'certified-translation': 'traduction-certifiee', 'west-africa': 'afrique-de-louest', 'tutoring': 'soutien-scolaire', 'reviews': 'avis-clients', 'guides/visa-documents': 'guides/documents-visa', 'guides/visa-immigration-guide-togo': 'guides/guide-visa-immigration-togo', 'guides/togo-visa-residence-card-foreigners': 'guides/demarches-etrangers-togo-visa-carte-de-sejour', 'guides/translation-vs-equivalence': 'guides/traduction-equivalence-diplome', 'content-translation': 'contenu-web', 'law-firms': 'cabinets-juridiques', 'icao-english': 'anglais-aeronautique', 'interpretation': 'interpretation', 'terms': 'conditions', 'pricing': 'tarifs', 'sitemap': 'plan-du-site', 'contact': 'contact', 'courses': 'cours', 'about': 'a-propos', 'assess-my-needs': 'evaluer-mes-besoins' }; function isFrPath(path) { return /(?:^|\/)fr(?:\/|$)/.test(path); } function isEnHome(path) { if (isFrPath(path)) return false; var p = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); if (p === '/' || p === '') return true; if (/\/(live|deploy-ready)\/?$/i.test(p)) return true; return false; } function suffix() { return location.search + location.hash; } function getPref() { try { return localStorage.getItem(KEY); } catch (e) { return null; } } function detectBrowserLang() { var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']; for (var i = 0; i < list.length; i++) { var tag = String(list[i]).toLowerCase(); if (tag.indexOf('fr') === 0) return 'fr'; if (tag.indexOf('en') === 0) return 'en'; } return 'en'; } function enSlugFromFr(frSlug) { for (var en in FR_SLUG_FROM_EN) { if (FR_SLUG_FROM_EN[en] === frSlug) return en; } return frSlug; } function translateSlug(slug, targetLang, sourceIsFr) { if (targetLang === 'fr') { if (!sourceIsFr && FR_SLUG_FROM_EN[slug]) return FR_SLUG_FROM_EN[slug]; return slug; } if (sourceIsFr) return enSlugFromFr(slug); return slug; } function parseLocalePath(path) { var normalized = path.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var onFr = isFrPath(normalized); var slug = normalized.replace(/^\/fr\//, '/').replace(/^\/fr$/, '/').replace(/^\//, '').replace(/\/$/, ''); return { onFr: onFr, slug: slug }; } function liveSegments(path) { var segments = path.replace(/\\/g, '/').split('/').filter(Boolean); var liveIdx = -1; for (var i = 0; i < segments.length; i++) { var seg = segments[i].toLowerCase(); if (seg === 'live' || seg === 'deploy-ready') { liveIdx = i; break; } } if (liveIdx < 0) return null; var afterLive = segments.slice(liveIdx + 1); if (afterLive.length && /^index\.html?$/i.test(afterLive[afterLive.length - 1])) { afterLive.pop(); } return { segments: segments, liveIdx: liveIdx, afterLive: afterLive }; } function formatLocalePath(slug, lang) { if (lang === 'fr') { if (!slug) return '/fr/'; return '/fr/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } if (!slug) return '/'; return '/' + slug + (slug.indexOf('.html') >= 0 ? '' : '/'); } function httpLocaleHref(lang) { var path = location.pathname.replace(/\\/g, '/').replace(/\/index\.html$/i, '/'); var info = liveSegments(path); if (info) { var after = info.afterLive.slice(); var onFr = after[0] === 'fr'; if (onFr) after.shift(); var slug = after.join('/'); var newSlug = translateSlug(slug, lang, onFr); var targetSegs = lang === 'fr' ? ['fr'].concat(newSlug ? newSlug.split('/') : []) : (newSlug ? newSlug.split('/') : []); var base = info.segments.slice(0, info.liveIdx + 1); return '/' + base.concat(targetSegs).join('/') + suffix(); } var parsed = parseLocalePath(path); if ((lang === 'fr' && parsed.onFr) || (lang === 'en' && !parsed.onFr)) { return path + suffix(); } var mappedSlug = translateSlug(parsed.slug, lang, parsed.onFr); return formatLocalePath(mappedSlug, lang) + suffix(); } function navigate(lang) { if (location.protocol === 'file:') return; location.replace(httpLocaleHref(lang)); } var path = location.pathname.replace(/\\/g, '/'); if (/404\.html$/i.test(path)) return; var onFr = isFrPath(path); var pref = getPref(); if (!pref && !onFr && isEnHome(path)) { var sameSite = false; try { sameSite = !!document.referrer && new URL(document.referrer).host === location.host; } catch (e) {} if (!sameSite && detectBrowserLang() === 'fr') { navigate('fr'); } return; } if (!pref) return; if (parseLocalePath(path).slug !== '') return; if (pref === 'fr' && !onFr) { navigate('fr'); return; } if (pref === 'en' && onFr) { navigate('en'); } })();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="text-scale" content="scale">
+<title>Démarches au Togo pour étrangers 2026&nbsp;: visa et séjour</title>
+<meta name="description" content="Visa, carte de séjour, autorisation de travail, NIF, CNSS, permis, mariage&nbsp;: toutes les démarches des étrangers au Togo, avec coûts et délais.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<link rel="alternate" hreflang="en" href="https://azaeliloki.com/guides/togo-visa-residence-card-foreigners/">
+<link rel="alternate" hreflang="fr" href="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<link rel="alternate" hreflang="x-default" href="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<meta property="og:title" content="Démarches au Togo pour étrangers 2026&nbsp;: visa et séjour">
+<meta property="og:description" content="Visa, carte de séjour, autorisation de travail, NIF, CNSS, permis, mariage&nbsp;: toutes les démarches des étrangers au Togo, avec coûts et délais.">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Azaël Iloki — Services linguistiques">
+<meta property="og:url" content="https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/">
+<meta property="og:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Azaël Iloki — Traducteur assermenté — Traduction certifiée français–anglais · Lomé">
+<meta property="og:image:type" content="image/jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Démarches au Togo pour étrangers 2026&nbsp;: visa et séjour">
+<meta name="twitter:description" content="Visa, carte de séjour, autorisation de travail, NIF, CNSS, permis, mariage&nbsp;: toutes les démarches des étrangers au Togo, avec coûts et délais.">
+<meta name="twitter:image" content="https://azaeliloki.com/assets/og/og-default.jpg">
+<link rel="dns-prefetch" href="https://wa.me">
+<link rel="dns-prefetch" href="https://calendly.com">
+<link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style id="critical-css">/* critical ATB */@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:400 500;src:local('Georgia');size-adjust:88%}@font-face{font-family:'Cormorant Fallback';font-style:normal;font-weight:600 700;src:local('Georgia Bold'),local('Georgia-Bold');size-adjust:76.7%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:400 500;src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');size-adjust:81.8%}@font-face{font-family:'Cormorant Fallback Noto';font-style:normal;font-weight:600 700;src:local('Noto Serif Bold'),local('NotoSerif-Bold');size-adjust:77.8%}:root{--navy:#122C4D;--navy-dark:#0E233F;--gold:#C9A658;--gold-on-dark:#F2DC8A;--white:#FFFFFF;--cream:#EDEEE8;--muted-on-dark:#CBD6E4;--font-body:'Outfit',system-ui,sans-serif;--font-serif:'Cormorant Garamond','Cormorant Fallback','Cormorant Fallback Noto',Georgia,serif}*{box-sizing:border-box}html[lang=en] [data-fr],html[lang=fr] [data-en]{display:none!important}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body);font-size:.9375rem;line-height:1.6;color:var(--navy);background:var(--cream)}.skip-link{position:absolute;left:-9999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:9999;background:var(--white);padding:8px 12px}.ah{position:sticky;top:0;z-index:100;background:rgba(18,44,77,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,168,76,.25)}.ah__inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);display:flex;align-items:center;gap:clamp(10px,2vw,24px);justify-content:space-between}.ah__logo{height:clamp(34px,6vw,52px);width:auto;display:block}.ah__nav{display:flex}@media(min-width:80em){.ah__nav{display:block}}.ah__util{background:var(--navy-dark)}.ah__util-inner{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px);height:34px;display:flex;align-items:center;justify-content:space-between}.ah__util-links{display:flex;align-items:center;flex:none}.ah__inner{height:74px}.ah__links{display:flex;align-items:center;gap:30px;list-style:none;margin:0;padding:0}.ah__links li{display:flex}.ah__drop-wrap{position:relative}@media(min-width:80em){.ah__drop-menu{position:absolute;top:100%;left:0;opacity:0;visibility:hidden;pointer-events:none}}.ah__actions{display:flex;align-items:center}@media(max-width:79.9375em){.ah__nav{display:none}.ah__burger{display:block}.ah__inner{height:62px}.ah__item--dropdown .ah__drop-menu{display:none}}@media(max-width:47.9375em){.ah__util-note{display:none}.ah__util-inner{height:32px;justify-content:center}}.ah__burger{display:none;flex-direction:column;gap:5px;background:none;border:0;padding:0;cursor:pointer}.ah__burger span{display:block;width:22px;height:1.5px;background:var(--gold)}.hero{background:linear-gradient(160deg,var(--navy-dark),var(--navy));color:var(--white);padding:clamp(120px,15vw,160px) 20px clamp(60px,8vw,100px)}.hero-inner{margin:0 auto;width:100%;padding-inline:calc(max(50% - 570px,0px) + clamp(0px,calc(4vw - 20px),20px))}@media(min-width:75em){.hero-inner{display:grid;grid-template-columns:1fr;gap:40px;align-items:center}}@media(min-width:56.25em){.hero-inner{grid-template-columns:1fr auto;gap:60px}}.hero-eyebrow{display:flex;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-on-dark);border:0;padding:0;border-radius:0;margin-bottom:1.25rem}.hero-title{font-family:var(--font-serif);font-size:clamp(2.375rem,5.5vw,4.5rem);font-weight:700;line-height:1.1;margin:0 0 8px;color:var(--white)}.util-hero .hero-title{font-size:clamp(1.875rem,4vw,3rem);line-height:1.15;margin:0 0 12px}.hero-lead{margin:0 0 10px;color:var(--muted-on-dark)}.hero-sub{margin:1.25rem 0 36px;color:var(--muted-on-dark)}.hero-btns{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:18px}.btn-primary,.btn-ghost{display:inline-flex;align-items:center;justify-content:center;padding:14px 1.5rem;border-radius:8px;text-decoration:none;font-weight:600}.btn-primary{background:var(--gold);color:var(--navy)}.btn-ghost{border:1px solid rgba(255,255,255,.35);color:var(--white)}.hero-portrait-img{width:100%;max-width:420px;height:auto;aspect-ratio:1;object-fit:cover;border-radius:2px;display:block}@media(max-width:79.9375em){body:has(header.ah#navbar) .hero{padding-top:24px}}#home.hero-split .hero-content{display:flex;flex-direction:column;align-items:flex-start}#home.hero-split .hero-speed-badge{order:10;margin:14px 0 0}#home.hero-split .hero-audience-note{order:11}@media(min-width:48em){#home.hero-split .hero-eyebrow{align-self:stretch}}@media(min-width:80em){body:has(header.ah#navbar) #home.hero-split{padding-top:72px}}@media(max-width:47.9375em){body:has(header.ah#navbar) #home.hero-split{padding-top:16px}#home.hero-split .hero-eyebrow{margin-bottom:10px;letter-spacing:.1em}#home.hero-split .hero-sub{margin:10px 0 14px}#home.hero-split .hero-btns{margin-top:12px;gap:10px}#home.hero-split .hero-btns .btn-primary,#home.hero-split .hero-btns .btn-ghost{padding-top:12px;padding-bottom:12px}}</style>
+<link rel="stylesheet" href="/assets/css/style.css?v=18418e14">
+<link rel="icon" type="image/png" href="/assets/images/logo-72-2.png">
+<script src="/assets/js/analytics-deferred.js?v=798fffbe" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/#article",
+      "headline": "Venir au Togo : visas, séjour et démarches administratives pour les étrangers",
+      "description": "Visa, carte de séjour, autorisation de travail, NIF, CNSS, permis, mariage : toutes les démarches des étrangers au Togo, avec coûts et délais.",
+      "inLanguage": "fr",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-22",
+      "author": {
+        "@type": "Person",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/about/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Azaël Iloki",
+        "url": "https://azaeliloki.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://azaeliloki.com/assets/images/logo-220-2.png"
+        }
+      },
+      "image": [
+        "https://azaeliloki.com/assets/og/og-default.jpg"
+      ],
+      "mainEntityOfPage": "https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://azaeliloki.com/fr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guides",
+          "item": "https://azaeliloki.com/fr/guides/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Venir au Togo : visas, séjour et démarches administratives pour les étrangers",
+          "item": "https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://azaeliloki.com/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/#faq",
+      "inLanguage": "fr",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Faut-il un visa pour aller au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cela dépend de votre passeport. Les ressortissants de tous les pays africains peuvent séjourner 30 jours sans visa, et ceux de la CEDEAO circulent librement selon les règles communautaires. Toutes les autres nationalités demandent un visa électronique sur voyage.gouv.tg avant le départ. Chaque voyageur remplit aussi une déclaration de voyage et présente un carnet fièvre jaune."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte le visa électronique togolais ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les frais officiels sont de 25 000 FCFA pour 15 jours avec une entrée, 35 000 FCFA pour 15 jours avec entrées multiples, 45 000 FCFA pour 16 à 30 jours et 65 000 FCFA pour 31 à 90 jours. Payez uniquement sur voyage.gouv.tg : les sites commerciaux facturent jusqu’à six fois plus."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel est le délai du visa électronique togolais ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selon le guide officiel du gouvernement, le visa est traité en 5 jours ouvrés au plus : déposez la demande au moins 6 jours ouvrés avant l’arrivée. Le paiement se fait par carte bancaire ou mobile money (Flooz ou Mixx), et le visa imprimé se présente à la frontière avec le passeport."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les Africains ont-ils besoin d’un visa pour le Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Depuis le 18 mai 2026, tout titulaire d’un passeport africain peut entrer au Togo sans visa pour 30 jours au plus, par voie aérienne, terrestre ou maritime. Il doit tout de même remplir la déclaration de voyage sur voyage.gouv.tg au moins 24 heures avant l’arrivée et présenter un carnet fièvre jaune."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le vaccin contre la fièvre jaune est-il obligatoire pour le Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Chaque voyageur doit présenter le carnet international de l’OMS avec une vaccination valide contre la fièvre jaune, et l’entrée peut être refusée sans lui. Une dose est valable à vie. La prévention du paludisme est aussi vivement recommandée : consultez un médecin avant le départ."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment obtenir une carte de séjour au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Faites la demande en ligne sur service-public.gouv.tg, payez par mobile money ou carte, puis déposez le formulaire imprimé et les originaux à la DGDN à Lomé, les lundi, mercredi ou vendredi. Il faut notamment le passeport, une photo, un casier judiciaire, une attestation de non-condamnation, un certificat médical et une preuve de ressources. Comptez 30 à 45 jours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte la carte de séjour au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Selon le portail officiel service-public.gouv.tg, la carte étudiant coûte 100 000 FCFA pour un an ou 250 000 FCFA pour trois ans. Pour les autres étrangers, la carte temporaire d’un an coûte 200 000 FCFA, la carte ordinaire de trois ans 500 000 FCFA et la carte privilégiée de cinq ans 800 000 FCFA."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où obtenir une attestation de non-condamnation au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un étranger résidant au Togo demande en ligne, sur service-public.gouv.tg, l’attestation de non-condamnation que délivre la Cour d’appel de Lomé. Elle coûte 500 FCFA et demande 2 jours ouvrés. Les Togolais, eux, obtiennent un extrait de casier judiciaire. L’attestation est exigée pour la carte de séjour, souvent par les employeurs et pour certains actes fiscaux, et n’est en général acceptée que pendant trois mois."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on conduire au Togo avec un permis étranger ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, pendant 18 mois à compter de la dernière entrée, si le permis est reconnu et encore valide ; un permis international facilite les contrôles. Au-delà, il faut un permis togolais. Seuls les permis de pays francophones se convertissent, à la DTRF d’Agoè ; les autres titulaires passent l’examen togolais."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment obtenir un NIF au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le numéro d’identification fiscale se crée gratuitement en ligne sur nif.otr.tg, la plateforme de l’Office togolais des recettes. Il est nécessaire pour percevoir des revenus, ouvrir certains comptes, importer un véhicule ou créer une entreprise. Le CFE l’attribue aussi automatiquement lors de la création d’une entreprise."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un étranger peut-il travailler au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, avec une autorisation de travail. L’employeur la demande au ministère chargé du travail, le contrat est visé par l’administration du travail, puis le travailleur obtient un visa d’immigration et une carte de séjour. Un étranger indépendant travaille sous l’immatriculation de son entreprise et doit aussi avoir une carte de séjour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Un étranger peut-il se marier au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, à la mairie, devant l’officier d’état civil. L’époux étranger fournit en général un passeport, un acte de naissance de moins de six mois, une preuve de célibat, un certificat de capacité à mariage de son ambassade et des traductions assermentées. Faites ensuite transcrire le mariage dans votre pays."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les documents étrangers doivent-ils être traduits au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En général, oui. L’administration togolaise travaille en français, et la plupart des services demandent une traduction par un traducteur assermenté près la Cour d’appel de Lomé, déposée avec une copie de l’original. Beaucoup demandent aussi la légalisation de l’original par l’ambassade du Togo. C’est le service destinataire qui décide : demandez-lui d’abord sa liste."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le Togo applique-t-il l’apostille ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pas encore. Le Parlement a voté la loi d’adhésion en août 2026, mais le Togo n’avait pas déposé son adhésion en décembre 2026. La Convention entre en vigueur environ huit mois après ce dépôt. D’ici là, les documents étrangers doivent toujours être légalisés par l’ambassade ou le consulat du Togo dans le pays qui les a délivrés."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment demander l’asile au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Présentez-vous à la Coordination nationale d’assistance aux réfugiés (CNAR) à Lomé, ou demandez protection à un poste frontière, qui doit transmettre votre demande à la CNAR dans les 15 jours. La procédure est gratuite. Vous pouvez rester au Togo pendant que la Commission nationale pour les réfugiés examine votre demande."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Existe-t-il une assurance maladie pour les étrangers au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, par l’assurance maladie universelle (AMU). Les étrangers salariés du secteur privé formel sont couverts par la CNSS dès que leur employeur les immatricule, et les indépendants peuvent adhérer au régime de la CNSS. Les autres, comme les retraités et les étudiants, souscrivent une assurance privée couvrant l’hospitalisation et l’évacuation sanitaire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelles écoles internationales trouve-t-on à Lomé ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les principales sont le Lycée français de Lomé (programme français, réseau AEFE), la British School of Lomé (programme anglais et Baccalauréat international) et l’American International School of Lomé (programme américain). Plusieurs écoles bilingues proposent aussi des programmes IB. Inscrivez l’enfant tôt, avec ses bulletins et son acte de naissance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels sont les numéros d’urgence au Togo ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Composez le 117 pour la police, le 118 pour les pompiers et le 8200 pour une ambulance. Enregistrez ces numéros avant d’en avoir besoin, avec ceux de votre clinique et de votre ambassade, et gardez toujours sur vous une copie de votre passeport et de votre carte de séjour."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/assets/*"}},{"not":{"href_matches":"/*.pdf"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body class="lang-fr page-guide-visa page-guides">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<header class="ah" id="navbar">
+  <div class="ah__util">
+    <div class="ah__util-inner">
+      
+      <span class="ah__util-note">Traducteur assermenté · Cour d’appel de Lomé</span>
+      <span class="ah__util-links">
+        <a class="ah__util-a" href="tel:+22879716258"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="ah__util-a ah__util-a--mail" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>contact@azaeliloki.com</a>
+      </span>
+      <div class="ah__lang" role="group" aria-label="Language" data-en-label="Language" data-fr-label="Langue">
+        <a href="/guides/togo-visa-residence-card-foreigners/" data-lang="en" hreflang="en" lang="en" aria-label="English">EN</a>
+        <i aria-hidden="true">·</i>
+        <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/" data-lang="fr" hreflang="fr" lang="fr" aria-label="Français">FR</a>
+      </div>
+    </div>
+  </div>
+  <div class="ah__inner">
+    
+    <a class="ah__brand" href="/fr/" aria-label="Azaël Iloki — accueil">
+      <picture><source type="image/webp" srcset="/assets/images/logo-nav-3.webp 1x, /assets/images/logo-nav-3@2x.webp 2x"><img src="/assets/images/logo-nav.png" srcset="/assets/images/logo-nav.png 1x, /assets/images/logo-nav@2x.png 2x" alt="Azaël Iloki" class="ah__logo" width="256" height="64" decoding="async"></picture>
+    </a>
+    <nav class="ah__nav" id="primary-menu" aria-label="Main navigation" data-en-label="Main navigation" data-fr-label="Navigation principale">
+      <ul class="ah__links">
+        
+        <li><a href="/fr/cabinets-juridiques/" data-nav="lawfirms">Cabinets juridiques</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/" class="ah__drop-label" data-nav="business">Entreprises et ONG</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-business-fr" id="ah-drop-btn-business-fr">
+              <span class="visually-hidden">Afficher les services aux entreprises et ONG</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-business-fr">
+              <li class="ah__burger-only"><a href="/fr/business/">Vue d’ensemble</a></li>
+              <li><a href="/fr/business/#svc-general">Contrats, rapports et audits</a></li>
+              <li><a href="/fr/interpretation/">Interprétation</a></li>
+              <li><a href="/fr/transcription/">Transcription</a></li>
+              <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/afrique-de-louest/" data-nav="westafrica">Afrique de l’Ouest</a></li>
+        
+        <li><a href="/fr/traduction-certifiee/" data-nav="certified">Documents certifiés</a></li>
+        
+        <li><a href="/fr/guides/" data-nav="guides" class="active" aria-current="true">Guides</a></li>
+        
+        <li class="ah__item ah__item--dropdown">
+          <div class="ah__drop-wrap">
+            <a href="/fr/business/#svc-training" class="ah__drop-label" data-nav="training">Formation</a>
+            <button type="button" class="ah__drop-trigger" aria-expanded="false" aria-controls="ah-drop-training-fr" id="ah-drop-btn-training-fr">
+              <span class="visually-hidden">Afficher les formations</span>
+              <svg class="ah__drop-chevron" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <ul class="ah__drop-menu" id="ah-drop-training-fr">
+              <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+              <li><a href="/fr/business/#svc-retainer">Coaching pour cadres</a></li>
+              <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+              <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+              <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+            </ul>
+          </div>
+        </li>
+        
+        <li><a href="/fr/tarifs/" data-nav="pricing">Tarifs</a></li>
+        
+        <li><a href="/fr/a-propos/" data-nav="about">À propos</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/contact/">Contact</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/avis-clients/">Avis clients</a></li>
+        
+        <li class="ah__m-only"><a href="/fr/faq/">FAQ</a></li>
+      </ul>
+    </nav>
+    
+    <a class="ah__cta" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis.%0A%0AService%C2%A0%3A%0ADocument%20ou%20besoin%C2%A0%3A%0APour%20quand%C2%A0%3A" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg><span class="ah__cta-full">Demander un devis</span><span class="ah__cta-short">Devis</span></a>
+    <noscript><a class="ah__menu-link" href="#primary-menu">Menu</a></noscript>
+    <button type="button" class="ah__burger" id="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<main id="main"><nav class="page-breadcrumb" aria-label="Fil d’Ariane">
+  <ol class="page-breadcrumb__list">
+    <li><a href="/fr/">Accueil</a></li>
+    <li><a href="/fr/guides/">Guides</a></li>
+    <li aria-current="page">Venir au Togo&nbsp;: visas, séjour et démarches administratives pour les étrangers</li>
+  </ol>
+</nav>
+
+<section class="guide-hero gd-hero" aria-labelledby="guide-hero-heading">
+  <div class="section-inner">
+    <span class="eyebrow">Guide</span>
+    <h1 class="guide-hero__title" id="guide-hero-heading">Venir au Togo&nbsp;: visas, séjour et démarches administratives pour les étrangers</h1>
+  </div>
+</section>
+
+<article class="guide-content content-wrap gd-article" lang="fr">
+<nav class="gd-which" aria-labelledby="gd-which-title">
+  <p class="gd-toc__title" id="gd-which-title">Quel guide vous concerne&nbsp;?</p>
+  <ul>
+    <li><span>Vous vivez au Togo et souhaitez voyager, étudier, travailler ou vous installer à l’étranger.</span> <a href="/fr/guides/guide-visa-immigration-togo/">Guide visa et immigration</a></li>
+    <li><span>Vous savez quel visa demander et cherchez la liste des pièces.</span> <a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+    <li><span>On vous demande «&nbsp;l’équivalence&nbsp;» de votre diplôme.</span> <a href="/fr/guides/traduction-equivalence-diplome/">Traduction ou équivalence</a></li>
+    <li><span>On vous demande un document légalisé ou une apostille.</span> <a href="/fr/guides/apostille-legalisation-togo/">Apostille et légalisation</a></li>
+    <li class="is-here"><span>Vous êtes de nationalité étrangère et venez au Togo, ou vous y vivez déjà.</span> <strong>Vous êtes ici</strong></li>
+  </ul>
+</nav>
+<aside class="gd-trust" aria-label="À propos des informations de ce guide">
+  <dl class="gd-trust__dates">
+    <div><dt>Dernière mise à jour</dt><dd><time datetime="2026-12-22">22 décembre 2026</time></dd></div>
+    <div><dt>Temps de lecture</dt><dd>environ 2 min par section, 35 min en entier</dd></div>
+  </dl>
+  <p><strong>Règles concernées&nbsp;:</strong> Les règles du Togo pour les ressortissants étrangers. Chaque démarche nomme le service qui décide, par exemple la DGDN pour la carte de séjour ou l’OTR pour les impôts.</p>
+  <p>Ceci est une information générale, pas un conseil juridique. Les règles et les frais changent&nbsp;: confirmez-les auprès de l’autorité officielle avant de payer ou de déposer.</p>
+  <p class="gd-trust__links"><a href="/fr/guides/#method">Comment ces guides sont vérifiés</a> <a href="mailto:contact@azaeliloki.com?subject=Erreur%20dans%20un%20guide&amp;body=Bonjour%20Aza%C3%ABl%2C%0D%0A%0D%0AJ%E2%80%99ai%20relev%C3%A9%20une%20erreur%20dans%20un%20guide.%0D%0A%0D%0AGuide%20(titre%20ou%20lien)%C2%A0%3A%0D%0APhrase%C2%A0%3A%0D%0ACe%20qu%E2%80%99il%20faudrait%20lire%C2%A0%3A%0D%0ASource%20officielle%2C%20si%20vous%20l%E2%80%99avez%C2%A0%3A">Signaler une erreur</a></p>
+</aside>
+
+<nav class="gd-toc" aria-labelledby="gd-toc-title">
+  <p class="gd-toc__title" id="gd-toc-title">Sommaire</p>
+  <ol>
+    <li><a href="#points-cles-pour-2026">Points clés pour 2026</a></li>
+    <li><a href="#en-bref-entrer-au-togo">En bref&nbsp;: entrer au Togo</a></li>
+    <li><a href="#visas-et-frais">Visas et frais</a></li>
+    <li><a href="#sante-et-conditions-d-entree">Santé et conditions d’entrée</a></li>
+    <li><a href="#arriver-au-togo">Arriver au Togo</a></li>
+    <li><a href="#demarches-administratives-des-etrangers-au-togo">Démarches administratives des étrangers au Togo</a></li>
+    <li><a href="#investir-etudier-et-rejoindre-sa-famille">Investir, étudier et rejoindre sa famille</a></li>
+    <li><a href="#se-marier-au-togo-quand-on-est-etranger">Se marier au Togo quand on est étranger</a></li>
+    <li><a href="#divorce-naissance-et-deces-d-etrangers">Divorce, naissance et décès d’étrangers</a></li>
+    <li><a href="#travailler-au-togo">Travailler au Togo</a></li>
+    <li><a href="#utiliser-des-documents-etrangers-au-togo">Utiliser des documents étrangers au Togo</a></li>
+    <li><a href="#demander-l-asile-au-togo">Demander l’asile au Togo</a></li>
+    <li><a href="#sante-et-assurance-maladie">Santé et assurance maladie</a></li>
+    <li><a href="#scolariser-ses-enfants">Scolariser ses enfants</a></li>
+    <li><a href="#demenager-ses-biens-et-ses-animaux">Déménager ses biens et ses animaux</a></li>
+    <li><a href="#professions-reglementees">Professions réglementées</a></li>
+    <li><a href="#impots-quand-devient-on-contribuable-togolais">Impôts&nbsp;: quand devient-on contribuable togolais&nbsp;?</a></li>
+    <li><a href="#formalites-du-quotidien">Formalités du quotidien</a></li>
+    <li><a href="#numeros-d-urgence-et-ambassades">Numéros d’urgence et ambassades</a></li>
+    <li><a href="#conseils-pratiques-et-signaux-d-alerte">Conseils pratiques et signaux d’alerte</a></li>
+    <li><a href="#listes-de-pieces">Listes de pièces</a></li>
+    <li><a href="#a-propos-de-ce-guide">À propos de ce guide</a></li>
+    <li><a href="#questions-frequentes">Questions fréquentes</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<h2 class="gd-h2" id="points-cles-pour-2026">Points clés pour 2026</h2>
+
+<p>L’essentiel, vérifié en décembre 2026. Chaque point est détaillé, avec ses sources, plus bas.</p>
+
+<ul>
+  <li><strong>Les ressortissants africains</strong> entrent au Togo sans visa pour un séjour de 30 jours au plus depuis le 18 mai 2026. Ils remplissent une déclaration de voyage gratuite sur voyage.gouv.tg au moins 24 heures avant l’arrivée.</li>
+  <li><strong>Tous les autres voyageurs ont besoin d’un visa électronique</strong> sur voyage.gouv.tg, délivré en 5 jours ouvrés au plus. Les frais vont de 25&nbsp;000&nbsp;FCFA (15 jours, entrée unique) à 65&nbsp;000&nbsp;FCFA (31 à 90 jours).</li>
+  <li><strong>Le certificat de vaccination contre la fièvre jaune est obligatoire</strong> pour entrer au Togo.</li>
+  <li><strong>S’installer au Togo</strong> exige une carte de séjour de la Direction générale de la documentation nationale (DGDN)&nbsp;: de 100&nbsp;000&nbsp;FCFA (carte étudiant d’un an) à 800&nbsp;000&nbsp;FCFA (carte de cinq ans), délivrée en 30 à 45 jours.</li>
+  <li><strong>Les autres démarches courantes</strong> (attestation de non-condamnation, certificat de résidence, NIF, CNSS, création d’entreprise, permis de conduire) sont détaillées organisme par organisme dans la section «&nbsp;Démarches administratives&nbsp;».</li>
+  <li><strong>Travailler contre rémunération exige une autorisation de travail</strong> demandée par l’employeur et un contrat de travail visé par l’administration du travail.</li>
+  <li><strong>Seul le mariage civil</strong> célébré par un officier d’état civil togolais est valable au Togo.</li>
+  <li><strong>L’administration togolaise travaille en français.</strong> Elle demande en général que les documents étrangers soient traduits par un traducteur assermenté près la Cour d’appel de Lomé, et souvent légalisés. C’est le service destinataire qui décide. Le Togo a voté en août 2026 la loi d’adhésion à la Convention Apostille, mais n’a pas encore déposé son adhésion&nbsp;: la Convention n’est donc pas en vigueur.</li>
+  <li><strong>La demande d’asile</strong> se dépose gratuitement auprès de la Coordination nationale d’assistance aux réfugiés (CNAR) à Lomé ou à la frontière.</li>
+  <li><strong>Monnaie&nbsp;:</strong> le franc CFA d’Afrique de l’Ouest (XOF), à parité fixe de 655,957&nbsp;FCFA pour un euro.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="en-bref-entrer-au-togo">En bref&nbsp;: entrer au Togo</h2>
+
+<p>Les conditions d’entrée dépendent de votre nationalité. Depuis le 18 mai 2026, tout ressortissant africain muni d’un passeport valide peut entrer sans visa pour 30 jours au plus. Les autres voyageurs demandent un visa électronique en ligne avant le départ. Tous remplissent une déclaration de voyage en ligne et présentent un certificat de vaccination contre la fièvre jaune.</p>
+
+<p>Le Conseil des ministres <a href="https://www.republicoftogo.com/toutes-les-rubriques/politique/gouvernance-institutions-et-integration-africaine-au-coeur-du-conseil-des-ministres">a confirmé l’exemption</a> par décret le 26 mai 2026.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 1: En bref&nbsp;: entrer au Togo">
+<table>
+<thead><tr><th scope="col">Vous êtes</th><th scope="col">Visa</th><th scope="col">Avant le départ</th><th scope="col">À la frontière</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ressortissant d’un pays de la CEDEAO (Bénin, Cabo Verde, Côte d’Ivoire, Gambie, Ghana, Guinée, Guinée-Bissau, Liberia, Nigeria, Sénégal, Sierra Leone). Le Burkina Faso, le Mali et le Niger ont quitté la CEDEAO en 2025&nbsp;; leurs ressortissants relèvent de l’exemption africaine ci-dessous</th><td>Aucun, au titre de la libre circulation CEDEAO</td><td>Déclaration de voyage sur voyage.gouv.tg</td><td>Passeport ou document d’identité CEDEAO, carnet de vaccination fièvre jaune</td></tr>
+<tr><th scope="row">Ressortissant d’un autre pays africain</th><td><a href="https://voyage.gouv.tg/procedure-voyages">Aucun pour 30 jours au plus</a>, depuis le 18 mai 2026</td><td>Déclaration de voyage sur voyage.gouv.tg au moins 24 heures avant l’arrivée</td><td>Passeport national valide, fiche de voyage, carnet fièvre jaune</td></tr>
+<tr><th scope="row">Ressortissant de tout autre pays</th><td>Visa électronique obligatoire</td><td>Visa sur voyage.gouv.tg au moins 6 jours ouvrés avant l’arrivée, plus la déclaration de voyage</td><td>Passeport, visa imprimé, carnet fièvre jaune</td></tr>
+<tr><th scope="row">Séjour plus long que le visa ou l’exemption</th><td>Visa d’immigration, puis carte de séjour</td><td>Demander le bon type de visa avant le départ</td><td>Carte de séjour à la DGDN après l’arrivée</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Utilisez uniquement la plateforme officielle, <strong>voyage.gouv.tg</strong>. De nombreux sites commerciaux vendent le même visa deux à six fois plus cher.</p>
+
+<p>Ce guide est une information générale, vérifiée à la date indiquée. Les règles togolaises peuvent changer par décret avec effet immédiat&nbsp;: vérifiez sur voyage.gouv.tg, auprès de la DGDN ou d’une ambassade du Togo avant de partir.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="visas-et-frais">Visas et frais</h2>
+
+<p>Le Togo délivre ses visas en ligne sur la plateforme Togo Voyage. Le paiement se fait par carte bancaire ou mobile money (Flooz ou Mixx, anciennement TMoney). Selon <a href="https://voyage.gouv.tg/a-propos">la plateforme officielle</a>, le traitement prend 5 jours ouvrés au plus&nbsp;: déposez votre demande au moins 6 jours ouvrés avant l’arrivée. <a href="https://voyage.gouv.tg/faq">Les visas à l’arrivée et les visas express sont suspendus</a> jusqu’à nouvel ordre.</p>
+
+<h3 class="gd-h3" id="visa-touristique-et-d-affaires">Visa touristique et d’affaires</h3>
+
+<p>Pour le tourisme, les visites familiales, et les réunions, salons, séminaires ou conférences sur invitation. Il ne permet pas de travailler contre rémunération.</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 2: Visa touristique et d’affaires">
+<table>
+<thead><tr><th scope="col">Durée du séjour</th><th scope="col">Entrées</th><th scope="col">Frais officiels</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 à 15 jours</th><td>Unique</td><td>25&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">1 à 15 jours</th><td>Multiples</td><td>35&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">16 à 30 jours</th><td>Multiples</td><td>45&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">31 à 90 jours</th><td>Multiples</td><td>65&nbsp;000&nbsp;FCFA</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Source&nbsp;: <a href="https://voyage.gouv.tg/a-propos">Togo Voyage, la plateforme officielle des visas</a>.</p>
+
+<p><strong>Pièces généralement demandées&nbsp;:</strong> formulaire en ligne, scan du passeport, photo récente, billet retour ou de continuation, réservation d’hôtel ou certificat d’hébergement, et lettre d’invitation pour un voyage d’affaires.</p>
+
+<h3 class="gd-h3" id="visa-d-immigration">Visa d’immigration</h3>
+
+<p>Pour les personnes qui vont vivre au Togo&nbsp;: salariés, investisseurs, étudiants, conjoints et membres de famille. Il est délivré pour 31 à 90 jours, entrées multiples, à <a href="https://voyage.gouv.tg/a-propos">65&nbsp;000&nbsp;FCFA</a>, renouvelable une fois. Une fois au Togo, le titulaire demande une carte de séjour à la DGDN ou sur service-public.gouv.tg (voir «&nbsp;Démarches administratives&nbsp;» plus bas).</p>
+
+<p><strong>Pièces communes à tous les demandeurs&nbsp;:</strong> le formulaire en ligne, les trois premières pages du passeport, une photo récente et, si vous arrivez par avion, la réservation du vol.</p>
+
+<p><strong>Pièces selon le motif&nbsp;:</strong></p>
+
+<ul>
+  <li><strong>Études ou stage&nbsp;:</strong> certificat d’inscription d’un établissement agréé au Togo, ou attestation de stage d’une entreprise ou association enregistrée au Togo.</li>
+  <li><strong>Regroupement familial&nbsp;:</strong> lettre d’invitation et copie du titre de séjour du parent s’il est étranger.</li>
+  <li><strong>Motif professionnel&nbsp;:</strong> autorisation d’entrée délivrée par le ministère de la Sécurité.</li>
+</ul>
+
+<p>Source&nbsp;: <a href="https://voyage.gouv.tg/a-propos">Togo Voyage, types de visas</a>.</p>
+
+<h3 class="gd-h3" id="transit">Transit</h3>
+
+<p>Vérifiez auprès de votre compagnie aérienne si un visa est nécessaire pour une correspondance à Lomé. Les voyageurs qui sortent de l’aéroport ont besoin d’un visa ou d’une exemption.</p>
+
+<h3 class="gd-h3" id="prolonger-un-sejour">Prolonger un séjour</h3>
+
+<p>Demandez la prolongation à la DGDN à Lomé avant l’expiration du visa. Un dépassement peut entraîner une amende et des difficultés au départ.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="sante-et-conditions-d-entree">Santé et conditions d’entrée</h2>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Tableau 3: Santé et conditions d’entrée">
+<table>
+<thead><tr><th scope="col">Exigence</th><th scope="col">Détail</th></tr></thead>
+<tbody>
+<tr><th scope="row">Fièvre jaune</th><td>Le carnet international de l’OMS attestant une vaccination valide contre la fièvre jaune est exigé. <a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Togo.html">Sans lui, l’entrée peut être refusée</a>. Une dose est valable à vie</td></tr>
+<tr><th scope="row">Validité du passeport</th><td>Le gouvernement britannique recommande un passeport <a href="https://gov.uk/foreign-travel-advice/togo/entry-requirements">valide au moins 3 mois après la sortie du Togo</a>, et 6 mois à l’arrivée pour les résidents</td></tr>
+<tr><th scope="row">Pages vierges</th><td>2 pages vierges</td></tr>
+<tr><th scope="row">Déclaration de voyage</th><td>Une fiche en ligne à remplir avant l’arrivée et avant le départ</td></tr>
+<tr><th scope="row">Espèces</th><td>Les sommes d’environ <a href="https://travel.state.gov/content/travel/en/international-travel/International-Travel-Country-Information-Pages/Togo.html">10&nbsp;000 dollars ou plus</a> doivent être déclarées à l’entrée et à la sortie</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="gd-h3" id="conseils-sante">Conseils santé</h3>
+
+<ul>
+  <li>Le paludisme est présent dans tout le Togo. Demandez conseil à un médecin avant le départ pour un traitement préventif.</li>
+  <li>Emportez une copie des ordonnances pour les médicaments que vous transportez.</li>
+  <li>Souscrivez une assurance santé voyage couvrant l’évacuation sanitaire.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="arriver-au-togo">Arriver au Togo</h2>
+
+<h3 class="gd-h3" id="par-avion-aeroport-de-lome">Par avion&nbsp;: aéroport de Lomé</h3>
+
+<p>La plupart des voyageurs internationaux arrivent à l’aéroport international Gnassingbé Eyadéma de Lomé. Ayez à portée de main&nbsp;:</p>
+
+<ul>
+  <li>le passeport&nbsp;;</li>
+  <li>le visa imprimé, ou la preuve de l’exemption (passeport africain ou CEDEAO)&nbsp;;</li>
+  <li>la fiche de la déclaration de voyage en ligne&nbsp;;</li>
+  <li>le carnet de vaccination fièvre jaune&nbsp;;</li>
+  <li>l’adresse au Togo et le billet retour ou de continuation.</li>
+</ul>
+
+<h3 class="gd-h3" id="par-la-route">Par la route</h3>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 4: Par la route">
+<table>
+<thead><tr><th scope="col">Pays voisin</th><th scope="col">Principal poste</th><th scope="col">Remarques</th></tr></thead>
+<tbody>
+<tr><th scope="row">Ghana</th><td>Aflao / Lomé</td><td>Poste le plus fréquenté, à la sortie de Lomé</td></tr>
+<tr><th scope="row">Bénin</th><td>Hillacondji / Sanvee-Condji</td><td>Route côtière vers Cotonou</td></tr>
+<tr><th scope="row">Burkina Faso</th><td>Cinkassé</td><td>Extrême nord&nbsp;; voir la note de sécurité ci-dessous</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>L’exemption des ressortissants africains s’applique aux frontières terrestres, aériennes et maritimes. Avec un visa électronique, vérifiez avant de partir qu’il est bien accepté au poste terrestre que vous comptez emprunter.</p>
+
+<h3 class="gd-h3" id="securite-dans-le-nord">Sécurité dans le nord</h3>
+
+<p>Plusieurs gouvernements déconseillent les déplacements dans certaines parties du nord du Togo. Selon le Département d’État américain, <a href="https://travel.state.gov/content/passports/en/country/togo.html">la région des Savanes est en état d’urgence et les non-Togolais ont besoin d’une autorisation spéciale pour s’y rendre</a>. Consultez les conseils aux voyageurs de votre pays avant d’aller au nord de Kara, et gardez sur vous une copie de votre passeport et de votre visa.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="demarches-administratives-des-etrangers-au-togo">Démarches administratives des étrangers au Togo</h2>
+
+<p>Pour qui s’installe au Togo, le visa n’est qu’un début. Cette section présente, démarche par démarche, l’organisme compétent, les pièces à fournir, le coût et le délai. La plupart des services sont à Lomé. Beaucoup de démarches se commencent désormais sur le portail <a href="https://service-public.gouv.tg">service-public.gouv.tg</a>, mais il faut en général apporter les originaux au guichet.</p>
+
+<h3 class="gd-h3" id="quel-organisme-pour-quelle-demarche">Quel organisme pour quelle démarche</h3>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 5: Quel organisme pour quelle démarche">
+<table>
+<thead><tr><th scope="col">Démarche</th><th scope="col">Organisme</th><th scope="col">En ligne&nbsp;?</th><th scope="col">Coût</th><th scope="col">Délai habituel</th></tr></thead>
+<tbody>
+<tr><th scope="row">Carte de séjour</th><td>Direction générale de la documentation nationale (DGDN), Lomé</td><td>Formulaire et paiement en ligne&nbsp;; pièces au guichet</td><td>100&nbsp;000 à 800&nbsp;000&nbsp;FCFA</td><td>30 à 45 jours</td></tr>
+<tr><th scope="row">Attestation de non-condamnation</th><td>Cour d’appel de Lomé</td><td>Oui, service-public.gouv.tg</td><td>500&nbsp;FCFA</td><td>2 jours ouvrés</td></tr>
+<tr><th scope="row">Certificat de résidence</th><td>Mairie ou commissariat du quartier</td><td>Non</td><td>En général 5&nbsp;000&nbsp;FCFA au plus</td><td>Court</td></tr>
+<tr><th scope="row">Numéro d’identification fiscale (NIF)</th><td>Office togolais des recettes (OTR)</td><td>Oui, nif.otr.tg</td><td>Gratuit</td><td>Immédiat en ligne</td></tr>
+<tr><th scope="row">Quitus fiscal</th><td>OTR</td><td>En partie</td><td>Environ 3&nbsp;000&nbsp;FCFA de timbres</td><td>Quelques jours</td></tr>
+<tr><th scope="row">Autorisation de travail et visa du contrat</th><td>Ministère chargé du travail, Direction générale du travail</td><td>Non</td><td>Variable</td><td>Plusieurs semaines</td></tr>
+<tr><th scope="row">Immatriculation à la sécurité sociale</th><td>Caisse nationale de sécurité sociale (CNSS)</td><td>Oui, services.cnss.tg</td><td>Cotisations mensuelles</td><td>Dans les 8 jours suivant l’embauche</td></tr>
+<tr><th scope="row">Création d’entreprise</th><td>Centre de formalités des entreprises (CFE), Lomé</td><td>En partie</td><td>Environ 30&nbsp;000 à 100&nbsp;000&nbsp;FCFA pour une structure simple</td><td>24 à 72 heures</td></tr>
+<tr><th scope="row">Conversion du permis de conduire</th><td>Direction des transports routiers et ferroviaires (DTRF), Agoè</td><td>Non</td><td>Frais plus un timbre de 500&nbsp;FCFA</td><td>À demander à la DTRF</td></tr>
+<tr><th scope="row">Naturalisation</th><td>Ministère de la Justice</td><td>Non</td><td>Droit de timbre</td><td>Plusieurs mois</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Coûts et délais indicatifs, vérifiés en décembre 2026. Les tarifs officiels peuvent changer par décret&nbsp;: confirmez auprès du service avant de payer.</p>
+
+<h3 class="gd-h3" id="1-carte-de-sejour">1. Carte de séjour</h3>
+
+<aside class="gd-note gd-note--info">
+  <p class="gd-note__title">Une information, pas un conseil en immigration.</p>
+  <p>Cette section indique les étapes habituelles. Je ne représente personne devant les services d’immigration. Si votre titre a expiré ou si votre situation n’est pas claire, interrogez le service compétent ou un avocat avant d’agir.</p>
+</aside>
+
+<p>Les étrangers qui décident de s’installer au Togo <a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">doivent être titulaires d’une carte de séjour</a>. La page officielle n’indique pas de durée minimale de séjour. Le seuil est de six mois consécutifs, ou six mois au total sur une année, <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/administrative-procedures-living-in-togo/">selon un guide pratique fondé sur les règles de la DGDN</a>. En pratique, toute personne qui s’installe la demande peu après son arrivée avec un visa d’immigration, car ce visa dure au plus 90 jours.</p>
+
+<p><strong>Types de cartes et tarifs</strong> (<a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">page officielle service-public.gouv.tg</a>)&nbsp;:</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 6: 1. Carte de séjour">
+<table>
+<thead><tr><th scope="col">Carte</th><th scope="col">Validité</th><th scope="col">Tarif</th></tr></thead>
+<tbody>
+<tr><th scope="row">Carte étudiant temporaire</th><td>1 an</td><td>100&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">Carte étudiant ordinaire</th><td>3 ans</td><td>250&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">Carte temporaire</th><td>1 an</td><td>200&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">Carte ordinaire</th><td>3 ans</td><td>500&nbsp;000&nbsp;FCFA</td></tr>
+<tr><th scope="row">Carte privilégiée (appelée «&nbsp;carte de résident&nbsp;» depuis la mise à jour d’octobre 2026)</th><td>5 ans</td><td>800&nbsp;000&nbsp;FCFA</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>La carte privilégiée ou de résident concerne les résidents installés de longue date, les investisseurs et les personnes hautement qualifiées&nbsp;; elle est accordée après une enquête administrative. Un <a href="https://visaatlas.org/policy-updates/tg-2026-10-dgdn-residence-card-refresh">résumé de Visa Atlas sur la mise à jour d’octobre 2026</a> signale des changements dans plusieurs catégories&nbsp;: faites confirmer votre catégorie par la DGDN avant de payer.</p>
+
+<p><strong>La démarche pas à pas</strong></p>
+
+<ol class="gd-ol">
+  <li>Remplissez la demande en ligne sur service-public.gouv.tg en indiquant si vous êtes étudiant. Un compte particulier facilite le suivi du dossier.</li>
+  <li>La DGDN vérifie vos données en ligne. En cas d’erreur, vous recevez une notification pour corriger&nbsp;; sinon, une demande de paiement.</li>
+  <li>Payez par mobile money (Flooz, Mixx) ou carte bancaire (Visa, Mastercard).</li>
+  <li>Téléchargez et imprimez le formulaire de demande.</li>
+  <li>Déposez le formulaire imprimé et tous les originaux à la DGDN un jour de dépôt.</li>
+  <li>Suivez l’avancement par SMS et courriel.</li>
+  <li>Retirez la carte à la DGDN un jour de retrait. Le traitement prend 30 à 45 jours.</li>
+</ol>
+
+<figure class="gd-figure" tabindex="0">
+<svg class="gd-figure__svg" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 172" role="img" aria-label="Carte de séjour au Togo : demande en ligne, vérification, paiement, dépôt, retrait" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="13">
+<defs><marker id="gd4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9a9a8f"/></marker></defs>
+<text x="20" y="30" font-size="15" font-weight="600" fill="#1f1f1c">Une carte de séjour&nbsp;: cinq étapes et 30 à 45 jours</text>
+<text x="20" y="52" font-size="11.5" fill="#6b6b63">Demande à la DGDN par service-public.gouv.tg</text>
+<path d="M150 112H164" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd4-a)"/>
+<path d="M296 112H310" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd4-a)"/>
+<path d="M442 112H456" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd4-a)"/>
+<path d="M588 112H602" stroke="#9a9a8f" stroke-width="1.25" fill="none" marker-end="url(#gd4-a)"/>
+<rect x="20" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="32" y="100" font-weight="600" fill="#1f1f1c">En ligne</text>
+<text x="32" y="120" font-size="11.5" fill="#6b6b63">service-public</text>
+<text x="32" y="136" font-size="11.5" fill="#6b6b63">.gouv.tg</text>
+<rect x="166" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="178" y="100" font-weight="600" fill="#1f1f1c">Vérification</text>
+<text x="178" y="120" font-size="11.5" fill="#6b6b63">la DGDN contrôle</text>
+<text x="178" y="136" font-size="11.5" fill="#6b6b63">vos données</text>
+<rect x="312" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="324" y="100" font-weight="600" fill="#1f1f1c">Paiement</text>
+<text x="324" y="120" font-size="11.5" fill="#6b6b63">Flooz, Mixx</text>
+<text x="324" y="136" font-size="11.5" fill="#6b6b63">ou carte</text>
+<rect x="458" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="470" y="100" font-weight="600" fill="#1f1f1c">Dépôt</text>
+<text x="470" y="120" font-size="11.5" fill="#6b6b63">originaux, DGDN</text>
+<text x="470" y="136" font-size="11.5" fill="#6b6b63">lun., mer., ven.</text>
+<rect x="604" y="76" width="128" height="72" rx="8" fill="none" stroke="#9a9a8f" stroke-width="1.25"/>
+<text x="616" y="100" font-weight="600" fill="#1f1f1c">Retrait</text>
+<text x="616" y="120" font-size="11.5" fill="#6b6b63">à la DGDN les</text>
+<text x="616" y="136" font-size="11.5" fill="#6b6b63">mar., jeu., sam.</text>
+</svg>
+</figure>
+
+<p>Si la DGDN relève une erreur lors de la vérification, vous la corrigez en ligne et renvoyez la demande avant de payer.</p>
+
+<p><strong>Pièces communes à tous les demandeurs</strong></p>
+
+<ul>
+  <li>Le formulaire de demande en ligne, imprimé.</li>
+  <li>Les trois premières pages du passeport, valide au moins trois mois après la fin de la carte demandée.</li>
+  <li>Une photo d’identité récente.</li>
+  <li>Le casier judiciaire du pays d’origine, de moins de trois mois (première demande seulement), traduit en français par un traducteur assermenté s’il est dans une autre langue.</li>
+  <li>Une attestation de non-condamnation de moins de trois mois, délivrée par la justice togolaise ou par le dernier pays de résidence.</li>
+  <li>Un certificat médical de moins de trois mois délivré par un médecin assermenté.</li>
+  <li>La preuve de ressources suffisantes, par exemple des relevés bancaires.</li>
+  <li>L’ancienne carte, en cas de renouvellement.</li>
+</ul>
+
+<p><strong>Pièces supplémentaires selon la situation</strong></p>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Tableau 7: 1. Carte de séjour">
+<table>
+<thead><tr><th scope="col">Situation</th><th scope="col">À ajouter</th></tr></thead>
+<tbody>
+<tr><th scope="row">Étudiant ou stagiaire</th><td>Certificat d’inscription d’un établissement agréé au Togo, ou attestation de stage d’une entreprise ou association enregistrée au Togo</td></tr>
+<tr><th scope="row">Salarié</th><td>Autorisation d’embauche, contrat de travail, attestation de travail, carte de création d’entreprise de l’employeur, quitus fiscal personnel, et copie de la carte de séjour de l’employeur (employeur étranger) ou de sa pièce d’identité (employeur togolais)</td></tr>
+<tr><th scope="row">Travailleur indépendant</th><td>Carte de création d’entreprise, quitus fiscal de l’entreprise, quitus fiscal personnel et quitus social</td></tr>
+<tr><th scope="row">Conjoint ou enfant</th><td>Les mêmes pièces que le demandeur principal&nbsp;; les enfants mineurs sont dispensés des pièces bancaires et fiscales</td></tr>
+</tbody>
+</table>
+</div>
+
+<p><strong>Où et quand</strong></p>
+
+<p>DGDN, GTA, 322 R.P.T. (Agbalépédo), Lomé. Téléphone +228 22 50 78 56&nbsp;; site dgdn.gouv.tg&nbsp;; numéro d’aide de service-public&nbsp;: 8988. Dépôt des dossiers les lundi, mercredi et vendredi, de 7&nbsp;h 30 à 12&nbsp;h et de 14&nbsp;h 30 à 17&nbsp;h. Retrait des cartes les mardi et jeudi aux mêmes heures, et le samedi de 8&nbsp;h à 12&nbsp;h.</p>
+
+<p><strong>Renouvellement et sanctions</strong></p>
+
+<p>Renouvelez la carte avant son expiration, avec l’ancienne carte et des pièces à jour. Un étranger qui reste plus de six mois sans carte s’expose à une amende&nbsp;; <a href="https://www.cyriljarnias.com/?p=41431">un guide pratique fait état d’amendes pouvant atteindre 1 million de FCFA</a>. Gardez le reçu de paiement sur vous pendant la fabrication de la carte.</p>
+
+<h3 class="gd-h3" id="2-attestation-de-non-condamnation">2. Attestation de non-condamnation</h3>
+
+<p>Le dossier de carte de séjour, de nombreux employeurs et certaines ambassades exigent la preuve d’un casier vierge au Togo. Les Togolais obtiennent un extrait de casier judiciaire, mais <a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/demande/medical-police/certificats-police/comment/togo.html">un étranger résidant au Togo demande une attestation de non-condamnation à la Cour d’appel de Lomé</a>. <a href="https://service-public.gouv.tg/service/66ad0d1a77147a240f6d7547/justice/demande-d-extrait-de-casier-judiciaire">La demande se fait en ligne sur service-public.gouv.tg</a>, avec l’acte de naissance, le passeport ou la carte de séjour. L’attestation coûte 500&nbsp;FCFA et demande 2 jours ouvrés&nbsp;; elle se retire dans le centre de votre choix ou par la poste. Aucun texte ne fixe sa durée de validité, mais en pratique elle est acceptée pendant trois mois.</p>
+
+<h3 class="gd-h3" id="3-certificat-de-residence">3. Certificat de résidence</h3>
+
+<p>Le certificat de résidence prouve votre domicile. Il est demandé pour se marier, pour certaines déclarations auprès des ambassades, pour ouvrir des comptes ou pour les dossiers fiscaux&nbsp;; l’ambassade de Suisse, par exemple, <a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">en exige un de moins de six mois après un mariage au Togo</a>. Adressez-vous à la mairie ou au commissariat de votre quartier avec le passeport, la carte de séjour ou le visa, le bail ou le certificat d’hébergement et, si on vous le demande, un plan de localisation du domicile. Les frais sont modestes, en général 5&nbsp;000&nbsp;FCFA au plus.</p>
+
+<h3 class="gd-h3" id="4-nif-et-quitus-fiscal">4. NIF et quitus fiscal</h3>
+
+<p>Toute personne qui perçoit des revenus, loue un bien, importe un véhicule ou crée une activité au Togo a besoin d’un numéro d’identification fiscale (NIF) de l’Office togolais des recettes (OTR). <a href="https://nif.otr.tg/">Le NIF se crée en ligne sur nif.otr.tg</a>, <a href="https://osiris.sn/togo-deux-plateformes-numeriques-pour-rationaliser-les-processus-de-declaration.html">gratuitement selon la presse</a>.</p>
+
+<p>Le quitus fiscal est exigé pour la carte de séjour des salariés et des indépendants. Pour une entreprise, le formulaire de l’OTR pour les actes fiscaux demandait au dirigeant étranger une carte de séjour valide et une attestation de non-condamnation en cours de validité, plus un e-timbre de 1&nbsp;000&nbsp;FCFA par attestation. Ce formulaire n’est plus sur le site de l’OTR&nbsp;: faites confirmer la liste et le montant du timbre par <a href="https://otr.tg/impots">l’OTR</a>, au 8201 depuis le Togo, avant votre demande. L’OTR se trouve au 41, rue des Impôts, à Lomé (téléphone +228 22 53 14 00&nbsp;; WhatsApp +228 90 99 41 01).</p>
+
+<h3 class="gd-h3" id="5-securite-sociale-cnss">5. Sécurité sociale (CNSS)</h3>
+
+<p>Tout salarié au Togo, togolais ou étranger, doit être immatriculé à la Caisse nationale de sécurité sociale. <a href="https://cnss.tg/cnss-media/2023/03/CAISSE-NATIONALE-DE-SECURITE-SOCIALE-DU-TOGO_DEFINITIF-1.pdf">L’employeur doit immatriculer le travailleur dans les 8 jours suivant l’embauche</a>, en ligne, avec un acte de naissance et une photo d’identité. Si l’employeur ne l’a pas fait après un mois, le travailleur peut s’adresser lui-même à la CNSS, et cette démarche ne peut pas justifier un licenciement. Les indépendants étrangers ont besoin d’un quitus social de la CNSS pour leur carte de séjour.</p>
+
+<h3 class="gd-h3" id="6-creer-une-entreprise">6. Créer une entreprise</h3>
+
+<p>Le Centre de formalités des entreprises (CFE), à la Chambre de commerce de Lomé, est un guichet unique pour l’immatriculation au registre du commerce (RCCM), le NIF et l’affiliation à la CNSS. Les frais officiels sont de <a href="https://service-public.gouv.tg/service/62197bd433c0179346497cd0/creation-dissolution/creer-une-entreprise-individuelle">25&nbsp;400&nbsp;FCFA pour une entreprise individuelle</a> et de <a href="https://service-public.gouv.tg/service/62197bd433c0179346497ce2/creation-dissolution/creer-une-societe">28&nbsp;250&nbsp;FCFA pour une société</a>&nbsp;; les ressortissants de pays hors CEDEAO paient 30&nbsp;400 et 33&nbsp;250&nbsp;FCFA. Le dirigeant étranger prépare&nbsp;:</p>
+
+<ul>
+  <li>passeport et carte de séjour ou visa d’immigration&nbsp;;</li>
+  <li>attestation de non-condamnation ou déclaration sur l’honneur de non-condamnation, selon ce que demande le CFE&nbsp;;</li>
+  <li>statuts (pour une société) et justificatif d’adresse des locaux&nbsp;;</li>
+  <li>photos d’identité.</li>
+</ul>
+
+<p>Le CFE rejette les dossiers pour des photos au mauvais format, des pièces d’identité expirées ou des scans illisibles&nbsp;: vérifiez ces points avant le dépôt. Une fois l’entreprise créée, le dirigeant demande une carte de séjour de travailleur indépendant.</p>
+
+<h3 class="gd-h3" id="7-ouvrir-un-compte-bancaire">7. Ouvrir un compte bancaire</h3>
+
+<p>Chaque banque de Lomé fixe sa propre liste, mais un étranger résident doit en général fournir une carte de séjour ou un visa valide, un NIF, un justificatif de revenus (bulletins de salaire ou contrat de travail) et un justificatif de domicile. Un certificat de résidence ou une facture récente sert le plus souvent de justificatif de domicile. Le mobile money (Flooz, Mixx) suffit pour beaucoup de paiements courants et ne demande qu’une carte SIM enregistrée.</p>
+
+<h3 class="gd-h3" id="8-conduire-au-togo">8. Conduire au Togo</h3>
+
+<ul>
+  <li><strong>Permis étranger&nbsp;:</strong> <a href="https://idaoffice.org/fr/countries/togo/">un permis étranger reconnu par le Togo est valable 18 mois à compter de la dernière entrée</a>, sauf s’il expire avant. Ayez aussi un permis international.</li>
+  <li><strong>Conversion&nbsp;:</strong> <a href="https://service-public.gouv.tg/service/62197bd433c0179346497bf4/habitat-transport/conversion-de-permis-de-conduire">seuls les permis de pays francophones (et les permis militaires togolais) peuvent être convertis</a> en permis togolais, valable cinq ans. Apportez à la DTRF à Agoè (téléphone +228 22 51 42 63) l’original du permis, un certificat d’authenticité délivré par l’autorité d’origine, un acte de naissance, une pièce d’identité, deux photos, un certificat médical, un certificat d’acuité visuelle, un timbre de 500&nbsp;FCFA et le formulaire. Cette démarche n’est pas encore en ligne.</li>
+  <li><strong>Autres permis&nbsp;:</strong> les titulaires d’un permis d’un autre pays passent l’examen togolais après une formation en auto-école agréée.</li>
+</ul>
+
+<h3 class="gd-h3" id="9-vehicules">9. Véhicules</h3>
+
+<p>Un véhicule importé par le Port de Lomé est dédouané auprès de l’OTR, qui exige votre NIF, puis immatriculé. Depuis fin 2024, les demandes d’immatriculation passent par le système SYDONIA World de l’OTR, en général par un commissionnaire en douane agréé. L’avis de l’OTR qui l’annonçait n’est plus en ligne&nbsp;: faites confirmer la procédure par <a href="https://otr.tg/douanes">les douanes de l’OTR</a>. Un véhicule immatriculé à l’étranger qui entre temporairement au Togo a besoin d’un laissez-passer, <a href="https://lpv.otr.tg/">délivré en ligne par l’OTR</a>.</p>
+
+<h3 class="gd-h3" id="10-logement-et-foncier">10. Logement et foncier</h3>
+
+<ul>
+  <li><strong>Location&nbsp;:</strong> demandez un bail écrit signé par le propriétaire et conservez-le&nbsp;: la DGDN, les banques et les mairies demandent un justificatif de domicile.</li>
+  <li><strong>Achat d’un terrain ou d’une maison&nbsp;:</strong> le Code foncier et domanial de 2018 <a href="https://leap.unep.org/en/countries/tg/national-legislation/loi-ndeg2018-005-du-14-juin-2018-portant-code-foncier-et-domanial">prévoit des mesures favorables à l’investissement privé national et étranger</a>. N’achetez qu’un terrain qui a, ou peut obtenir, un titre foncier, vérifiez-le à la conservation foncière de l’OTR et signez devant notaire. Évitez les zones d’utilité publique&nbsp;: la Direction du cadastre <a href="https://fr.allafrica.com/stories/202607200184.html">a averti en juillet 2026 que l’acheteur y risque de tout perdre</a>. L’obtention d’un nouveau titre foncier peut prendre <a href="https://fr.allafrica.com/stories/202601210095.html">deux ans ou plus</a>.</li>
+</ul>
+
+<h3 class="gd-h3" id="11-devenir-togolais">11. Devenir togolais</h3>
+
+<p>Selon le <a href="https://www.refworld.org/legal/legislation/natlegbod/1978/fr/19942">Code de la nationalité de 1978</a>, la naturalisation est accordée par décret après enquête. Le demandeur doit avoir au moins 21 ans et avoir résidé habituellement au Togo pendant les cinq ans précédant la demande&nbsp;; l’étranger né au Togo ou marié à une Togolaise est dispensé de cette durée. La demande est adressée au ministre de la Justice. Le même Code prévoit que l’étrangère qui épouse un Togolais acquiert la nationalité togolaise au moment du mariage, sauf si elle la décline avant la célébration. Des lois plus récentes promeuvent l’égalité entre époux, mais le Code lui-même n’a pas été réécrit&nbsp;: renseignez-vous auprès du ministère de la Justice pour votre cas.</p>
+
+<h3 class="gd-h3" id="12-quitter-definitivement-le-togo">12. Quitter définitivement le Togo</h3>
+
+<ul>
+  <li>Remettez la carte de séjour aux services de l’immigration ou à la police au point de départ.</li>
+  <li>Réglez les impôts, clôturez ou transférez les comptes et résiliez le bail par écrit.</li>
+  <li>Demandez à l’employeur un certificat de travail et un relevé CNSS de vos cotisations.</li>
+  <li>Remplissez la déclaration de voyage sur voyage.gouv.tg avant le départ, comme à l’arrivée.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="investir-etudier-et-rejoindre-sa-famille">Investir, étudier et rejoindre sa famille</h2>
+
+<h3 class="gd-h3" id="investisseurs-et-entrepreneurs">Investisseurs et entrepreneurs</h3>
+
+<ol class="gd-ol">
+  <li>Créez l’entreprise au Centre de formalités des entreprises (CFE), à la Chambre de commerce de Lomé&nbsp;: RCCM, NIF et CNSS en un seul lieu (voir «&nbsp;Créer une entreprise&nbsp;» ci-dessus).</li>
+  <li>Entrez avec un visa d’immigration, ou changez de statut après une visite une fois l’entreprise créée.</li>
+  <li>Demandez une carte de séjour à la DGDN. Les investisseurs et les personnes hautement qualifiées peuvent prétendre à la carte de cinq ans.</li>
+  <li>Les projets importants peuvent obtenir des avantages au titre du Code des investissements ou dans les zones économiques spéciales. Renseignez-vous auprès de l’agence de promotion des investissements avant d’investir.</li>
+</ol>
+
+<h3 class="gd-h3" id="etudiants">Étudiants</h3>
+
+<ol class="gd-ol">
+  <li>Obtenez une admission dans une université ou une école togolaise (par exemple l’Université de Lomé ou l’Université de Kara).</li>
+  <li>Faites reconnaître vos diplômes par l’établissement ou le ministère de l’Enseignement supérieur, avec une traduction assermentée en français s’ils sont dans une autre langue et si l’établissement la demande. La traduction ne remplace pas la reconnaissance&nbsp;: voir <a href="/fr/guides/traduction-equivalence-diplome/#en-bref">traduction ou équivalence</a>.</li>
+  <li>Entrez avec un visa d’immigration, ou avec l’exemption si vous êtes africain, et inscrivez-vous.</li>
+  <li>Demandez la carte de séjour étudiant (1 an à 100&nbsp;000&nbsp;FCFA, ou 3 ans à 250&nbsp;000&nbsp;FCFA).</li>
+</ol>
+
+<h3 class="gd-h3" id="rejoindre-un-membre-de-sa-famille">Rejoindre un membre de sa famille</h3>
+
+<p>Les conjoints et enfants d’étrangers en séjour régulier au Togo, ou de citoyens togolais, demandent une carte de séjour en qualité de membres de famille. Il faut en général&nbsp;:</p>
+
+<ul>
+  <li>l’acte de mariage ou l’acte de naissance de l’enfant&nbsp;;</li>
+  <li>la carte de séjour du membre de famille ou sa pièce d’identité togolaise&nbsp;;</li>
+  <li>un justificatif de domicile et des ressources de la famille&nbsp;;</li>
+  <li>les traductions en français des documents étrangers, légalisées si nécessaire.</li>
+</ul>
+
+<h3 class="gd-h3" id="retraites">Retraités</h3>
+
+<p>Les retraités obtiennent une carte de séjour en justifiant d’une pension régulière, de relevés bancaires et d’une adresse au Togo.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="se-marier-au-togo-quand-on-est-etranger">Se marier au Togo quand on est étranger</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">En bref</p>
+  <p>Seul le mariage civil célébré par l’officier d’état civil est un mariage légal au Togo. Les mariages coutumiers, religieux, les unions libres et les mariages par procuration ne sont pas reconnus. <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Togo.html">La cérémonie a lieu devant le maire du lieu de résidence de l’un des époux</a>, et l’acte est remis le jour même avec un livret de famille.</p>
+</aside>
+
+<h3 class="gd-h3" id="etape-par-etape">Étape par étape</h3>
+
+<ol class="gd-ol">
+  <li><strong>Vérifiez d’abord les règles de votre pays.</strong> Beaucoup de pays exigent un certificat avant le mariage de leurs ressortissants à l’étranger. La France, par exemple, demande un certificat de capacité à mariage à son consulat à Lomé, après publication des bans.</li>
+  <li><strong>Rassemblez les pièces</strong> (liste ci-dessous), traduites en français et légalisées si nécessaire.</li>
+  <li><strong>Déposez le dossier à la mairie</strong> du lieu de résidence de l’époux togolais, ou de l’époux étranger au Togo. Les frais varient selon la mairie et le jour de la semaine.</li>
+  <li><strong>Publication des bans.</strong> Le projet de mariage est affiché pour permettre les oppositions.</li>
+  <li><strong>Cérémonie</strong> devant l’officier d’état civil, avec témoins. Vous recevez l’acte de mariage et le livret de famille.</li>
+  <li><strong>Faites enregistrer le mariage dans votre pays.</strong> Demandez à votre ambassade de le transcrire. Sans cette étape, le mariage peut ne pas être reconnu chez vous et un visa de conjoint peut être refusé.</li>
+</ol>
+
+<h3 class="gd-h3" id="pieces-generalement-demandees-a-l-epoux-etranger">Pièces généralement demandées à l’époux étranger</h3>
+
+<ul>
+  <li>Passeport et carte de séjour ou visa.</li>
+  <li>Acte de naissance intégral de moins de 6 mois.</li>
+  <li>Preuve du célibat&nbsp;: certificat de célibat ou, en cas de mariage antérieur, jugement de divorce définitif ou acte de décès de l’ancien conjoint.</li>
+  <li>Certificat de coutume ou de capacité à mariage délivré par votre ambassade, attestant que vous êtes libre de vous marier selon votre loi.</li>
+  <li>Certificat de résidence au Togo.</li>
+  <li>Traduction en français, par un traducteur assermenté, des documents en langue étrangère que la mairie veut traduits.</li>
+</ul>
+
+<p>La liste de l’ambassade de Suisse pour les mariages célébrés au Togo mentionne aussi <a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">un certificat de non-opposition au mariage et le certificat de publication des bans</a>, que votre propre ambassade peut demander après la cérémonie.</p>
+
+<h3 class="gd-h3" id="problemes-frequents">Problèmes fréquents</h3>
+
+<ul>
+  <li><strong>Orthographes différentes</strong> d’un nom selon les documents. Corrigez-les avant le dépôt.</li>
+  <li><strong>Documents de plus de 6 mois.</strong> Beaucoup de mairies et d’ambassades les refusent.</li>
+  <li><strong>Mariage antérieur non dissous</strong>, y compris célébré à l’étranger. La mairie refusera de célébrer.</li>
+</ul>
+
+<aside class="callout-card gd-cta" aria-label="Vous vous mariez au Togo avec des documents en anglais ?">
+  <p><strong>Vous vous mariez au Togo avec des documents en anglais&nbsp;?</strong> Je traduis en français, pour la mairie, l’acte de naissance, la preuve de célibat et le certificat de capacité à mariage.</p>
+  <p><strong>Ce qu’il faut envoyer&nbsp;:</strong> un scan ou une photo nette de chaque document, verso compris&nbsp;; la mairie&nbsp;; la date de la cérémonie&nbsp;; et si vous avez besoin d’un exemplaire papier cacheté.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/fr/contact/?mode=translation&amp;doc=civil#quote-intake">Demander un devis</a> <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20une%20traduction%20certifi%C3%A9e.%0A%0ADocument%C2%A0%3A%20documents%20pour%20un%20mariage%20au%20Togo%0ALangue%20du%20document%C2%A0%3A%0ADestination%20(pays%20%2F%20organisme)%C2%A0%3A%0A%C3%89ch%C3%A9ance%C2%A0%3A%0AExemplaire%20papier%20cachet%C3%A9%20(oui%20%2F%20non)%C2%A0%3A" target="_blank" rel="noopener noreferrer">Ou l’envoyer par WhatsApp</a></p>
+</aside>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="divorce-naissance-et-deces-d-etrangers">Divorce, naissance et décès d’étrangers</h2>
+
+<h3 class="gd-h3" id="divorce">Divorce</h3>
+
+<p>Au Togo, un mariage civil ne peut être dissous que par un jugement du tribunal de première instance du lieu de résidence de l’un des époux. Une fois définitif, le jugement est mentionné en marge de l’acte de mariage et des actes de naissance tenus au Togo. Pour l’utiliser à l’étranger, demandez&nbsp;:</p>
+
+<ol class="gd-ol">
+  <li>une copie certifiée conforme du jugement intégral&nbsp;;</li>
+  <li>la preuve de son caractère définitif, par exemple un certificat de non-appel&nbsp;;</li>
+  <li>l’acte de mariage portant la mention du divorce&nbsp;;</li>
+  <li>une traduction assermentée, et la légalisation si votre pays l’exige.</li>
+</ol>
+
+<p>Beaucoup de pays exigent ensuite la transcription ou la reconnaissance du divorce étranger avant un remariage. Un divorce prononcé à l’étranger qui doit produire effet au Togo nécessite en général une reconnaissance par un tribunal togolais (exequatur).</p>
+
+<h3 class="gd-h3" id="naissance-d-un-enfant-au-togo">Naissance d’un enfant au Togo</h3>
+
+<ol class="gd-ol">
+  <li><strong>Déclarez la naissance à l’état civil</strong> du lieu de naissance dans les 45 jours, avec l’attestation de naissance de la maternité et les pièces d’identité des parents. La déclaration est gratuite dans ce délai&nbsp;; passé ce délai, il faut un jugement supplétif.</li>
+  <li><strong>Déclarez la naissance à votre ambassade</strong> pour que l’enfant obtienne votre nationalité et un passeport.</li>
+  <li><strong>Demandez la carte de séjour de l’enfant</strong> si la famille vit au Togo.</li>
+</ol>
+
+<h3 class="gd-h3" id="deces-d-un-etranger-au-togo">Décès d’un étranger au Togo</h3>
+
+<ol class="gd-ol">
+  <li><strong>Déclarez le décès à l’état civil</strong> du lieu du décès, avec le certificat médical de décès et la pièce d’identité du défunt.</li>
+  <li><strong>Prévenez l’ambassade du défunt</strong>, qui peut transcrire le décès et aider au rapatriement.</li>
+  <li><strong>Le rapatriement</strong> exige en général l’acte de décès, un permis d’inhumer ou l’autorisation de transport du corps, et les documents de l’ambassade. L’autorisation de transfert des restes mortels est délivrée par le ministère de la Sécurité&nbsp;: <a href="https://service-public.gouv.tg/service/68892e5ccd5d771319b084e1/securite-surete/demande-d-autorisation-de-transfert-de-restes-ou-de-depouill">la demande se fait en ligne</a>, avec un timbre fiscal de 500&nbsp;FCFA. Les pompes funèbres de Lomé s’occupent de ces formalités.</li>
+  <li><strong>Faites traduire et légaliser</strong> l’acte de décès pour la succession, les assurances et les pensions à l’étranger.</li>
+</ol>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="travailler-au-togo">Travailler au Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">En bref</p>
+  <p>Un étranger ne peut occuper un emploi salarié au Togo qu’avec une autorisation de travail, dont la demande est engagée par l’employeur. Les ressortissants de la CEDEAO bénéficient des protocoles de libre circulation mais s’enregistrent tout de même auprès de l’administration du travail et de la DGDN.</p>
+</aside>
+
+<h3 class="gd-h3" id="etape-par-etape-2">Étape par étape</h3>
+
+<ol class="gd-ol">
+  <li><strong>L’employeur demande l’autorisation de travail</strong> au ministère chargé du travail et de l’emploi, en justifiant le recours à un travailleur étranger.</li>
+  <li><strong>Le contrat de travail est visé.</strong> Les contrats à durée déterminée doivent porter le <a href="https://wageindicator.org/fr-tg/travail-au-togo/convention-collective/convention-collective-de-la-zone-franche-du-togo">visa du Directeur général du travail</a>, et l’embauche d’un étranger suit les articles 46 et 47 du Code du travail (loi n° 2021-012 du 18 juin 2021).</li>
+  <li><strong>Le travailleur obtient un visa d’immigration</strong> sur voyage.gouv.tg, avec le contrat visé et une autorisation d’entrée à titre professionnel délivrée par le ministère de la Sécurité. Une personne ou une entreprise déjà au Togo <a href="https://service-public.gouv.tg/service/676b18265e5ff67b7575fa9b/papiers-citoyennete/31uzhjbp3f29">demande cette autorisation en ligne</a> pour le travailleur&nbsp;: elle prend deux semaines, coûte un timbre fiscal de 5&nbsp;000&nbsp;FCFA par personne et vaut six mois, renouvelables.</li>
+  <li><strong>À l’arrivée, le travailleur demande sa carte de séjour</strong> à la DGDN.</li>
+  <li><strong>L’employeur immatricule le travailleur</strong> à la CNSS dans les 8 jours et le déclare aux impôts.</li>
+</ol>
+
+<h3 class="gd-h3" id="pieces-fournies-par-l-employeur-et-le-travailleur">Pièces fournies par l’employeur et le travailleur</h3>
+
+<ul>
+  <li>Projet de contrat ou contrat signé.</li>
+  <li>Extrait RCCM de l’entreprise.</li>
+  <li>Note justifiant le recours à un travailleur étranger.</li>
+  <li>CV du travailleur, diplômes et certificats légalisés et traduits en français.</li>
+  <li>Certificat médical.</li>
+  <li>Casier judiciaire du pays d’origine.</li>
+  <li>Copie du passeport.</li>
+</ul>
+
+<p>Source&nbsp;: <a href="https://africarrieres.com/togo/fr/guide/employeur-entreprise/foreign-workers">guide Africarrières sur l’embauche de travailleurs étrangers au Togo</a>. Délais et frais varient selon le secteur et le contrat&nbsp;: demandez la liste à jour à la Direction générale du travail avant le dépôt.</p>
+
+<h3 class="gd-h3" id="independants-et-teletravailleurs">Indépendants et télétravailleurs</h3>
+
+<p>Un étranger qui crée son entreprise travaille sous l’immatriculation de celle-ci, sans autorisation de travail, mais doit tout de même avoir une carte de séjour. Si vous êtes salarié d’une entreprise étrangère et télétravaillez depuis le Togo, faites le point sur votre situation fiscale et votre droit au séjour avant de dépasser six mois.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="utiliser-des-documents-etrangers-au-togo">Utiliser des documents étrangers au Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">En bref</p>
+  <p>L’administration togolaise travaille en français. Mairies, tribunaux, notaires, DGDN, banques et universités demandent en général les documents étrangers en français, et souvent leur légalisation. C’est le service destinataire qui décide&nbsp;: demandez-lui sa liste avant de payer l’une ou l’autre.</p>
+</aside>
+
+<h3 class="gd-h3" id="traduction">Traduction</h3>
+
+<p>Pour un document en anglais, en allemand, en chinois ou dans toute autre langue que le français, la traduction demandée est en général celle d’un traducteur assermenté près la Cour d’appel de Lomé. Le traducteur appose son cachet et sa signature sur chaque page et certifie la traduction conforme. Déposez toujours la traduction avec une copie de l’original, jamais seule.</p>
+
+<aside class="callout-card gd-cta" aria-label="Une administration togolaise demande votre document en français ?">
+  <p><strong>Une administration togolaise demande votre document en français&nbsp;?</strong> Je traduis de l’anglais vers le français casiers judiciaires, diplômes, actes de naissance et de mariage et documents d’entreprise.</p>
+  <p><strong>Ce qu’il faut envoyer&nbsp;:</strong> un scan ou une photo nette de chaque page, verso compris&nbsp;; le service qui l’a demandé&nbsp;; votre échéance&nbsp;; et si vous avez besoin d’un exemplaire papier cacheté.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/fr/contact/?mode=translation&amp;doc=police#quote-intake">Demander un devis</a> <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20une%20traduction%20certifi%C3%A9e.%0A%0ADocument%C2%A0%3A%20document%20en%20anglais%2C%20pour%20le%20Togo%0ALangue%20du%20document%C2%A0%3A%0ADestination%20(pays%20%2F%20organisme)%C2%A0%3A%0A%C3%89ch%C3%A9ance%C2%A0%3A%0AExemplaire%20papier%20cachet%C3%A9%20(oui%20%2F%20non)%C2%A0%3A" target="_blank" rel="noopener noreferrer">Ou l’envoyer par WhatsApp</a></p>
+</aside>
+
+<h3 class="gd-h3" id="legalisation">Légalisation</h3>
+
+<p>Avant de commencer, voyez dans le guide de la légalisation <a href="/fr/guides/apostille-legalisation-togo/#documents-etrangers-pour-le-togo">ce qui s’applique aux documents étrangers utilisés au Togo</a>.</p>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Tableau 8: Légalisation">
+<table>
+<thead><tr><th scope="col">Lieu de délivrance du document</th><th scope="col">Chaîne habituelle avant utilisation au Togo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Pays où le Togo a une ambassade ou un consulat</th><td>Autorité émettrice, puis ministère des Affaires étrangères du pays, puis ambassade ou consulat du Togo</td></tr>
+<tr><th scope="row">Pays sans représentation togolaise</th><td>Autorité émettrice, ministère des Affaires étrangères, puis ambassade du Togo accréditée pour ce pays</td></tr>
+<tr><th scope="row">Togo (pour l’étranger)</th><td>Autorité émettrice, traduction assermentée si nécessaire, mairie pour les signatures, puis ministère togolais des Affaires étrangères, puis ambassade ou consulat du pays de destination, seulement si le pays destinataire exige la légalisation</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3 class="gd-h3" id="l-apostille">L’apostille</h3>
+
+<p>Le Conseil des ministres togolais <a href="https://fr.allafrica.com/stories/202608050441.html">a approuvé en août 2026 l’adhésion à la Convention Apostille de 1961</a>, puis <a href="https://assemblee-nationale.tg/lassemblee-nationale-acte-ladhesion-du-togo-a-la-convention-apostille/">le Parlement a voté la loi</a>, promulguée sous le n° 2026-016. En décembre 2026, le Togo ne figurait pas encore dans le <a href="https://www.hcch.net/fr/instruments/conventions/status-table/?cid=41">tableau d’état de la HCCH</a>&nbsp;: l’adhésion n’était donc pas déposée. Une fois l’adhésion déposée et la Convention entrée en vigueur (environ huit mois plus tard selon ses règles), les documents apostillés des autres États parties seront acceptés au Togo sans légalisation consulaire, et les documents togolais seront apostillés pour l’étranger. D’ici là, la légalisation reste la règle.</p>
+
+<h3 class="gd-h3" id="conseils">Conseils</h3>
+
+<ul>
+  <li>Demandez au service destinataire exactement ce qu’il exige&nbsp;: original, copie certifiée, traduction, légalisation et ancienneté maximale.</li>
+  <li>Les actes d’état civil de plus de 3 à 6 mois sont souvent refusés.</li>
+  <li>Gardez toute la chaîne ensemble&nbsp;: original, traduction et chaque cachet.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="demander-l-asile-au-togo">Demander l’asile au Togo</h2>
+
+<aside class="gd-note gd-note--brief">
+  <p class="gd-note__title">En bref</p>
+  <p>Le Togo a sa propre procédure d’asile. Selon la loi togolaise sur les réfugiés publiée par le HCR, <a href="https://webarchive.archive.unhcr.org/20170623182923if_/http://www.refworld.org/pdfid/49faa7452.pdf">la demande se dépose auprès de la Coordination nationale d’assistance aux réfugiés (CNAR), secrétariat de la Commission nationale pour les réfugiés, ou à un poste frontière</a>. Les agents de la frontière transmettent la demande à la CNAR dans les 15 jours. La procédure est gratuite.</p>
+</aside>
+
+<aside class="gd-note gd-note--info">
+  <p class="gd-note__title">Une information, pas un conseil en immigration.</p>
+  <p>Cette section décrit la procédure en termes généraux. Je n’évalue pas les demandes et ne représente pas les demandeurs. Avant de déposer une demande ou un recours, parlez à un avocat, au HCR ou à une ONG spécialisée&nbsp;; beaucoup proposent une aide gratuite.</p>
+</aside>
+
+<ol class="gd-ol">
+  <li>Présentez-vous à la CNAR à Lomé, ou déclarez votre besoin de protection à la frontière.</li>
+  <li>Faites-vous enregistrer, déclinez votre identité et expliquez pourquoi vous ne pouvez pas retourner dans votre pays.</li>
+  <li>Passez l’entretien. Vous pouvez rester au Togo pendant l’examen de la demande.</li>
+  <li>La Commission nationale pour les réfugiés décide. Un demandeur débouté peut demander un réexamen.</li>
+</ol>
+
+<p>Le HCR travaille au Togo avec la CNAR et des organisations partenaires et peut fournir information et soutien gratuits.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="sante-et-assurance-maladie">Santé et assurance maladie</h2>
+
+<p>L’assurance maladie universelle (AMU) du Togo a été créée par une loi de 2021 et <a href="https://www.republicoftogo.com/toutes-les-rubriques/sante/la-sante-n-a-pas-de-prix-mais-elle-a-un-cout">étendue à tout le pays en 2024</a>. Deux organismes la gèrent&nbsp;: <a href="https://fr.allafrica.com/stories/202609140313.html">la CNSS pour le secteur privé et les travailleurs non salariés, l’INAM pour le secteur public</a>. En pratique&nbsp;:</p>
+
+<ul>
+  <li><strong>Les étrangers salariés</strong> du secteur privé formel sont couverts par la CNSS dès que leur employeur les immatricule.</li>
+  <li><strong>Les étrangers indépendants</strong> peuvent adhérer au régime des travailleurs non salariés de la CNSS.</li>
+  <li><strong>Les autres</strong>, retraités, étudiants et membres de famille sans employeur togolais, souscrivent une assurance santé privée couvrant l’hospitalisation et l’évacuation sanitaire. Les assureurs privés vendent aussi des complémentaires à l’AMU.</li>
+</ul>
+
+<p>Les meilleures cliniques privées sont surtout à Lomé. Gardez une copie de vos ordonnances, votre groupe sanguin et vos antécédents médicaux en français&nbsp;: les médecins togolais travaillent en français. Si votre dossier médical est rédigé dans une autre langue, faites-le traduire avant d’en avoir besoin.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="scolariser-ses-enfants">Scolariser ses enfants</h2>
+
+<p>Lomé compte plusieurs écoles internationales, chacune suivant un programme étranger&nbsp;:</p>
+
+<div class="gd-table" role="region" tabindex="0" aria-label="Tableau 9: Scolariser ses enfants">
+<table>
+<thead><tr><th scope="col">École</th><th scope="col">Programme</th><th scope="col">Langue</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.lfl-togo.org/">Lycée français de Lomé</a></th><td>Programme français, réseau AEFE, de la maternelle à la terminale</td><td>Français, anglais dès la maternelle</td></tr>
+<tr><th scope="row"><a href="https://ibo.org/fr/school/000796/">British School of Lomé</a></th><td>Programme anglais et Baccalauréat international (école IB depuis 1994)</td><td>Anglais, avec du français</td></tr>
+<tr><th scope="row">American International School of Lomé</th><td>Programme américain de la maternelle à la terminale, à Kégué</td><td>Anglais</td></tr>
+<tr><th scope="row">Autres écoles</th><td>Programmes IB à <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/best-international-schools-togo/">l’Arc-en-Ciel International School et au Lycée International Cours Lumière</a></td><td>Bilingue</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Pour l’inscription, les écoles demandent en général l’acte de naissance, le passeport, les bulletins précédents, un certificat de scolarité ou d’exeat et le carnet de vaccination. Des bulletins rédigés dans une langue que l’école n’utilise pas peuvent devoir être traduits. Les écoles togolaises publiques et privées suivent le programme national en français&nbsp;; un certificat étranger est placé à un niveau après évaluation par l’école.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="demenager-ses-biens-et-ses-animaux">Déménager ses biens et ses animaux</h2>
+
+<ul>
+  <li><strong>Effets personnels&nbsp;:</strong> les envois sont dédouanés par l’Office togolais des recettes (OTR). <a href="https://iamovers.org/country-guide/togo/">Les déménageurs indiquent comme pièces habituelles</a> un inventaire détaillé, une copie du passeport et des titres de séjour, une attestation de mutation ou lettre de l’employeur, et un NIF, le vôtre ou celui de l’employeur. Demandez à votre déménageur ou à un commissionnaire en douane agréé quelles exonérations s’appliquent à un changement de résidence avant l’envoi.</li>
+  <li><strong>Produits interdits&nbsp;:</strong> les armes à feu et munitions ne peuvent pas être importées.</li>
+  <li><strong>Véhicules&nbsp;:</strong> voir «&nbsp;Véhicules&nbsp;» dans la section des démarches administratives.</li>
+  <li><strong>Animaux&nbsp;:</strong> chiens et chats ont besoin d’un certificat de bonne santé, de vaccins à jour (dont la rage) et d’une autorisation d’importation, et sont contrôlés par un vétérinaire à l’arrivée. Le Togo est <a href="https://www.cyriljarnias.com/expatriation/sinstaller-au-togo-expatrie-guide-complet/expatriation-avec-animaux-de-compagnie-togo/">classé à haut risque rabique</a>, ce qui compte si vous ramenez ensuite l’animal en Europe&nbsp;: prévoyez tôt le titrage des anticorps antirabiques.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="professions-reglementees">Professions réglementées</h2>
+
+<p>Pour une profession réglementée, l’autorisation de travail ne suffit pas&nbsp;: il faut aussi être admis par l’ordre professionnel. Les médecins, par exemple, doivent s’inscrire à l’Ordre national des médecins du Togo&nbsp;; <a href="https://fr.allafrica.com/stories/202507210167.html">seul un médecin inscrit peut exercer légalement</a>, et l’Ordre poursuit l’exercice illégal. Pharmaciens, chirurgiens-dentistes, sages-femmes, vétérinaires, avocats, notaires, architectes et experts-comptables ont leurs propres ordres ou règles d’agrément. Prévoyez des copies certifiées des diplômes, la preuve de l’inscription dans votre pays, une attestation de bonne conduite professionnelle et un casier judiciaire, en français ou avec une traduction assermentée.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="impots-quand-devient-on-contribuable-togolais">Impôts&nbsp;: quand devient-on contribuable togolais&nbsp;?</h2>
+
+<p>Selon le Code général des impôts, une personne a son domicile fiscal au Togo quand elle y a son foyer ou le lieu de son séjour principal, ou quand elle y exerce une activité professionnelle, <a href="https://disasterlaw.ifrc.org/sites/default/files/media/disaster_law/2021-10/LOI-2018-24_CODE-GENERAL-DES-IMP%C3%94TS%20%281%29.pdf">salariée ou non</a>. Les résidents fiscaux sont imposés au Togo sur leurs revenus&nbsp;; les non-résidents seulement sur leurs revenus de source togolaise. L’employeur retient l’impôt sur les salaires.</p>
+
+<p>Pour éviter une double imposition, vérifiez si votre pays a signé une convention fiscale avec le Togo. C’est le cas de la France&nbsp;: <a href="https://www.impots.gouv.fr/togo">la convention France–Togo</a> s’applique depuis 1975 et répartit l’imposition de chaque type de revenu. Demandez à l’OTR ou à un conseiller fiscal une attestation de résidence fiscale si votre pays d’origine l’exige.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="formalites-du-quotidien">Formalités du quotidien</h2>
+
+<ul>
+  <li><strong>Ligne téléphonique&nbsp;:</strong> toute carte SIM doit être enregistrée au nom de l’acheteur, en vertu d’un <a href="https://arcep.tg/wp-content/uploads/2026/07/decret-2024-071-PR-du-26-decembre-2024-portant-identification-systematique-et-obligatoire-des-abonnes.pdf">décret de 2024 sur l’identification systématique et obligatoire des abonnés</a>. Présentez votre passeport en agence.</li>
+  <li><strong>Légalisation de signature et copies certifiées&nbsp;:</strong> les mairies et préfectures légalisent les signatures et certifient conformes les copies. Apportez l’original, la copie et votre pièce d’identité&nbsp;; vous signez devant l’agent.</li>
+  <li><strong>Certificat de vie pour les pensions&nbsp;:</strong> les caisses de retraite étrangères demandent chaque année un certificat de vie. Votre ambassade ou la mairie peut en général signer le formulaire de la caisse&nbsp;; envoyez-le avant la date limite.</li>
+  <li><strong>Personnel de maison&nbsp;:</strong> cuisinier, gardien, chauffeur ou nounou sont des salariés. Immatriculez-vous comme employeur domestique à la CNSS, qui dispose d’un <a href="https://cnss.tg/cnss-media/2021/04/Manuel-de-procedure-des-services-en-ligne.pdf">formulaire d’immatriculation dédié aux employeurs de personnel domestique</a>, et donnez à chacun un contrat écrit.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="numeros-d-urgence-et-ambassades">Numéros d’urgence et ambassades</h2>
+
+<div class="gd-table gd-table--narrow" role="region" tabindex="0" aria-label="Tableau 10: Numéros d’urgence et ambassades">
+<table>
+<thead><tr><th scope="col">Service</th><th scope="col">Numéro</th></tr></thead>
+<tbody>
+<tr><th scope="row">Police</th><td>117</td></tr>
+<tr><th scope="row">Pompiers</th><td>118</td></tr>
+<tr><th scope="row">Ambulance</th><td>8200</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Source&nbsp;: <a href="https://dfa.ie/travel/travel-advice/a-z-list-of-countries/togo/">ministère irlandais des Affaires étrangères, conseils aux voyageurs pour le Togo</a>. Enregistrez aussi les numéros de votre clinique et de votre ambassade.</p>
+
+<p>On trouve à Lomé les ambassades des États-Unis, de France, d’Allemagne, de Chine, d’Inde et de la plupart des pays voisins, ainsi qu’un consulat général de Suisse. Certains pays couvrent le Togo depuis l’étranger&nbsp;: <a href="https://www.gov.uk/government/publications/togo-prisoner-pack/information-pack-for-british-nationals-arrested-or-detained-in-togo">le Haut-Commissariat britannique à Accra, avec un consul honoraire à Lomé</a>, et l’ambassade d’Irlande à Abuja&nbsp;; la Russie couvre le Togo depuis son ambassade à Cotonou. Inscrivez-vous auprès de votre ambassade dès votre installation.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="conseils-pratiques-et-signaux-d-alerte">Conseils pratiques et signaux d’alerte</h2>
+
+<ul>
+  <li><strong>Utilisez uniquement voyage.gouv.tg</strong> pour les visas et les déclarations de voyage. Les autres sites facturent beaucoup plus cher, et certains sont des arnaques.</li>
+  <li><strong>Ne payez jamais un «&nbsp;agent&nbsp;» pour une exemption.</strong> Les ressortissants africains et de la CEDEAO entrent sans visa&nbsp;; seule la déclaration de voyage est exigée.</li>
+  <li><strong>Gardez sur vous une copie du passeport, du visa et de la carte de séjour ou de son récépissé.</strong> Les contrôles de police sont fréquents, surtout sur les routes du nord.</li>
+  <li><strong>Respectez l’autorisation spéciale</strong> exigée des non-Togolais dans la région des Savanes.</li>
+  <li><strong>Argent&nbsp;:</strong> la monnaie est le franc CFA d’Afrique de l’Ouest (XOF), à parité fixe de 655,957&nbsp;FCFA pour un euro. Le mobile money (Flooz, Mixx) est très utilisé.</li>
+  <li><strong>Ne travaillez pas avec un visa touristique.</strong> Vous risquez une amende, l’expulsion et des difficultés pour obtenir plus tard une carte de séjour.</li>
+  <li><strong>Inscrivez-vous auprès de votre ambassade</strong> si vous vivez au Togo.</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="listes-de-pieces">Listes de pièces</h2>
+
+<h3 class="gd-h3" id="court-sejour-tourisme-famille-affaires">Court séjour (tourisme, famille, affaires)</h3>
+
+<ul class="gd-checklist">
+  <li>Passeport valide au moins 3 mois après le départ, avec 2 pages vierges</li>
+  <li>Visa électronique imprimé, ou preuve de nationalité africaine ou CEDEAO</li>
+  <li>Déclaration de voyage remplie sur voyage.gouv.tg</li>
+  <li>Carnet de vaccination fièvre jaune</li>
+  <li>Billet retour et adresse d’hébergement</li>
+  <li>Lettre d’invitation (voyage d’affaires)</li>
+  <li>Assurance santé voyage</li>
+</ul>
+
+<h3 class="gd-h3" id="premieres-demarches-apres-l-installation">Premières démarches après l’installation</h3>
+
+<ul class="gd-checklist">
+  <li>Bail écrit ou certificat d’hébergement</li>
+  <li>Certificat de résidence à la mairie ou au commissariat</li>
+  <li>Attestation de non-condamnation, demandée sur service-public.gouv.tg</li>
+  <li>Certificat médical de moins de 3 mois</li>
+  <li>Casier judiciaire du pays d’origine, traduit en français si nécessaire</li>
+  <li>NIF sur nif.otr.tg</li>
+  <li>Demande de carte de séjour sur service-public.gouv.tg, puis dépôt à la DGDN</li>
+  <li>Compte bancaire ou mobile money</li>
+  <li>Conversion du permis de conduire dans les 18 mois, si votre permis est convertible</li>
+  <li>Inscription auprès de votre ambassade</li>
+</ul>
+
+<aside class="callout-card gd-cta" aria-label="Vous préparez un dossier de carte de séjour ?">
+  <p><strong>Vous préparez un dossier de carte de séjour&nbsp;?</strong> Quatre réponses suffisent pour commencer&nbsp;: combien de documents, de quel pays, dans quelle langue et pour quand. Le casier judiciaire doit dater de moins de trois mois&nbsp;: vérifiez sa date avant de l’envoyer.</p>
+  <p><strong>Ce qu’il faut envoyer&nbsp;:</strong> un scan ou une photo nette par document.</p>
+  <p class="gd-cta__actions"><a class="btn-primary" href="/fr/contact/?mode=translation&amp;doc=several#quote-intake">Demander un devis</a> <a href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20souhaite%20obtenir%20un%20devis%20pour%20plusieurs%20documents.%0A%0ADossier%C2%A0%3A%20carte%20de%20s%C3%A9jour%0ANombre%20de%20documents%C2%A0%3A%0ADestination%20(pays%20%2F%20organisme)%C2%A0%3A%0ALangue%20demand%C3%A9e%C2%A0%3A%0A%C3%89ch%C3%A9ance%C2%A0%3A" target="_blank" rel="noopener noreferrer">Ou l’envoyer par WhatsApp</a></p>
+</aside>
+
+<h3 class="gd-h3" id="s-installer-au-togo-pour-travailler">S’installer au Togo pour travailler</h3>
+
+<ul class="gd-checklist">
+  <li>Contrat de travail visé par l’administration du travail</li>
+  <li>Diplômes et certificats légalisés et traduits en français</li>
+  <li>Casier judiciaire du pays d’origine</li>
+  <li>Certificat médical</li>
+  <li>Visa d’immigration (ou exemption africaine ou CEDEAO)</li>
+  <li>Demande de carte de séjour à la DGDN après l’arrivée</li>
+  <li>Immatriculation à la CNSS par l’employeur</li>
+</ul>
+
+<h3 class="gd-h3" id="s-installer-au-togo-pour-etudier">S’installer au Togo pour étudier</h3>
+
+<ul class="gd-checklist">
+  <li>Lettre d’admission</li>
+  <li>Diplômes et relevés de notes, traduits en français si nécessaire</li>
+  <li>Preuve de ressources ou de bourse</li>
+  <li>Visa d’immigration (ou exemption)</li>
+  <li>Carte de séjour étudiant</li>
+</ul>
+
+<h3 class="gd-h3" id="se-marier-au-togo">Se marier au Togo</h3>
+
+<ul class="gd-checklist">
+  <li>Acte de naissance de moins de 6 mois</li>
+  <li>Certificat de célibat, ou jugement de divorce, ou acte de décès de l’ancien conjoint</li>
+  <li>Certificat de coutume ou de capacité à mariage de votre ambassade</li>
+  <li>Passeport et certificat de résidence</li>
+  <li>Traductions assermentées en français et légalisation</li>
+  <li>Transcription prévue du mariage auprès de votre ambassade</li>
+</ul>
+
+<h3 class="gd-h3" id="rejoindre-sa-famille-au-togo">Rejoindre sa famille au Togo</h3>
+
+<ul class="gd-checklist">
+  <li>Acte de mariage ou de naissance, traduit et légalisé</li>
+  <li>Carte de séjour ou pièce d’identité togolaise du membre de famille</li>
+  <li>Justificatif de domicile et de ressources</li>
+  <li>Demande de carte de séjour à la DGDN</li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="a-propos-de-ce-guide">À propos de ce guide</h2>
+
+<p>Ce guide a été rédigé par Azaël Iloki, traducteur assermenté français–anglais près la Cour d’appel de Lomé, qui traduit et certifie les documents dont les étrangers ont besoin pour leurs démarches au Togo. Ses sources sont en lien dans le texte et listées à la fin&nbsp;: les sources officielles d’abord, puis des articles de presse et des sites spécialisés lorsqu’aucune page officielle n’a été trouvée. Le guide est revu chaque trimestre et à chaque changement de règle important.</p>
+
+<p><strong>Avertissement.</strong> Ce guide est une information générale, pas un conseil juridique. Les règles togolaises peuvent changer par décret avec effet immédiat, et chaque service décide des dossiers qu’il reçoit. Vérifiez les exigences en vigueur auprès du service concerné avant de payer ou de déposer, et consultez un avocat pour les litiges, les refus et les situations familiales ou d’entreprise complexes.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<h2 class="gd-h2" id="questions-frequentes">Questions fréquentes</h2>
+
+<h3 class="gd-h3" id="faut-il-un-visa-pour-aller-au-togo">Faut-il un visa pour aller au Togo&nbsp;?</h3>
+
+<p>Cela dépend de votre passeport. Les ressortissants de tous les pays africains peuvent séjourner 30 jours sans visa, et ceux de la CEDEAO circulent librement selon les règles communautaires. Toutes les autres nationalités demandent un visa électronique sur voyage.gouv.tg avant le départ. Chaque voyageur remplit aussi une déclaration de voyage et présente un carnet fièvre jaune.</p>
+
+<h3 class="gd-h3" id="combien-coute-le-visa-electronique-togolais">Combien coûte le visa électronique togolais&nbsp;?</h3>
+
+<p>Les frais officiels sont de 25&nbsp;000&nbsp;FCFA pour 15 jours avec une entrée, 35&nbsp;000&nbsp;FCFA pour 15 jours avec entrées multiples, 45&nbsp;000&nbsp;FCFA pour 16 à 30 jours et 65&nbsp;000&nbsp;FCFA pour 31 à 90 jours. Payez uniquement sur voyage.gouv.tg&nbsp;: les sites commerciaux facturent jusqu’à six fois plus.</p>
+
+<h3 class="gd-h3" id="quel-est-le-delai-du-visa-electronique-togolais">Quel est le délai du visa électronique togolais&nbsp;?</h3>
+
+<p>Selon le guide officiel du gouvernement, le visa est traité en 5 jours ouvrés au plus&nbsp;: déposez la demande au moins 6 jours ouvrés avant l’arrivée. Le paiement se fait par carte bancaire ou mobile money (Flooz ou Mixx), et le visa imprimé se présente à la frontière avec le passeport.</p>
+
+<h3 class="gd-h3" id="les-africains-ont-ils-besoin-d-un-visa-pour-le-togo">Les Africains ont-ils besoin d’un visa pour le Togo&nbsp;?</h3>
+
+<p>Non. Depuis le 18 mai 2026, tout titulaire d’un passeport africain peut entrer au Togo sans visa pour 30 jours au plus, par voie aérienne, terrestre ou maritime. Il doit tout de même remplir la déclaration de voyage sur voyage.gouv.tg au moins 24 heures avant l’arrivée et présenter un carnet fièvre jaune.</p>
+
+<h3 class="gd-h3" id="le-vaccin-contre-la-fievre-jaune-est-il-obligatoire-pour-le">Le vaccin contre la fièvre jaune est-il obligatoire pour le Togo&nbsp;?</h3>
+
+<p>Oui. Chaque voyageur doit présenter le carnet international de l’OMS avec une vaccination valide contre la fièvre jaune, et l’entrée peut être refusée sans lui. Une dose est valable à vie. La prévention du paludisme est aussi vivement recommandée&nbsp;: consultez un médecin avant le départ.</p>
+
+<h3 class="gd-h3" id="comment-obtenir-une-carte-de-sejour-au-togo">Comment obtenir une carte de séjour au Togo&nbsp;?</h3>
+
+<p>Faites la demande en ligne sur service-public.gouv.tg, payez par mobile money ou carte, puis déposez le formulaire imprimé et les originaux à la DGDN à Lomé, les lundi, mercredi ou vendredi. Il faut notamment le passeport, une photo, un casier judiciaire, une attestation de non-condamnation, un certificat médical et une preuve de ressources. Comptez 30 à 45 jours.</p>
+
+<h3 class="gd-h3" id="combien-coute-la-carte-de-sejour-au-togo">Combien coûte la carte de séjour au Togo&nbsp;?</h3>
+
+<p>Selon le portail officiel service-public.gouv.tg, la carte étudiant coûte 100&nbsp;000&nbsp;FCFA pour un an ou 250&nbsp;000&nbsp;FCFA pour trois ans. Pour les autres étrangers, la carte temporaire d’un an coûte 200&nbsp;000&nbsp;FCFA, la carte ordinaire de trois ans 500&nbsp;000&nbsp;FCFA et la carte privilégiée de cinq ans 800&nbsp;000&nbsp;FCFA.</p>
+
+<h3 class="gd-h3" id="ou-obtenir-une-attestation-de-non-condamnation-au-togo">Où obtenir une attestation de non-condamnation au Togo&nbsp;?</h3>
+
+<p>Un étranger résidant au Togo demande en ligne, sur service-public.gouv.tg, l’attestation de non-condamnation que délivre la Cour d’appel de Lomé. Elle coûte 500&nbsp;FCFA et demande 2 jours ouvrés. Les Togolais, eux, obtiennent un extrait de casier judiciaire. L’attestation est exigée pour la carte de séjour, souvent par les employeurs et pour certains actes fiscaux, et n’est en général acceptée que pendant trois mois.</p>
+
+<h3 class="gd-h3" id="peut-on-conduire-au-togo-avec-un-permis-etranger">Peut-on conduire au Togo avec un permis étranger&nbsp;?</h3>
+
+<p>Oui, pendant 18 mois à compter de la dernière entrée, si le permis est reconnu et encore valide&nbsp;; un permis international facilite les contrôles. Au-delà, il faut un permis togolais. Seuls les permis de pays francophones se convertissent, à la DTRF d’Agoè&nbsp;; les autres titulaires passent l’examen togolais.</p>
+
+<h3 class="gd-h3" id="comment-obtenir-un-nif-au-togo">Comment obtenir un NIF au Togo&nbsp;?</h3>
+
+<p>Le numéro d’identification fiscale se crée gratuitement en ligne sur nif.otr.tg, la plateforme de l’Office togolais des recettes. Il est nécessaire pour percevoir des revenus, ouvrir certains comptes, importer un véhicule ou créer une entreprise. Le CFE l’attribue aussi automatiquement lors de la création d’une entreprise.</p>
+
+<h3 class="gd-h3" id="un-etranger-peut-il-travailler-au-togo">Un étranger peut-il travailler au Togo&nbsp;?</h3>
+
+<p>Oui, avec une autorisation de travail. L’employeur la demande au ministère chargé du travail, le contrat est visé par l’administration du travail, puis le travailleur obtient un visa d’immigration et une carte de séjour. Un étranger indépendant travaille sous l’immatriculation de son entreprise et doit aussi avoir une carte de séjour.</p>
+
+<h3 class="gd-h3" id="un-etranger-peut-il-se-marier-au-togo">Un étranger peut-il se marier au Togo&nbsp;?</h3>
+
+<p>Oui, à la mairie, devant l’officier d’état civil. L’époux étranger fournit en général un passeport, un acte de naissance de moins de six mois, une preuve de célibat, un certificat de capacité à mariage de son ambassade et des traductions assermentées. Faites ensuite transcrire le mariage dans votre pays.</p>
+
+<h3 class="gd-h3" id="les-documents-etrangers-doivent-ils-etre-traduits-au-togo">Les documents étrangers doivent-ils être traduits au Togo&nbsp;?</h3>
+
+<p>En général, oui. L’administration togolaise travaille en français, et la plupart des services demandent une traduction par un traducteur assermenté près la Cour d’appel de Lomé, déposée avec une copie de l’original. Beaucoup demandent aussi la légalisation de l’original par l’ambassade du Togo. C’est le service destinataire qui décide&nbsp;: demandez-lui d’abord sa liste.</p>
+
+<h3 class="gd-h3" id="le-togo-applique-t-il-l-apostille">Le Togo applique-t-il l’apostille&nbsp;?</h3>
+
+<p>Pas encore. Le Parlement a voté la loi d’adhésion en août 2026, mais le Togo n’avait pas déposé son adhésion en décembre 2026. La Convention entre en vigueur environ huit mois après ce dépôt. D’ici là, les documents étrangers doivent toujours être légalisés par l’ambassade ou le consulat du Togo dans le pays qui les a délivrés.</p>
+
+<h3 class="gd-h3" id="comment-demander-l-asile-au-togo">Comment demander l’asile au Togo&nbsp;?</h3>
+
+<p>Présentez-vous à la Coordination nationale d’assistance aux réfugiés (CNAR) à Lomé, ou demandez protection à un poste frontière, qui doit transmettre votre demande à la CNAR dans les 15 jours. La procédure est gratuite. Vous pouvez rester au Togo pendant que la Commission nationale pour les réfugiés examine votre demande.</p>
+
+<h3 class="gd-h3" id="existe-t-il-une-assurance-maladie-pour-les-etrangers-au-togo">Existe-t-il une assurance maladie pour les étrangers au Togo&nbsp;?</h3>
+
+<p>Oui, par l’assurance maladie universelle (AMU). Les étrangers salariés du secteur privé formel sont couverts par la CNSS dès que leur employeur les immatricule, et les indépendants peuvent adhérer au régime de la CNSS. Les autres, comme les retraités et les étudiants, souscrivent une assurance privée couvrant l’hospitalisation et l’évacuation sanitaire.</p>
+
+<h3 class="gd-h3" id="quelles-ecoles-internationales-trouve-t-on-a-lome">Quelles écoles internationales trouve-t-on à Lomé&nbsp;?</h3>
+
+<p>Les principales sont le Lycée français de Lomé (programme français, réseau AEFE), la British School of Lomé (programme anglais et Baccalauréat international) et l’American International School of Lomé (programme américain). Plusieurs écoles bilingues proposent aussi des programmes IB. Inscrivez l’enfant tôt, avec ses bulletins et son acte de naissance.</p>
+
+<h3 class="gd-h3" id="quels-sont-les-numeros-d-urgence-au-togo">Quels sont les numéros d’urgence au Togo&nbsp;?</h3>
+
+<p>Composez le 117 pour la police, le 118 pour les pompiers et le 8200 pour une ambulance. Enregistrez ces numéros avant d’en avoir besoin, avec ceux de votre clinique et de votre ambassade, et gardez toujours sur vous une copie de votre passeport et de votre carte de séjour.</p>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+
+<aside class="gd-related" aria-labelledby="gd-related-title">
+  <h2 class="gd-related__title" id="gd-related-title">Guides associés</h2>
+  <ul class="gd-related__list">
+    <li><a href="/fr/guides/apostille-legalisation-togo/#documents-etrangers-pour-le-togo">Apostille et légalisation au Togo</a><span>Comment un document étranger est légalisé avant d’être accepté par un service togolais.</span></li>
+    <li><a href="/fr/guides/traduction-equivalence-diplome/">Traduction ou équivalence&nbsp;: pourquoi le traducteur ne convertit ni les notes ni les diplômes</a><span>Si un employeur ou une université du Togo vous interroge sur votre diplôme étranger.</span></li>
+    <li><a href="/fr/guides/guide-visa-immigration-togo/#mariage-et-partenariat">Guide des visas et de l’immigration au départ du Togo</a><span>Si votre conjoint ou partenaire au Togo doit vous rejoindre à l’étranger.</span></li>
+  </ul>
+</aside>
+
+<h2 class="gd-h2" id="sources">Sources</h2>
+
+<p>Vérifiées en décembre 2026.</p>
+
+<p><strong>Sources officielles et institutionnelles</strong></p>
+
+<ul>
+  <li>Togo Voyage, plateforme officielle des visas et déclarations de voyage&nbsp;: voyage.gouv.tg</li>
+  <li><a href="https://voyage.gouv.tg/a-propos">Togo Voyage&nbsp;: types de visas et frais</a>, <a href="https://voyage.gouv.tg/procedure-voyages">procédures de voyage</a> et <a href="https://voyage.gouv.tg/faq">questions</a></li>
+  <li><a href="https://travel.state.gov/content/passports/en/country/togo.html">Département d’État américain, informations pays sur le Togo</a> et <a href="https://travel.state.gov/content/travel/en/us-visas/Visa-Reciprocity-and-Civil-Documents-by-Country/Togo.html">documents d’état civil</a></li>
+  <li><a href="https://gov.uk/foreign-travel-advice/togo/entry-requirements">Foreign Office britannique, conditions d’entrée au Togo</a></li>
+  <li><a href="https://service-public.gouv.tg/service/62a3b6e4c07b617d9d1b9bd9/papiers-citoyennete/demande-de-carte-de-sejour">service-public.gouv.tg, demande de carte de séjour</a></li>
+  <li><a href="https://service-public.gouv.tg/service/62197bd433c0179346497bf4/habitat-transport/conversion-de-permis-de-conduire">service-public.gouv.tg, conversion de permis de conduire</a></li>
+  <li><a href="https://www.canada.ca/fr/immigration-refugies-citoyennete/services/demande/medical-police/certificats-police/comment/togo.html">Gouvernement du Canada, certificats de police du Togo</a></li>
+  <li>Office togolais des recettes (OTR)&nbsp;: <a href="https://otr.tg/impots">impôts</a> et <a href="https://otr.tg/douanes">douanes</a></li>
+  <li><a href="https://cnss.tg/cnss-media/2023/03/CAISSE-NATIONALE-DE-SECURITE-SOCIALE-DU-TOGO_DEFINITIF-1.pdf">CNSS Togo, immatriculation des employeurs et des travailleurs</a></li>
+  <li><a href="https://www.refworld.org/legal/legislation/natlegbod/1978/fr/19942">Code de la nationalité togolaise de 1978, via Refworld</a></li>
+  <li><a href="https://leap.unep.org/en/countries/tg/national-legislation/loi-ndeg2018-005-du-14-juin-2018-portant-code-foncier-et-domanial">Code foncier et domanial de 2018, via UNEP LEAP</a></li>
+  <li><a href="https://www.eda.admin.ch/content/dam/countries/countries-content/ghana/fr/124.1-TOGO-Apres-mariage_FR.pdf">Ambassade de Suisse, documents après un mariage au Togo</a></li>
+  <li><a href="https://webarchive.archive.unhcr.org/20170623182923if_/http://www.refworld.org/pdfid/49faa7452.pdf">Loi togolaise sur les réfugiés, via Refworld (HCR)</a></li>
+</ul>
+
+<p><strong>Presse et sites spécialisés</strong></p>
+
+<ul>
+  <li><a href="https://www.republicoftogo.com/toutes-les-rubriques/politique/gouvernance-institutions-et-integration-africaine-au-coeur-du-conseil-des-ministres">Conseil des ministres du 26 mai 2026, exemption de visa pour les ressortissants africains</a></li>
+  <li><a href="https://visaatlas.org/policy-updates/tg-2026-10-dgdn-residence-card-refresh">Visa Atlas&nbsp;: mise à jour des cartes de séjour d’octobre 2026</a></li>
+  <li>Guides pratiques&nbsp;: <a href="https://www.jarniascyril.com/expatriation/settling-in-togo-expat-complete-guide/administrative-procedures-living-in-togo/">Cyril Jarnias, démarches administratives au Togo (mai 2026)</a>&nbsp;; <a href="https://idaoffice.org/fr/countries/togo/">IDA, conduire au Togo</a></li>
+  <li><a href="https://wageindicator.org/fr-tg/travail-au-togo/convention-collective/convention-collective-de-la-zone-franche-du-togo">Convention collective de la zone franche, embauche de travailleurs étrangers</a></li>
+  <li><a href="https://africarrieres.com/togo/fr/guide/employeur-entreprise/foreign-workers">Africarrières, travailleurs étrangers au Togo</a></li>
+  <li><a href="https://fr.allafrica.com/stories/202608050441.html">Conseil des ministres sur la Convention Apostille (allAfrica)</a></li>
+</ul>
+
+<p class="gd-back"><a href="#gd-toc-title">Retour au sommaire</a></p>
+<aside class="gd-side" aria-label="Votre document est en anglais, pour un service au Togo ?">
+  <div class="gd-side__stick">
+  <nav class="gd-side__toc" aria-label="Sommaire de ce guide">
+    <p class="gd-toc__title">Sommaire</p>
+    <ol tabindex="0" aria-label="Sommaire de ce guide">
+      <li><a href="#points-cles-pour-2026">Points clés pour 2026</a></li>
+      <li><a href="#en-bref-entrer-au-togo">En bref&nbsp;: entrer au Togo</a></li>
+      <li><a href="#visas-et-frais">Visas et frais</a></li>
+      <li><a href="#sante-et-conditions-d-entree">Santé et conditions d’entrée</a></li>
+      <li><a href="#arriver-au-togo">Arriver au Togo</a></li>
+      <li><a href="#demarches-administratives-des-etrangers-au-togo">Démarches administratives des étrangers au Togo</a></li>
+      <li><a href="#investir-etudier-et-rejoindre-sa-famille">Investir, étudier et rejoindre sa famille</a></li>
+      <li><a href="#se-marier-au-togo-quand-on-est-etranger">Se marier au Togo quand on est étranger</a></li>
+      <li><a href="#divorce-naissance-et-deces-d-etrangers">Divorce, naissance et décès d’étrangers</a></li>
+      <li><a href="#travailler-au-togo">Travailler au Togo</a></li>
+      <li><a href="#utiliser-des-documents-etrangers-au-togo">Utiliser des documents étrangers au Togo</a></li>
+      <li><a href="#demander-l-asile-au-togo">Demander l’asile au Togo</a></li>
+      <li><a href="#sante-et-assurance-maladie">Santé et assurance maladie</a></li>
+      <li><a href="#scolariser-ses-enfants">Scolariser ses enfants</a></li>
+      <li><a href="#demenager-ses-biens-et-ses-animaux">Déménager ses biens et ses animaux</a></li>
+      <li><a href="#professions-reglementees">Professions réglementées</a></li>
+      <li><a href="#impots-quand-devient-on-contribuable-togolais">Impôts&nbsp;: quand devient-on contribuable togolais&nbsp;?</a></li>
+      <li><a href="#formalites-du-quotidien">Formalités du quotidien</a></li>
+      <li><a href="#numeros-d-urgence-et-ambassades">Numéros d’urgence et ambassades</a></li>
+      <li><a href="#conseils-pratiques-et-signaux-d-alerte">Conseils pratiques et signaux d’alerte</a></li>
+      <li><a href="#listes-de-pieces">Listes de pièces</a></li>
+      <li><a href="#a-propos-de-ce-guide">À propos de ce guide</a></li>
+      <li><a href="#questions-frequentes">Questions fréquentes</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ol>
+  </nav>
+  <div class="gd-side__box">
+    <p class="gd-side__q">Votre document est en anglais, pour un service au Togo&nbsp;?</p>
+    <p><strong>En général,</strong> il faut une traduction assermentée en français&nbsp;: l’administration togolaise travaille en français.</p>
+    <p><strong>Demandez d’abord au service</strong> quels documents il veut traduits ou légalisés.</p>
+    <a class="btn-primary" href="/fr/contact/?mode=translation#quote-intake">Demander un devis</a>
+    <a class="gd-side__wa" href="https://wa.me/22879716258?text=Bonjour%20Aza%C3%ABl%2C%20je%20voudrais%20savoir%20si%20mes%20documents%20ont%20besoin%20d%E2%80%99une%20traduction%20asserment%C3%A9e%20pour%20le%20Togo.%0A%0ADocuments%20et%20leur%20langue%C2%A0%3A%0AService%20destinataire%C2%A0%3A" target="_blank" rel="noopener noreferrer">Un doute&nbsp;? Demandez-moi sur WhatsApp</a>
+    <a class="gd-side__wa" href="/fr/traduction-certifiee/">Comment se passe une traduction certifiée</a>
+  </div>
+  </div>
+</aside>
+</article>
+</main>
+<script>
+(function () {
+  var list = document.querySelector('.gd-side__toc ol');
+  if (!list) return;
+  var links = list.querySelectorAll('a'), now = null, queued = false;
+  var heads = Array.prototype.map.call(links, function (a) { return document.getElementById(a.hash.slice(1)); });
+  function mark() {
+    queued = false;
+    if (!list.offsetHeight) return;
+    var at = -1;
+    for (var i = 0; i < heads.length && heads[i].getBoundingClientRect().top < 140; i++) at = i;
+    var link = at < 0 ? null : links[at];
+    if (link === now) return;
+    if (now) now.removeAttribute('aria-current');
+    now = link;
+    if (!now) { list.scrollTop = 0; return; }
+    now.setAttribute('aria-current', 'location');
+    list.scrollTop = now.parentNode.offsetTop - list.clientHeight / 3;
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(mark); } }, { passive: true });
+  mark();
+})();
+</script>
+<footer class="af" id="site-footer">
+  <button type="button" class="af__top" id="backToTop" data-en-label="Back to top" data-fr-label="Haut de page" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <div class="af__lead">
+    <div class="af__lead-inner">
+      <div class="af__lead-copy">
+        
+        <p class="af__lead-eyebrow">Devis gratuit sous 2&nbsp;h ouvrées</p>
+        
+        <h2 class="af__lead-title">Dites-moi ce que vous avez à faire traduire.</h2>
+        
+        <p class="af__lead-sub">lun.–ven. 8&nbsp;h–20&nbsp;h · sam. 8&nbsp;h–18&nbsp;h (GMT+0)</p>
+      </div>
+      
+      <div class="af__lead-actions">
+        <a class="af__act af__act--gold" href="/fr/contact/#quote-intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Demander un devis gratuit</a>
+        <a class="af__act" href="mailto:contact@azaeliloki.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>contact@azaeliloki.com</a>
+        <a class="af__act" href="tel:+22879716258"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.7 2z"/></svg>+228 79 71 62 58</a>
+        <a class="af__act" href="https://wa.me/22879716258" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13 8l-5 1 1-5A9 9 0 1 1 21 12z"/></svg>WhatsApp</a>
+        <a class="af__act" href="https://calendly.com/iloki-azael/consultation" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Réserver un appel</a>
+      </div>
+    </div>
+  </div>
+  <div class="af__inner">
+    <div class="af__grid">
+      <div class="af__brand">
+        <h2 class="af__name">
+          <span class="af__mark" aria-hidden="true"><img src="/assets/images/logo-72-2.png" alt="" width="36" height="36" loading="lazy"></span>
+          Azaël&nbsp;<em>Iloki</em>
+        </h2>
+        
+        <p class="af__tag">Traducteur assermenté · FR ↔ EN · Lomé, Togo</p>
+        <span class="af__chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 6a3 3 0 0 0 6 0L7 7zm10 0l-3 6a3 3 0 0 0 6 0l-3-6z"/></svg><span>Assermenté · Cour d’appel de Lomé</span></span>
+        <div class="af__social">
+          <a href="https://linkedin.com/in/azaeliloki" aria-label="LinkedIn" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 11v6"/></svg>
+          </a>
+          <a href="https://www.proz.com/translator/4735520" aria-label="ProZ.com" target="_blank" rel="me noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8.5 8.5h7l-7 7h7"/></svg>
+          </a>
+        </div>
+      </div>
+      
+      <nav class="af__col" aria-label="Parcours">
+        <h3 class="af__h">Parcours</h3>
+        <ul class="af__links">
+          <li><a href="/fr/cabinets-juridiques/">Cabinets juridiques</a></li>
+          <li><a href="/fr/business/#svc-general">Traduction générale</a></li>
+          <li><a href="/fr/interpretation/">Interprétation</a></li>
+          <li><a href="/fr/transcription/">Transcription</a></li>
+          <li><a href="/fr/contenu-web/">Contenu web et SEO</a></li>
+          <li><a href="/fr/afrique-de-louest/">Afrique de l’Ouest</a></li>
+          <li><a href="/fr/traduction-certifiee/">Traduction certifiée</a></li>
+          <li><a href="/fr/guides/documents-visa/">Documents pour un visa</a></li>
+          <li><a href="/fr/guides/">Guides</a></li>
+          <li><a href="/fr/business/#svc-training">Formation entreprise</a></li>
+          <li><a href="/fr/anglais-aeronautique/">Anglais aéronautique (OACI)</a></li>
+          <li><a href="/fr/cours/#course-pricing-hub">Cours de langues</a></li>
+          <li><a href="/fr/soutien-scolaire/">Soutien scolaire</a></li>
+          <li><a href="/fr/tarifs/">Tarifs</a></li>
+        </ul>
+      </nav>
+      
+      <nav class="af__col" aria-label="Informations">
+        <h3 class="af__h">Informations</h3>
+        <ul class="af__links">
+          <li><a href="/fr/a-propos/">À propos</a></li>
+          <li><a href="/fr/avis-clients/">Avis clients</a></li>
+          <li><a href="/fr/faq/">FAQ</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+          <li><a href="/fr/conditions/">Conditions générales</a></li>
+          <li><a href="/fr/privacy.html">Confidentialité</a></li>
+          <li><a href="/fr/plan-du-site/">Plan du site</a></li>
+          <li><a href="/fr/#funnel-paths">Tous les parcours</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+  <div class="af__divider" role="presentation"></div>
+  <div class="af__bottom">
+    
+    <p class="af__legal">© 2026 Azaël Iloki · Traducteur assermenté</p>
+    <span class="af__meta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Lomé, Togo · Afrique de l’Ouest</span></span>
+    
+    <div class="af__lang" role="group" aria-label="Langue">
+      <a href="/guides/togo-visa-residence-card-foreigners/" data-lang="en" hreflang="en">EN</a>
+      <i aria-hidden="true">·</i>
+      <a href="/fr/guides/demarches-etrangers-togo-visa-carte-de-sejour/" data-lang="fr" hreflang="fr">FR</a>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/lang.js?v=dad0eb8a" defer></script>
+<script src="/assets/js/header-nav.js?v=3dfeab25" defer></script>
+<script src="/assets/js/script.js?v=c527d9a2" defer></script>
+</body>
+</html>
